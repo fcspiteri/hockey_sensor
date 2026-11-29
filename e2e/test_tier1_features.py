@@ -44,7 +44,7 @@ class TestF1SystemSpecification(unittest.TestCase):
     def test_f1_t1_02_all_five_tracked_metrics_documented(self) -> None:
         for term in ("Speed", "Acceleration", "On-Ice 2D Position", "Shift Length", "Distance Skated"):
             self.assertIn(term, self.spec)
-        for unit_or_bound in ("m/s", "0–200 g", "m/s^2", "CEP50", "±1.5 s", "±5%"):
+        for unit_or_bound in ("m/s", "0–15 g", "m/s^2", "CEP50", "±1.5 s", "±5%"):
             self.assertIn(unit_or_bound, self.spec)
 
     def test_f1_t1_03_anchor_free_zero_gps_declaration(self) -> None:

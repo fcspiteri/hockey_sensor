@@ -310,12 +310,12 @@ static int index_next_good_block(const hks_flash_log_t *log, uint16_t cur, uint1
     return -1;
 }
 
-static bool index_block_has_data(uint16_t block) {
-    uint8_t page0[HKS_NAND_PAGE_BYTES];
-    if (hks_hal_nand_read_page(block, 0u, 0u, page0, sizeof(page0)) != 0) {
+static bool index_block_has_data(hks_flash_log_t *log, uint16_t block) {
+    uint8_t *page0 = log->scratch_page;
+    if (hks_hal_nand_read_page(block, 0u, 0u, page0, HKS_NAND_PAGE_BYTES) != 0) {
         return true;
     }
-    return !is_buf_erased(page0, sizeof(page0));
+    return !is_buf_erased(page0, HKS_NAND_PAGE_BYTES);
 }
 
 static size_t count_active_sessions(const hks_flash_log_t *log) {
@@ -373,11 +373,11 @@ static int index_emit_checkpoint(hks_flash_log_t *log, bool dry_run, size_t *tot
 
     const uint32_t ckpt_seq_start = log->index_seq + 1u;
     const uint8_t ckpt_total = (uint8_t)total_pages;
-    uint8_t page[HKS_NAND_PAGE_BYTES];
+    uint8_t *page = log->scratch_page;
 
     /* 1. Emit CKPT_META page(s) */
     if (active == 0u) {
-        memset(page, 0xFF, sizeof(page));
+        memset(page, 0xFF, HKS_NAND_PAGE_BYTES);
         finalize_index_page(page, ++log->index_seq, HKS_IDX_KIND_CKPT_META,
                             ckpt_total, 0u, ckpt_seq_start);
         if (index_prog_page(log, page) != 0) {
@@ -386,7 +386,7 @@ static int index_emit_checkpoint(hks_flash_log_t *log, bool dry_run, size_t *tot
     } else {
         size_t s = 0u;
         for (size_t mp = 0u; mp < meta_pages; mp++) {
-            memset(page, 0xFF, sizeof(page));
+            memset(page, 0xFF, HKS_NAND_PAGE_BYTES);
             uint16_t entry_cnt = 0u;
             while (s < HKS_FLASH_MAX_SESSIONS && entry_cnt < HKS_IDX_META_PER_PAGE) {
                 if (log->sessions[s].valid) {
@@ -407,7 +407,7 @@ static int index_emit_checkpoint(hks_flash_log_t *log, bool dry_run, size_t *tot
 
     /* 2. Emit CKPT_CHAIN page(s) */
     if (chain_pages > 0u) {
-        memset(page, 0xFF, sizeof(page));
+        memset(page, 0xFF, HKS_NAND_PAGE_BYTES);
         size_t pos = HKS_IDX_PAGE_HDR_BYTES;
         uint16_t seg_cnt = 0u;
 
@@ -425,7 +425,7 @@ static int index_emit_checkpoint(hks_flash_log_t *log, bool dry_run, size_t *tot
                     if (index_prog_page(log, page) != 0) {
                         return -1;
                     }
-                    memset(page, 0xFF, sizeof(page));
+                    memset(page, 0xFF, HKS_NAND_PAGE_BYTES);
                     pos = HKS_IDX_PAGE_HDR_BYTES;
                     seg_cnt = 0u;
                 }
@@ -486,7 +486,7 @@ static int index_prepare_space(hks_flash_log_t *log) {
                            ? ((size_t)HKS_NAND_PAGES_PER_BLOCK - (size_t)log->index_cur_page)
                            : 0u;
 
-    if (index_block_has_data(next_b)) {
+    if (index_block_has_data(log, next_b)) {
         if (rem <= HKS_IDX_COMPACT_THRESH) {
             if (rem >= ckpt_pages) {
                 if (index_emit_checkpoint(log, false, NULL) != 0) {
@@ -500,7 +500,7 @@ static int index_prepare_space(hks_flash_log_t *log) {
                         return -1;
                     }
                     if (next_b != log->index_cur_block) {
-                        if (index_block_has_data(next_b) && hks_hal_nand_erase_block(next_b) != 0) {
+                        if (index_block_has_data(log, next_b) && hks_hal_nand_erase_block(next_b) != 0) {
                             return -1;
                         }
                         log->index_cur_block = next_b;
@@ -541,8 +541,8 @@ static int index_append_op(hks_flash_log_t *log, const index_op_t *op) {
     if (index_prepare_space(log) != 0) {
         return -1;
     }
-    uint8_t page[HKS_NAND_PAGE_BYTES];
-    memset(page, 0xFF, sizeof(page));
+    uint8_t *page = log->scratch_page;
+    memset(page, 0xFF, HKS_NAND_PAGE_BYTES);
     if (op->op == HKS_INDEX_OP_DELETE) {
         hks_put_u64_le(page + HKS_IDX_PAGE_HDR_BYTES, op->session_id);
     } else if (op->op == HKS_INDEX_OP_BLOCK_ALLOC) {
@@ -785,7 +785,7 @@ static int append_footer_at_offset(hks_flash_log_t *log,
         return -1;
     }
 
-    uint8_t pg_buf[HKS_NAND_PAGE_BYTES];
+    uint8_t *pg_buf = log->scratch_page;
     bool page_erased = false;
     if (tail == 0u) {
         if (last_pg == 0u && (valid_bytes == 0u || in_blk_off == 0u)) {
@@ -794,17 +794,17 @@ static int append_footer_at_offset(hks_flash_log_t *log,
             }
             page_erased = true;
         } else {
-            if (hks_hal_nand_read_page(target_blk, last_pg, 0u, pg_buf, sizeof(pg_buf)) != 0) {
+            if (hks_hal_nand_read_page(target_blk, last_pg, 0u, pg_buf, HKS_NAND_PAGE_BYTES) != 0) {
                 return -1;
             }
-            page_erased = is_buf_erased(pg_buf, sizeof(pg_buf));
+            page_erased = is_buf_erased(pg_buf, HKS_NAND_PAGE_BYTES);
         }
     }
 
     if (tail == 0u && page_erased) {
-        memset(pg_buf, 0xFF, sizeof(pg_buf));
+        memset(pg_buf, 0xFF, HKS_NAND_PAGE_BYTES);
         memcpy(pg_buf, footer_frame, HKS_FRAME_SESSION_FOOTER_BYTES);
-        if (hks_hal_nand_prog_page(target_blk, last_pg, 0u, pg_buf, sizeof(pg_buf)) != 0) {
+        if (hks_hal_nand_prog_page(target_blk, last_pg, 0u, pg_buf, HKS_NAND_PAGE_BYTES) != 0) {
             return -1;
         }
         return 0;
@@ -820,16 +820,16 @@ static int append_footer_at_offset(hks_flash_log_t *log,
     }
 
     for (uint8_t p = 0u; p < last_pg; p++) {
-        if (hks_hal_nand_read_page(target_blk, p, 0u, pg_buf, sizeof(pg_buf)) != 0) {
+        if (hks_hal_nand_read_page(target_blk, p, 0u, pg_buf, HKS_NAND_PAGE_BYTES) != 0) {
             return -1;
         }
-        if (hks_hal_nand_prog_page(scratch_blk, p, 0u, pg_buf, sizeof(pg_buf)) != 0) {
+        if (hks_hal_nand_prog_page(scratch_blk, p, 0u, pg_buf, HKS_NAND_PAGE_BYTES) != 0) {
             return -1;
         }
     }
 
-    uint8_t last_buf[HKS_NAND_PAGE_BYTES];
-    memset(last_buf, 0xFF, sizeof(last_buf));
+    uint8_t *last_buf = log->scratch_page2;
+    memset(last_buf, 0xFF, HKS_NAND_PAGE_BYTES);
     if (tail > 0u) {
         if (hks_hal_nand_read_page(target_blk, last_pg, 0u, last_buf, tail) != 0) {
             return -1;
@@ -840,19 +840,19 @@ static int append_footer_at_offset(hks_flash_log_t *log,
                                   ? HKS_FRAME_SESSION_FOOTER_BYTES
                                   : (HKS_NAND_PAGE_BYTES - tail);
     memcpy(last_buf + tail, footer_frame, first_part);
-    if (hks_hal_nand_prog_page(scratch_blk, last_pg, 0u, last_buf, sizeof(last_buf)) != 0) {
+    if (hks_hal_nand_prog_page(scratch_blk, last_pg, 0u, last_buf, HKS_NAND_PAGE_BYTES) != 0) {
         return -1;
     }
 
     uint8_t total_pages_in_scratch = (uint8_t)(last_pg + 1u);
     const size_t rem = HKS_FRAME_SESSION_FOOTER_BYTES - first_part;
     bool spilled_next_block = false;
-    uint8_t spill_buf[HKS_NAND_PAGE_BYTES];
+    uint8_t *spill_buf = log->scratch_page3;
     if (rem > 0u) {
-        memset(spill_buf, 0xFF, sizeof(spill_buf));
+        memset(spill_buf, 0xFF, HKS_NAND_PAGE_BYTES);
         memcpy(spill_buf, footer_frame + first_part, rem);
         if (last_pg + 1u < HKS_NAND_PAGES_PER_BLOCK) {
-            if (hks_hal_nand_prog_page(scratch_blk, (uint8_t)(last_pg + 1u), 0u, spill_buf, sizeof(spill_buf)) != 0) {
+            if (hks_hal_nand_prog_page(scratch_blk, (uint8_t)(last_pg + 1u), 0u, spill_buf, HKS_NAND_PAGE_BYTES) != 0) {
                 return -1;
             }
             total_pages_in_scratch = (uint8_t)(last_pg + 2u);
@@ -865,10 +865,10 @@ static int append_footer_at_offset(hks_flash_log_t *log,
         return -1;
     }
     for (uint8_t p = 0u; p < total_pages_in_scratch; p++) {
-        if (hks_hal_nand_read_page(scratch_blk, p, 0u, pg_buf, sizeof(pg_buf)) != 0) {
+        if (hks_hal_nand_read_page(scratch_blk, p, 0u, pg_buf, HKS_NAND_PAGE_BYTES) != 0) {
             return -1;
         }
-        if (hks_hal_nand_prog_page(target_blk, p, 0u, pg_buf, sizeof(pg_buf)) != 0) {
+        if (hks_hal_nand_prog_page(target_blk, p, 0u, pg_buf, HKS_NAND_PAGE_BYTES) != 0) {
             return -1;
         }
     }
@@ -895,7 +895,7 @@ static int append_footer_at_offset(hks_flash_log_t *log,
         if (hks_hal_nand_erase_block(spill_blk) != 0) {
             return -1;
         }
-        if (hks_hal_nand_prog_page(spill_blk, 0u, 0u, spill_buf, sizeof(spill_buf)) != 0) {
+        if (hks_hal_nand_prog_page(spill_blk, 0u, 0u, spill_buf, HKS_NAND_PAGE_BYTES) != 0) {
             return -1;
         }
     }
@@ -904,7 +904,7 @@ static int append_footer_at_offset(hks_flash_log_t *log,
 
 static int recover_open_session(hks_flash_log_t *log, size_t slot_idx) {
     hks_flash_session_meta_t *meta = &log->sessions[slot_idx];
-    uint8_t win[HKS_MAX_FRAME_BYTES + HKS_NAND_PAGE_BYTES];
+    uint8_t *win = log->scratch_win;
     size_t win_len = 0u;
 
     uint16_t cur_logical_blk = 0u;
@@ -1131,7 +1131,7 @@ int hks_flash_log_init(hks_flash_log_t *log) {
     }
 
     /* Scan SESSION_INDEX (blocks 2..5) for all valid pages */
-    index_loc_t locs[HKS_PART_SESSION_INDEX_BLOCKS * HKS_NAND_PAGES_PER_BLOCK];
+    index_loc_t *locs = (index_loc_t *)(void *)log->scratch_locs;
     size_t loc_count = 0u;
     uint16_t first_good_idx_blk = 0xFFFFu;
 
@@ -1144,8 +1144,8 @@ int hks_flash_log_init(hks_flash_log_t *log) {
             first_good_idx_blk = b;
         }
         for (uint8_t p = 0u; p < HKS_NAND_PAGES_PER_BLOCK; p++) {
-            uint8_t page_buf[HKS_NAND_PAGE_BYTES];
-            if (hks_hal_nand_read_page(b, p, 0u, page_buf, sizeof(page_buf)) != 0) {
+            uint8_t *page_buf = log->scratch_page;
+            if (hks_hal_nand_read_page(b, p, 0u, page_buf, HKS_NAND_PAGE_BYTES) != 0) {
                 continue;
             }
             uint32_t seq = 0u;
@@ -1217,8 +1217,8 @@ int hks_flash_log_init(hks_flash_log_t *log) {
         if (locs[i].kind != HKS_IDX_KIND_OP && (!have_complete_ckpt || i >= ckpt_end)) {
             continue;
         }
-        uint8_t page_buf[HKS_NAND_PAGE_BYTES];
-        if (hks_hal_nand_read_page(locs[i].block, locs[i].page, 0u, page_buf, sizeof(page_buf)) == 0) {
+        uint8_t *page_buf = log->scratch_page;
+        if (hks_hal_nand_read_page(locs[i].block, locs[i].page, 0u, page_buf, HKS_NAND_PAGE_BYTES) == 0) {
             apply_index_page(log, page_buf);
             if (locs[i].kind == HKS_IDX_KIND_OP) {
                 log->index_has_unckpt_ops = true;
@@ -1264,8 +1264,8 @@ int hks_flash_log_write_factory_cal(hks_flash_log_t *log, const hks_cal_block_t 
     if (log == NULL || cal == NULL) {
         return -1;
     }
-    uint8_t page[HKS_NAND_PAGE_BYTES];
-    memset(page, 0xFF, sizeof(page));
+    uint8_t *page = log->scratch_page;
+    memset(page, 0xFF, HKS_NAND_PAGE_BYTES);
     hks_put_u32_le(page + 0u, HKS_FCAL_MAGIC);
     hks_put_u16_le(page + 4u, 1u); /* version */
     hks_put_u16_le(page + 6u, 0u);
@@ -1285,7 +1285,7 @@ int hks_flash_log_write_factory_cal(hks_flash_log_t *log, const hks_cal_block_t 
             continue;
         }
         if (hks_hal_nand_erase_block(b) != 0 ||
-            hks_hal_nand_prog_page(b, 0u, 0u, page, sizeof(page)) != 0) {
+            hks_hal_nand_prog_page(b, 0u, 0u, page, HKS_NAND_PAGE_BYTES) != 0) {
             log->bad_blocks[b] = true;
             (void)hks_hal_nand_mark_bad_block(b);
             continue;
@@ -1601,8 +1601,8 @@ static int append_frame_with_drop_counts(hks_flash_log_t *log,
     if (log == NULL || log->state != HKS_FLASH_STATE_RECORDING) {
         return -1;
     }
-    uint8_t frame_buf[HKS_MAX_FRAME_BYTES];
-    const size_t flen = hks_frame_encode(frame_buf, sizeof(frame_buf),
+    uint8_t *frame_buf = log->scratch_frame;
+    const size_t flen = hks_frame_encode(frame_buf, HKS_MAX_FRAME_BYTES,
                                          msg_type, flags, log->rec_seq,
                                          timestamp_us, payload, payload_len);
     if (flen == 0u) {
@@ -1649,8 +1649,8 @@ int hks_flash_log_append_imu_batch(hks_flash_log_t *log,
     if (log == NULL || batch_hdr == NULL || samples == NULL) {
         return -1;
     }
-    uint8_t payload[HKS_MAX_PAYLOAD_BYTES];
-    const size_t plen = hks_encode_imu_batch(payload, sizeof(payload), batch_hdr, samples);
+    uint8_t *payload = log->scratch_payload;
+    const size_t plen = hks_encode_imu_batch(payload, HKS_MAX_PAYLOAD_BYTES, batch_hdr, samples);
     if (plen == 0u) {
         return -1;
     }
@@ -1671,8 +1671,8 @@ int hks_flash_log_append_high_g_batch(hks_flash_log_t *log,
     if (log == NULL || batch_hdr == NULL || samples == NULL) {
         return -1;
     }
-    uint8_t payload[HKS_MAX_PAYLOAD_BYTES];
-    const size_t plen = hks_encode_high_g_batch(payload, sizeof(payload), batch_hdr, samples);
+    uint8_t *payload = log->scratch_payload;
+    const size_t plen = hks_encode_high_g_batch(payload, HKS_MAX_PAYLOAD_BYTES, batch_hdr, samples);
     if (plen == 0u) {
         return -1;
     }
@@ -1936,7 +1936,7 @@ hks_status_code_t hks_flash_log_verify_session(hks_flash_log_t *log,
     hks_sha256_ctx_t sha_ctx;
     hks_sha256_init(&sha_ctx);
 
-    uint8_t buf[HKS_NAND_PAGE_BYTES];
+    uint8_t *buf = log->scratch_page;
     uint32_t off = 0u;
     while (off < m->byte_size) {
         const uint32_t rem = m->byte_size - off;

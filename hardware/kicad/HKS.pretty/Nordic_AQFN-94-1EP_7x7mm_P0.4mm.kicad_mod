@@ -104,4 +104,9 @@
   (pad "W1" smd circle (at -3.200 0.600) (size 0.200 0.200) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "W31" smd circle (at 3.200 0.600) (size 0.200 0.200) (layers "F.Cu" "F.Paste" "F.Mask"))
   (pad "Y2" smd circle (at -2.800 0.800) (size 0.200 0.200) (layers "F.Cu" "F.Paste" "F.Mask"))
+  (model "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Package_DFN_QFN.3dshapes/Nordic_AQFN-73-1EP_7x7mm_P0.5mm.step"
+    (offset (xyz 0 0.000 0))
+    (scale (xyz 1.000 1.000 1.000))
+    (rotate (xyz 0 0 0.0))
+  )
 )

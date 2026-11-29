@@ -12,7 +12,7 @@
       (rectangle (start -5.08 121.92) (end 5.08 -121.92) (stroke (width 0.254) (type default)) (fill (type background)))
     )
     (symbol "U1_nRF5340-QKAA_1_1"
-      (pin bidirectional line (at -7.62 119.38 0) (length 2.54) (name "VBUS_5V" (effects (font (size 1.0 1.0)))) (number "A5" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 119.38 0) (length 2.54) (name "VBUSOUT" (effects (font (size 1.0 1.0)))) (number "A5" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 119.38 180) (length 2.54) (name "DECA" (effects (font (size 1.0 1.0)))) (number "A13" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 116.84 0) (length 2.54) (name "DECD" (effects (font (size 1.0 1.0)))) (number "A15" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 116.84 180) (length 2.54) (name "PA17" (effects (font (size 1.0 1.0)))) (number "A17" (effects (font (size 1.0 1.0)))))
@@ -140,7 +140,7 @@
       (pin bidirectional line (at -7.62 17.78 0) (length 2.54) (name "VBAT" (effects (font (size 1.0 1.0)))) (number "19" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 17.78 180) (length 2.54) (name "VSYS" (effects (font (size 1.0 1.0)))) (number "20" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 15.24 0) (length 2.54) (name "VBUS_5V" (effects (font (size 1.0 1.0)))) (number "21" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 15.24 180) (length 2.54) (name "VBUS_5V" (effects (font (size 1.0 1.0)))) (number "22" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 15.24 180) (length 2.54) (name "VBUSOUT" (effects (font (size 1.0 1.0)))) (number "22" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 12.70 0) (length 2.54) (name "P23" (effects (font (size 1.0 1.0)))) (number "23" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 12.70 180) (length 2.54) (name "P24" (effects (font (size 1.0 1.0)))) (number "24" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 10.16 0) (length 2.54) (name "P25" (effects (font (size 1.0 1.0)))) (number "25" (effects (font (size 1.0 1.0)))))
@@ -154,27 +154,27 @@
       (pin bidirectional line (at -7.62 0.00 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "EP" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "U3_ICM-42688-P"
+  (symbol "U3_LSM6DS3TR-C"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "ICM-42688-P" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "LSM6DS3TR-C" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:LGA-14_2.5x3.0mm_P0.5mm" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "U3_ICM-42688-P_0_1"
+    (symbol "U3_LSM6DS3TR-C_0_1"
       (rectangle (start -5.08 20.32) (end 5.08 -20.32) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "U3_ICM-42688-P_1_1"
+    (symbol "U3_LSM6DS3TR-C_1_1"
       (pin bidirectional line (at -7.62 17.78 0) (length 2.54) (name "SPI4_MISO_P0.10" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 17.78 180) (length 2.54) (name "P2" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 15.24 0) (length 2.54) (name "P3" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 17.78 180) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 15.24 0) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 15.24 180) (length 2.54) (name "IMU_INT1_P0.04" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 12.70 0) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 12.70 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 10.16 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 10.16 180) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 7.62 0) (length 2.54) (name "IMU_INT2_P0.05" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 7.62 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "11" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 7.62 180) (length 2.54) (name "P10" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "P11" (effects (font (size 1.0 1.0)))) (number "11" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 5.08 180) (length 2.54) (name "SPI4_CS_IMU_N_P0.11" (effects (font (size 1.0 1.0)))) (number "12" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "SPI4_SCK_P0.08" (effects (font (size 1.0 1.0)))) (number "13" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "SPI4_MOSI_P0.09" (effects (font (size 1.0 1.0)))) (number "14" (effects (font (size 1.0 1.0)))))
@@ -236,38 +236,38 @@
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "P16" (effects (font (size 1.0 1.0)))) (number "16" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "U6_BMP581"
+  (symbol "U6_LPS22DFTR"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "BMP581" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "LPS22DFTR" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:LGA-10_2.0x2.0mm_P0.5mm" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "U6_BMP581_0_1"
+    (symbol "U6_LPS22DFTR_0_1"
       (rectangle (start -5.08 15.24) (end 5.08 -15.24) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "U6_BMP581_1_1"
+    (symbol "U6_LPS22DFTR_1_1"
       (pin bidirectional line (at -7.62 12.70 0) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 12.70 180) (length 2.54) (name "I2C0_SCL_1V8_P1.03" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 10.16 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 10.16 180) (length 2.54) (name "I2C0_SDA_1V8_P1.02" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 7.62 0) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 7.62 180) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "BARO_INT_P1.04" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 5.08 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "BARO_INT_P1.04" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "U7_W25N01JWZEIG"
+  (symbol "U7_MX35UF1G24AD-Z4I"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "W25N01JWZEIG" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "MX35UF1G24AD-Z4I" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:WSON-8-1EP_8x6mm_P1.27mm" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "U7_W25N01JWZEIG_0_1"
+    (symbol "U7_MX35UF1G24AD-Z4I_0_1"
       (rectangle (start -5.08 12.70) (end 5.08 -12.70) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "U7_W25N01JWZEIG_1_1"
+    (symbol "U7_MX35UF1G24AD-Z4I_1_1"
       (pin bidirectional line (at -7.62 10.16 0) (length 2.54) (name "QSPI_CS_N_P0.18" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 10.16 180) (length 2.54) (name "QSPI_IO1_MISO_P0.14" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 7.62 0) (length 2.54) (name "QSPI_IO2_WP_P0.15" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
@@ -339,28 +339,32 @@
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "USB_D_P" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "J1_USB4720-03-A"
+  (symbol "J1_USB4105-GF-A"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "USB4720-03-A" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "USB4105-GF-A" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:USB_C_Receptacle_GCT_USB4720-03-A_IP67" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "J1_USB4720-03-A_0_1"
-      (rectangle (start -5.08 17.78) (end 5.08 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))
+    (symbol "J1_USB4105-GF-A_0_1"
+      (rectangle (start -5.08 22.86) (end 5.08 -22.86) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "J1_USB4720-03-A_1_1"
-      (pin bidirectional line (at -7.62 15.24 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "A1" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 15.24 180) (length 2.54) (name "VBUS_5V" (effects (font (size 1.0 1.0)))) (number "A4" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 12.70 0) (length 2.54) (name "USB_CC1" (effects (font (size 1.0 1.0)))) (number "A5" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 12.70 180) (length 2.54) (name "USB_D_P" (effects (font (size 1.0 1.0)))) (number "A6" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 10.16 0) (length 2.54) (name "USB_D_N" (effects (font (size 1.0 1.0)))) (number "A7" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 10.16 180) (length 2.54) (name "USB_D_N" (effects (font (size 1.0 1.0)))) (number "B7" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 7.62 0) (length 2.54) (name "USB_D_P" (effects (font (size 1.0 1.0)))) (number "B6" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 7.62 180) (length 2.54) (name "USB_CC2" (effects (font (size 1.0 1.0)))) (number "B5" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "VBUS_5V" (effects (font (size 1.0 1.0)))) (number "B4" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 5.08 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "B1" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "S1" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "S2" (effects (font (size 1.0 1.0)))))
+    (symbol "J1_USB4105-GF-A_1_1"
+      (pin bidirectional line (at -7.62 20.32 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "A1" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 20.32 180) (length 2.54) (name "VBUS_5V" (effects (font (size 1.0 1.0)))) (number "A4" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 17.78 0) (length 2.54) (name "PB8" (effects (font (size 1.0 1.0)))) (number "B8" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 17.78 180) (length 2.54) (name "USB_CC1" (effects (font (size 1.0 1.0)))) (number "A5" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 15.24 0) (length 2.54) (name "USB_D_N" (effects (font (size 1.0 1.0)))) (number "B7" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 15.24 180) (length 2.54) (name "USB_D_P" (effects (font (size 1.0 1.0)))) (number "A6" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 12.70 0) (length 2.54) (name "USB_D_N" (effects (font (size 1.0 1.0)))) (number "A7" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 12.70 180) (length 2.54) (name "USB_D_P" (effects (font (size 1.0 1.0)))) (number "B6" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 10.16 0) (length 2.54) (name "PA8" (effects (font (size 1.0 1.0)))) (number "A8" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 10.16 180) (length 2.54) (name "USB_CC2" (effects (font (size 1.0 1.0)))) (number "B5" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 7.62 0) (length 2.54) (name "VBUS_5V" (effects (font (size 1.0 1.0)))) (number "B4" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 7.62 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "B1" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "S1" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 5.08 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "S2" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "S3" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "S4" (effects (font (size 1.0 1.0)))))
     )
   )
   (symbol "J2_TC2050-IDC-NL"
@@ -382,18 +386,19 @@
       (pin bidirectional line (at -7.62 0.00 0) (length 2.54) (name "NRESET" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "A1_2450AT18B0100001E"
+  (symbol "A1_RFANT3216120A5T"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "2450AT18B0100001E" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "RFANT3216120A5T" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:Johanson_2450AT18B100" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "A1_2450AT18B0100001E_0_1"
+    (symbol "A1_RFANT3216120A5T_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "A1_2450AT18B0100001E_1_1"
+    (symbol "A1_RFANT3216120A5T_1_1"
       (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "RF_ANT_FEED" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "P2" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 0.00 0) (length 2.54) (name "P3" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
     )
   )
   (symbol "Y1_NX2016SA-32MHz"
@@ -426,18 +431,20 @@
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "LFXO_XL2_P0.01" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "SW1_EVPAWCD4A"
+  (symbol "SW1_SKRPABE010"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "EVPAWCD4A" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SKRPABE010" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:SW_SPST_EVPAW" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "SW1_EVPAWCD4A_0_1"
-      (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+    (symbol "SW1_SKRPABE010_0_1"
+      (rectangle (start -5.08 7.62) (end 5.08 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "SW1_EVPAWCD4A_1_1"
-      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "PMIC_SHPHLD" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+    (symbol "SW1_SKRPABE010_1_1"
+      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "PMIC_SHPHLD" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 5.08 180) (length 2.54) (name "PMIC_SHPHLD" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
     )
   )
   (symbol "D1_ESD5Z5.0T1G"

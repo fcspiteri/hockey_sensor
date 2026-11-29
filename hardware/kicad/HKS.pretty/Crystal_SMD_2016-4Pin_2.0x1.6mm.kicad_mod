@@ -13,4 +13,9 @@
   (pad "2" smd roundrect (at 0.700 -0.500) (size 0.600 0.500) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "3" smd roundrect (at 0.700 0.500) (size 0.600 0.500) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "4" smd roundrect (at -0.700 0.500) (size 0.600 0.500) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
+  (model "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Crystal.3dshapes/Crystal_SMD_2016-4Pin_2.0x1.6mm.step"
+    (offset (xyz 0 0.000 0))
+    (scale (xyz 1.000 1.000 1.000))
+    (rotate (xyz 0 0 0.0))
+  )
 )

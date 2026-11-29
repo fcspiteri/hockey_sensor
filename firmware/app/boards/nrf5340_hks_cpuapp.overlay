@@ -1,0 +1,44 @@
+/* nRF5340-QKAA Pinmux & Bus Overlay matching hardware/ee/pinmux_and_buses.json */
+/ {
+    chosen {
+        zephyr,console = &cdc_acm_uart0;
+    };
+};
+
+&zephyr_udc0 {
+    cdc_acm_uart0: cdc_acm_uart0 {
+        compatible = "zephyr,cdc-acm-uart";
+    };
+};
+
+&spi4 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+    /* LSM6DS3TR-C @ 16 MHz */
+};
+
+&spi1 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+    /* Optional ADXL372 (DNP on 0-15g build) @ 8 MHz */
+};
+
+&i2c0 {
+    compatible = "nordic,nrf-twim";
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_FAST>;
+    /* MMC5983MA (0x30) + LPS22DFTR (0x5D) */
+};
+
+&i2c2 {
+    compatible = "nordic,nrf-twim";
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_FAST>;
+    /* nPM1300 (0x6B) */
+};
+
+&spi3 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+    /* MX35UF1G24AD-Z4I 1-bit SPI NAND @ 8 MHz */
+};

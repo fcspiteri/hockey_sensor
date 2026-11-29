@@ -91,6 +91,15 @@ typedef struct {
     size_t           page_fill;
     hks_sha256_ctx_t pre_footer_sha_ctx;
     uint32_t         file_crc_state;
+
+    /* Scratch buffers (kept out of C stack for Cortex-M33 safety) */
+    uint8_t          scratch_page[HKS_NAND_PAGE_BYTES];
+    uint8_t          scratch_page2[HKS_NAND_PAGE_BYTES];
+    uint8_t          scratch_page3[HKS_NAND_PAGE_BYTES];
+    uint8_t          scratch_win[HKS_MAX_FRAME_BYTES + HKS_NAND_PAGE_BYTES];
+    uint8_t          scratch_frame[HKS_MAX_FRAME_BYTES];
+    uint8_t          scratch_payload[HKS_MAX_PAYLOAD_BYTES];
+    uint8_t          scratch_locs[HKS_PART_SESSION_INDEX_BLOCKS * HKS_NAND_PAGES_PER_BLOCK * 16u];
 } hks_flash_log_t;
 
 /* Initialize NAND, scan BBM markers, load FACTORY_CAL, replay SESSION_INDEX,

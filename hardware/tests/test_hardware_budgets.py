@@ -211,18 +211,18 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         for required_part in (
             "nRF5340-QKAA",
             "nPM1300-QEAA-R",
-            "ICM-42688-P",
+            "LSM6DS3TR-C",
             "ADXL372BCCZ-RL7",
             "MMC5983MA",
-            "BMP581",
-            "W25N01JWZEIG",
+            "LPS22DFTR",
+            "MX35UF1G24AD-Z4I",
             "PCA9306DCUR",
             "SN74AXC1T45DRLR",
             "TPD4E05U06DQAR",
-            "USB4720-03-A",
-            "2450AT18B0100001E",
+            "USB4105-GF-A",
+            "RFANT3216120A5T",
             "502535-450mAh-LiPo",
-            "EVPAWCD4A",
+            "SKRPABE010",
             "LQM18DN100M70L",
             "BAT54WS",
             "GRM188R61E475KE11D",
@@ -276,7 +276,7 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
 
         ee_non_batt = sum(r["total_mass_g"] for r in self.ee_rows if r["subsystem_key"] != "battery")
         ee_batt = sum(r["total_mass_g"] for r in self.ee_rows if r["subsystem_key"] == "battery")
-        self.assertAlmostEqual(ee_non_batt, 3.8, places=3)
+        self.assertAlmostEqual(ee_non_batt, 3.78, places=3)
         self.assertAlmostEqual(ee_batt, 9.2, places=3)
 
         me_by_scope: dict[str, float] = {}
@@ -287,9 +287,9 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         self.assertAlmostEqual(me_by_scope["pod_battery"], ee_batt, places=3)
         self.assertAlmostEqual(me_by_scope["pod_me"], 11.0, places=3)
         pod_mass = me_by_scope["pod_ee"] + me_by_scope["pod_battery"] + me_by_scope["pod_me"]
-        self.assertAlmostEqual(pod_mass, 24.0, places=3)
+        self.assertAlmostEqual(pod_mass, 23.98, places=3)
         self.assertLessEqual(pod_mass, 28.0)
-        self.assertAlmostEqual(pod_mass + me_by_scope["accessory_strap"], 38.5, places=3)
+        self.assertAlmostEqual(pod_mass + me_by_scope["accessory_strap"], 38.48, places=3)
         self.assertLessEqual(pod_mass + me_by_scope["accessory_strap"], 40.0)
 
     def test_mechanical_envelope_stackup_environmental_and_frame_s(self) -> None:
@@ -388,7 +388,7 @@ class TestPowerAndStorageBudgetCalculator(unittest.TestCase):
             b_path = tmp / "ee_bom.csv"
             d_path = tmp / "me_dims.json"
 
-            # 1. Halve battery capacity_mah (450 -> 225) and double ICM-42688-P i_nom_ma (0.88 -> 1.76)
+            # 1. Halve battery capacity_mah (450 -> 225) and double primary IMU i_nom_ma
             mut_contract = copy.deepcopy(base_contract)
             mut_contract["hardware_abstraction"]["battery"]["capacity_mah"] = 225.0
             c_path.write_text(json.dumps(mut_contract), encoding="utf-8")
@@ -396,8 +396,8 @@ class TestPowerAndStorageBudgetCalculator(unittest.TestCase):
 
             mut_rows = copy.deepcopy(base_ee_rows)
             for row in mut_rows:
-                if row["part_number"] == "ICM-42688-P":
-                    row["i_nom_ma"] = "1.760"
+                if row["part_number"] == "LSM6DS3TR-C":
+                    row["i_nom_ma"] = "1.300"
             with b_path.open("w", encoding="utf-8", newline="") as f:
                 writer = csv.DictWriter(f, fieldnames=base_ee_fieldnames)
                 writer.writeheader()
@@ -433,7 +433,7 @@ class TestPowerAndStorageBudgetCalculator(unittest.TestCase):
             self.assertEqual(proc_mut.returncode, 0, msg=proc_mut.stderr)
             rep_mut = json.loads(proc_mut.stdout)
             self.assertAlmostEqual(rep_mut["battery"]["usable_capacity_add_mah"], 146.25, places=3)
-            self.assertAlmostEqual(rep_mut["rails_ma"]["nominal"]["1.8"], base_1v8_nom + 0.880, places=3)
+            self.assertAlmostEqual(rep_mut["rails_ma"]["nominal"]["1.8"], base_1v8_nom + 0.650, places=3)
             # Runtime must recalculate deterministically (not hardcoded ~210.59 h)
             self.assertLess(rep_mut["operating_modes"]["nominal_play"]["runtime_add_h"], 100.0)
 

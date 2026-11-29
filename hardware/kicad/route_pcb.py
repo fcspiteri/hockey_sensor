@@ -165,7 +165,7 @@ def _place_post_route_gnd_vias(board: "pcbnew.BOARD") -> int:
             if math.hypot(vx - hx, vy - hy) < hr + 0.45:
                 return False
         for ovx, ovy, ovr, onet in vias_info:
-            min_v_dist = 0.45 if onet == net_code else 0.51
+            min_v_dist = 0.55 if onet == net_code else 0.61
             if math.hypot(vx - ovx, vy - ovy) < min_v_dist:
                 return False
         for oref, opad, opx, opy, opw, oph, opnet in pads_info:
@@ -175,25 +175,25 @@ def _place_post_route_gnd_vias(board: "pcbnew.BOARD") -> int:
                 continue
             dx_g = max(0.0, abs(vx - opx) - opw / 2.0)
             dy_g = max(0.0, abs(vy - opy) - oph / 2.0)
-            min_p_gap = 0.05 if opnet == net_code else 0.305
+            min_p_gap = 0.05 if opnet == net_code else 0.355
             if math.hypot(dx_g, dy_g) < min_p_gap:
                 return False
         for x1, y1, x2, y2, tr, tnet, _tlayer in tracks_info:
             if tnet == net_code:
                 continue
-            if _seg_dist(vx, vy, x1, y1, x2, y2) < tr + 0.308:
+            if _seg_dist(vx, vy, x1, y1, x2, y2) < tr + 0.358:
                 return False
         return True
 
     def _add_pwr_via(vx: float, vy: float, net_code: int, px=None, py=None) -> None:
         via = pcbnew.PCB_VIA(board)
         via.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy)))
-        via.SetWidth(pcbnew.FromMM(0.40))
-        via.SetDrill(pcbnew.FromMM(0.20))
+        via.SetWidth(pcbnew.FromMM(0.50))
+        via.SetDrill(pcbnew.FromMM(0.30))
         via.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
         via.SetNetCode(net_code)
         board.Add(via)
-        vias_info.append((vx, vy, 0.20, net_code))
+        vias_info.append((vx, vy, 0.25, net_code))
         if px is not None and py is not None and math.hypot(vx - px, vy - py) > 0.01:
             trk = pcbnew.PCB_TRACK(board)
             trk.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py)))

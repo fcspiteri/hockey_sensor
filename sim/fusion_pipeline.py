@@ -58,7 +58,7 @@ _RINK_PRESETS: dict[str, dict[str, Any]] = {
 
 @dataclass
 class FusionConfig:
-    ekf_hz: int = 10
+    ekf_hz: int = 50
     output_hz: int = 50
     init_window_s: float = 5.0
     r_torso_m: float = 0.25
@@ -605,16 +605,26 @@ def run_fusion(
         state_macro = 1
 
     still_min_steps = int(round(5.0 * ekf_hz))
+    stoppage_max_steps = int(round(45.0 * ekf_hz))
     skate_min_steps = int(round(1.5 * ekf_hz))
     still_run = 0
     skate_run = 0
     for k in range(first_move_k, n_ekf):
-        is_still = (a_dyn_rms_ekf[k] < 0.055 * GRAVITY_MPS2) and (w_rms_ekf[k] < math.radians(8.5))
+        s0_k = int(i0_r[k])
+        s1_k = int(i1_r[k])
+        f_win_mean = np.mean(f_icm_B[s0_k:s1_k], axis=0)
+        theta_pitch = abs(math.atan2(float(f_win_mean[0]), max(1e-3, float(f_win_mean[2]))))
+        is_still = (
+            (a_dyn_rms_ekf[k] < 0.055 * GRAVITY_MPS2)
+            and (w_rms_ekf[k] < math.radians(8.5))
+            and (theta_pitch < math.radians(8.0))
+        )
         is_skate = a_dyn_rms_ekf[k] > 0.14 * GRAVITY_MPS2
         if state_macro != 1:
             if is_still:
                 still_run += 1
-                if still_run >= still_min_steps:
+                baro_bench_cue = (float(baro_ekf[k]) - P_ice_est) <= -1.5
+                if still_run >= stoppage_max_steps or (still_run >= still_min_steps and baro_bench_cue):
                     back_k = max(first_move_k, k - still_run + 1)
                     pre_macro[back_k : k + 1] = 1
                     state_macro = 1
@@ -687,14 +697,26 @@ def run_fusion(
                 if abs(cand_dip - dip0_deg) < cfg.mag_dip_tol_deg:
                     B_ref_W = cand_W
 
-    # Map mag samples onto EKF steps
-    aux_step_map: dict[int, np.ndarray] = {}
+    # Map mag samples onto EKF steps (average all samples falling into each bin)
+    aux_step_sum: dict[int, np.ndarray] = {}
+    aux_step_cnt: dict[int, int] = {}
     if aux_t.shape[0] > 0:
         for i in range(aux_t.shape[0]):
             if (aux_vflags[i] & int(AuxValidityFlag.MAG_FRESH)) != 0:
-                k_step = int(round((aux_t[i] - float(t_ekf[0])) / dt_ekf))
-                if 0 <= k_step < n_ekf:
-                    aux_step_map[k_step] = aux_m_B[i]
+                k_step = int(np.searchsorted(t_ekf, aux_t[i], side="left"))
+                if k_step >= n_ekf:
+                    k_step = n_ekf - 1
+                elif k_step > 0 and abs(aux_t[i] - t_ekf[k_step - 1]) < abs(t_ekf[k_step] - aux_t[i]):
+                    k_step -= 1
+                if k_step in aux_step_sum:
+                    aux_step_sum[k_step] += aux_m_B[i]
+                    aux_step_cnt[k_step] += 1
+                else:
+                    aux_step_sum[k_step] = aux_m_B[i].copy()
+                    aux_step_cnt[k_step] = 1
+    aux_step_map: dict[int, np.ndarray] = {
+        k_step: aux_step_sum[k_step] / float(aux_step_cnt[k_step]) for k_step in aux_step_sum
+    }
 
     # -----------------------------------------------------------------------
     # 4. Forward 15-State ES-EKF Loop (200 Hz Midpoint + 50 Hz Scalar Joseph)
@@ -753,7 +775,11 @@ def run_fusion(
         if s <= 1e-18:
             return
         k_gain = Ph / s
+        # O(N^2) algebraic equivalent of (I - K H) P (I - K H)^T + var * K K^T
         P -= k_gain[:, None] * Ph[None, :]
+        P_h = P @ h
+        P -= P_h[:, None] * k_gain[None, :]
+        P += var * (k_gain[:, None] * k_gain[None, :])
         dx += k_gain * (y_val - float(h @ dx))
 
     def axis_scalar_update(idx: int, sign: float, y_val: float, var: float) -> None:
@@ -764,6 +790,9 @@ def run_fusion(
             return
         k_gain = Ph / s
         P -= k_gain[:, None] * Ph[None, :]
+        P_h = P[:, idx] if sign > 0.0 else -P[:, idx]
+        P -= P_h[:, None] * k_gain[None, :]
+        P += var * (k_gain[:, None] * k_gain[None, :])
         dx += k_gain * (y_val - sign * float(dx[idx]))
 
     last_bench_anchor_k = -1000
@@ -955,14 +984,14 @@ def run_fusion(
             axis_scalar_update(5, 1.0, float(-v_cur[2]), var_v)
 
             var_w = cfg.sigma_zaru_w ** 2
-            w_res_S = w_cal_S[s0] - bg_cur
+            w_res_S = np.mean(w_cal_S[s0:s1], axis=0) - bg_cur
             axis_scalar_update(12, -1.0, float(-w_res_S[0]), var_w)
             axis_scalar_update(13, -1.0, float(-w_res_S[1]), var_w)
             axis_scalar_update(14, -1.0, float(-w_res_S[2]), var_w)
 
             # Gravity leveling (updates tilt theta, keeping ba decoupled during short windows)
             g_pred_B = R_k.T @ (-g_W) + R_BS @ ba_cur
-            y_grav = f_icm_B[s0] - g_pred_B
+            y_grav = np.mean(f_icm_B[s0:s1], axis=0) - g_pred_B
             H_grav_theta = R_k.T @ _skew(-g_W)
             var_g = cfg.sigma_grav ** 2
             for row_i in range(3):
@@ -1028,7 +1057,13 @@ def run_fusion(
                 psi_meas = math.atan2(float(m_W[1]), float(m_W[0]))
                 y_psi = _wrap_angle(psi_ref - psi_meas)
                 if (not abl.use_mag_gating) or abs(y_psi) < math.radians(45.0):
-                    axis_scalar_update(8, 1.0, float(y_psi), cfg.sigma_mag_yaw_rad ** 2)
+                    r2_xy = float(m_W[0] * m_W[0] + m_W[1] * m_W[1])
+                    if r2_xy > 1e-6:
+                        h_vec.fill(0.0)
+                        h_vec[6] = -float(m_W[0] * m_W[2]) / r2_xy
+                        h_vec[7] = -float(m_W[1] * m_W[2]) / r2_xy
+                        h_vec[8] = 1.0
+                        joseph_scalar_update(h_vec, float(y_psi), cfg.sigma_mag_yaw_rad ** 2)
 
         # Symmetrize & floor covariance once per step
         P = 0.5 * (P + P.T)
@@ -1117,7 +1152,7 @@ def run_fusion(
         up_factor = cfg.output_hz // ekf_hz
         n_out = n_ekf * up_factor
         dt_out = dt_ekf / up_factor
-        t_out = np.arange(n_out, dtype=np.float64) * dt_out + float(t_ekf[0])
+        t_out = (1.0 - alpha[:, 0]) * t_ekf[k0_arr] + alpha[:, 0] * t_ekf[k1_arr]
         k_float = np.clip(np.arange(n_out, dtype=np.float64) / up_factor, 0.0, float(n_ekf - 1))
         k0_arr = np.floor(k_float).astype(np.int32)
         k1_arr = np.minimum(n_ekf - 1, k0_arr + 1)
@@ -1272,11 +1307,15 @@ def run_fusion(
             hi_mask = sl_raw_spd > 5.0
             bouts = 0
             in_bout = False
-            for flag in hi_mask:
-                if flag and not in_bout:
-                    bouts += 1
+            last_hi_t = -1e9
+            for b_idx, flag in enumerate(hi_mask):
+                t_cur_b = float(t_out[i + b_idx])
+                if flag:
+                    if not in_bout and (t_cur_b - last_hi_t) >= 1.0:
+                        bouts += 1
                     in_bout = True
-                elif not flag:
+                    last_hi_t = t_cur_b
+                else:
                     in_bout = False
 
             shifts.append(

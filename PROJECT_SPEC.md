@@ -13,7 +13,7 @@
 ### 1.1 Hard System Requirements (Traceable to Request)
 | ID | Requirement | Specification Lock |
 |---|---|---|
-| **R1.1** | Tracked Player Metrics (5) | **Speed** (`m/s`), **Acceleration** (`m/s^2`, `0–200 g`), **On-Ice 2D Position** (`(x, y)` in rink frame `W`), **Shift Length** (`s`), **Distance Skated** (`m`) |
+| **R1.1** | Tracked Player Metrics (5) | **Speed** (`m/s`), **Acceleration** (`m/s^2`, `0–15 g`), **On-Ice 2D Position** (`(x, y)` in rink frame `W`), **Shift Length** (`s`), **Distance Skated** (`m`) |
 | **R1.2** | Anchor-Free Indoor Operation | `gps_enabled = false`, `external_anchors_enabled = false`; all sensing on-chest (`nRF5340-QKAA` + 9-DOF + high-g + baro) |
 | **R2.1** | Under-Jersey Low-Profile Packaging | `52.0 × 36.0 × 10.5 mm`, `~24 g` (`<= 28 g` max), `IP67` chamfered PC+ABS + Shore 70A TPU overmold, worn in compression shirt pocket or 25 mm chest strap |
 | **R2.2** | Cold-Rated Battery Life (`>= 2 h`) | `450 mAh` `502535` LiPo derated to `65%` (`292.5 mAh`) at `0 °C` + aging: **`234.3 h`** nominal (`1.249 mA`), **`91.3 h`** worst-case (`3.205 mA`) (`45.6×` margin) |
@@ -109,7 +109,7 @@ Sliding `1.0 s` window (`0.25 s` step) computes stride-band power $P_{\text{stri
 ### 5.3 Honest Quantified Error Bounds & Failure Modes (All 5 Tracked Metrics)
 | Tracked Metric | Nominal Target (Calibrated) | Worst-Case Real-Rink Bound | Primary Error / Failure Mode |
 |---|---|---|---|
-| **1. Acceleration (`0–200 g`)** | `±1% FS` (`ICM` `±16 g`), `±2% FS` (`ADXL372` `±200 g`) | `±2% FS` sensor; `-10% to -25%` chest-pad mechanical damping | Soft-tissue / base-layer / shoulder-pad viscoelastic attenuation relative to skeletal sternum impact |
+| **1. Acceleration (`0–15 g`)** | `±1% FS` (`U3` `±16 g` primary IMU; `U4` `ADXL372` DNP on `0–15 g` build) | `±2% FS` sensor; `-10% to -25%` chest-pad mechanical damping | Soft-tissue / base-layer / shoulder-pad viscoelastic attenuation relative to skeletal sternum impact |
 | **2. Shift Length (`s`)** | `±1.5 s` boundary error (`>= 95%` shift F1) | `±2.0–3.0 s` boundary error | Standing completely motionless on-ice `> 45 s` (injury/video review delay) misclassified as `BENCH` |
 | **3. Instantaneous Speed (`m/s`)** | `±0.4 m/s` RMSE | `±0.6–0.8 m/s` RMSE (`~8–12%`) | Prolonged passive coasting (`GLIDING`), backward skating, or uncalibrated stride-to-speed coefficient |
 | **4. Distance Skated (`m`)** | `±5%` (with `player_height_cm` & 1-min cal) | `±8–12%` per session | Unentered player height / skating efficiency variance (`±10%` scale bias) |

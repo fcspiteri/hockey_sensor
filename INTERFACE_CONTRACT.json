@@ -87,15 +87,15 @@
       "unit": "m/s^2",
       "wire_type": "int16",
       "analytics_type": "float64",
-      "operating_range": [-2008.40192, 2008.40192],
-      "tolerance": "0.0047884033203125 (m/s^2)/LSB primary (+/-16g, +/-1% FS); 0.980665 (m/s^2)/LSB high-g (+/-200g nominal, [-2048,+2047] = [-2008.40,+2007.42] m/s^2, +/-2% FS sensor; -10% to -25% chest-pad damping)"
+      "operating_range": [-156.9064, 156.9064],
+      "tolerance": "0.0047884033203125 (m/s^2)/LSB primary (+/-16g, covering 0-15g requirement, +/-1% FS); optional 0.980665 (m/s^2)/LSB high-g (ADXL372 DNP on baseline 0-15g build)"
     },
     "angular_velocity": {
       "unit": "rad/s",
       "wire_type": "int16",
       "analytics_type": "float64",
       "operating_range": [-34.906585, 34.906585],
-      "tolerance": "0.001064225153655079 (rad/s)/LSB (+/-2000 dps, bias <= 0.005 rad/s)"
+      "tolerance": "0.0012217304763960306 (rad/s)/LSB (LSM6DS3TR-C 70.0 mdps/LSB @ +/-2000 dps, bias <= 0.005 rad/s)"
     },
     "magnetic_flux": {
       "unit": "uT",
@@ -1346,7 +1346,7 @@
       "mag_odr_hz": 50,
       "baro_odr_hz": 25,
       "accel_scale_mps2_per_lsb": 0.0047884033203125,
-      "gyro_scale_rads_per_lsb": 0.001064225153655079,
+      "gyro_scale_rads_per_lsb": 0.0012217304763960306,
       "high_g_scale_mps2_per_lsb": 0.980665,
       "mag_scale_ut_per_lsb": 0.006103515625,
       "rink_preset": "NHL_200X85FT",

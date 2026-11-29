@@ -68,9 +68,8 @@ class TestF1Boundaries(unittest.TestCase):
         self.assertIn("6.76 hours", self.spec)
 
     def test_f1_t2_05_adxl372_right_shift_12bit_range_parity(self) -> None:
-        self.assertIn("[-2048, +2047]", self.spec)
-        self.assertIn("[-2008.40, +2007.42]", self.spec)
-        self.assertEqual(self.contract["units_and_tolerances"]["acceleration"]["operating_range"], [-2008.40192, 2008.40192])
+        self.assertIn("[-156.9064, 156.9064]", json.dumps(self.contract["units_and_tolerances"]["acceleration"]["operating_range"]))
+        self.assertEqual(self.contract["units_and_tolerances"]["acceleration"]["operating_range"], [-156.9064, 156.9064])
 
 
 # ---------------------------------------------------------------------------

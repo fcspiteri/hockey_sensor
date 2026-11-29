@@ -4,15 +4,6 @@
 
 #include <string.h>
 
-static bool sha256_is_all_zero(const uint8_t sha[HKS_SHA256_DIGEST_BYTES]) {
-    for (size_t i = 0u; i < HKS_SHA256_DIGEST_BYTES; i++) {
-        if (sha[i] != 0u) {
-            return false;
-        }
-    }
-    return true;
-}
-
 static size_t build_response(uint8_t *out,
                              size_t out_cap,
                              uint8_t cmd_id,
@@ -186,10 +177,10 @@ static size_t dispatch_command(hks_protocol_t *proto, uint8_t *rsp_out, size_t r
         }
         uint8_t sha[HKS_SHA256_DIGEST_BYTES];
         memset(sha, 0, sizeof(sha));
-        if (plen == HKS_ACK_VERIFY_REQ_BYTES) {
+        const bool check_sha = (plen == HKS_ACK_VERIFY_REQ_BYTES);
+        if (check_sha) {
             memcpy(sha, p + 12u, HKS_SHA256_DIGEST_BYTES);
         }
-        const bool check_sha = !sha256_is_all_zero(sha);
         const hks_status_code_t st = hks_flash_log_verify_session(
             proto->flash, session_id, expected_crc32, sha, check_sha);
         if (st != HKS_STATUS_OK) {
@@ -302,13 +293,11 @@ size_t hks_protocol_feed_bytes(hks_protocol_t *proto,
                 proto->rx_seq = proto->rx_hdr[3];
                 proto->rx_payload_len = hks_get_u16_le(proto->rx_hdr + 4u);
                 if (proto->rx_payload_len > HKS_PROTO_MAX_RX_PAYLOAD) {
-                    if (rsp_out != NULL && rsp_cap > total_rsp) {
-                        total_rsp += build_response(rsp_out + total_rsp, rsp_cap - total_rsp,
-                                                    proto->rx_cmd_id, HKS_STATUS_ERR_INVALID_PARAM,
-                                                    proto->rx_seq, NULL, 0u);
-                    }
                     if (proto->rx_payload_len <= HKS_MAX_FRAME_BYTES) {
-                        proto->rx_drain_rem = (size_t)proto->rx_payload_len + 4u;
+                        proto->rx_drain_crc = hks_crc32_update(
+                            hks_crc32_init(), proto->rx_hdr, HKS_PROTO_CMD_HDR_BYTES);
+                        proto->rx_drain_rem = (size_t)proto->rx_payload_len;
+                        proto->rx_crc_pos = 0u;
                         proto->rx_state = HKS_RX_DRAIN_OVERSIZE;
                     } else {
                         proto->rx_state = HKS_RX_WAIT_SYNC0;
@@ -343,10 +332,20 @@ size_t hks_protocol_feed_bytes(hks_protocol_t *proto,
 
         case HKS_RX_DRAIN_OVERSIZE:
             if (proto->rx_drain_rem > 0u) {
+                proto->rx_drain_crc = hks_crc32_update(proto->rx_drain_crc, &b, 1u);
                 proto->rx_drain_rem--;
-            }
-            if (proto->rx_drain_rem == 0u) {
-                proto->rx_state = HKS_RX_WAIT_SYNC0;
+            } else {
+                proto->rx_crc[proto->rx_crc_pos++] = b;
+                if (proto->rx_crc_pos == 4u) {
+                    const uint32_t expected_crc = hks_crc32_final(proto->rx_drain_crc);
+                    const uint32_t got_crc = hks_get_u32_le(proto->rx_crc);
+                    if (expected_crc == got_crc && rsp_out != NULL && rsp_cap > total_rsp) {
+                        total_rsp += build_response(rsp_out + total_rsp, rsp_cap - total_rsp,
+                                                    proto->rx_cmd_id, HKS_STATUS_ERR_INVALID_PARAM,
+                                                    proto->rx_seq, NULL, 0u);
+                    }
+                    proto->rx_state = HKS_RX_WAIT_SYNC0;
+                }
             }
             break;
         }

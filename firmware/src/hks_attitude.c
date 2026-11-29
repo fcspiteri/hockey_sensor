@@ -242,7 +242,7 @@ void hks_attitude_step(hks_attitude_t *att,
         }
     }
 
-    if (att->high_g_active && att->has_high_g_sample) {
+    if (att->high_g_active && hg_sample_opt != NULL && att->has_high_g_sample) {
         att->f_b[0] = att->last_high_g_b[0];
         att->f_b[1] = att->last_high_g_b[1];
         att->f_b[2] = att->last_high_g_b[2];
@@ -252,8 +252,10 @@ void hks_attitude_step(hks_attitude_t *att,
         att->f_b[2] = a_icm_b[2];
     }
 
-    if (att->high_g_active) {
+    if (att->high_g_active && (hg_sample_opt != NULL || att->has_high_g_sample)) {
         local_out.frame_flags |= (uint8_t)(HKS_FLAG_ACCEL_SAT | HKS_FLAG_HIGH_G_ACTIVE);
+    } else if (att->high_g_active) {
+        local_out.frame_flags |= (uint8_t)HKS_FLAG_ACCEL_SAT;
     }
     if (raw_gyro_sat) {
         local_out.frame_flags |= (uint8_t)HKS_FLAG_GYRO_SAT;

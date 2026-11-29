@@ -3,7 +3,7 @@
   (generator "pcbnew")
   (generator_version "8.0")
   (layer "F.Cu")
-  (descr "W25N01JWZEIG - 1 Gbit (128 MiB) SLC NAND flash on P0.13..P0.18")
+  (descr "MX35UF1G24AD-Z4I - 1 Gbit (128 MiB) SLC NAND flash on P0.13..P0.18")
   (property "Reference" "REF**" (at 0 -4.600 0) (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11))))
   (property "Value" "WSON-8-1EP_8x6mm_P1.27mm" (at 0 4.600 0) (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11))))
   (attr smd)
@@ -18,4 +18,9 @@
   (pad "7" smd roundrect (at 2.900 -0.635) (size 0.800 0.500) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "8" smd roundrect (at 2.900 -1.905) (size 0.800 0.500) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "9" smd roundrect (at 0.000 0.000) (size 3.400 4.300) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
+  (model "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Package_SON.3dshapes/WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm.step"
+    (offset (xyz 0 0.000 0))
+    (scale (xyz 1.000 1.600 1.000))
+    (rotate (xyz 0 0 0.0))
+  )
 )

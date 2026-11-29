@@ -587,14 +587,21 @@ class SerialCdcTransport:
         return bytes(buf)
 
     def exchange(self, request_frame: bytes) -> bytes:
+        if hasattr(self._ser, "reset_input_buffer"):
+            self._ser.reset_input_buffer()
         self._ser.write(request_frame)
         self._ser.flush()
-        hdr = self._read_exact(RSP_HEADER_STRUCT.size)
-        sync, _cmd, _st, _seq, _rsv, payload_len = RSP_HEADER_STRUCT.unpack(hdr)
-        if sync != RSP_SYNC:
-            raise BadResponseFrameError(f"Serial sync mismatch: 0x{sync:04X}")
-        tail = self._read_exact(payload_len + CRC_STRUCT.size)
-        return hdr + tail
+        try:
+            hdr = self._read_exact(RSP_HEADER_STRUCT.size)
+            sync, _cmd, _st, _seq, _rsv, payload_len = RSP_HEADER_STRUCT.unpack(hdr)
+            if sync != RSP_SYNC:
+                raise BadResponseFrameError(f"Serial sync mismatch: 0x{sync:04X}")
+            tail = self._read_exact(payload_len + CRC_STRUCT.size)
+            return hdr + tail
+        except Exception:
+            if hasattr(self._ser, "reset_input_buffer"):
+                self._ser.reset_input_buffer()
+            raise
 
 
 # ---------------------------------------------------------------------------

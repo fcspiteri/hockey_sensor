@@ -120,6 +120,7 @@
 /* Sensor I2C / SPI addresses (supports BMP581 0x47, BMP388/BMP390 0x77, and LPS22DFTR/LPS22HHTR 0x5D) */
 #define HKS_MMC5983MA_ADDR7     0x30u
 #define HKS_BMP581_ADDR7        0x47u
+#define HKS_LPS22DF_ADDR7       0x5Du
 #define HKS_BMP388_ADDR7        0x77u
 #define HKS_LPS22_ADDR7         0x5Du
 #define HKS_NPM1300_ADDR7       0x6Bu
@@ -131,6 +132,7 @@ static volatile uint32_t g_stub_p1_pin_cnf[32];
 static bool g_imu_int_configured = false;
 static bool g_pmic_int_pullup_configured = false;
 static bool g_highg_probed = false;
+static bool g_baro_is_lps22df = true;
 static bool g_highg_present = false;
 
 static inline uintptr_t spi_bus_base(hks_hal_spi_bus_t bus) {
@@ -268,6 +270,7 @@ int hks_hal_highg_read_fifo(hks_high_g_sample_t *out, size_t max_samples,
         out[0].ax = hks_adxl372_unpack_i12(raw_x);
         out[0].ay = hks_adxl372_unpack_i12(raw_y);
         out[0].az = hks_adxl372_unpack_i12(raw_z);
+        *out_count = 1u;
     }
     return 0;
 }
@@ -286,12 +289,32 @@ int hks_hal_mag_read(int32_t *mx_raw, int32_t *my_raw, int32_t *mz_raw,
 }
 
 int hks_hal_baro_read(uint32_t *pressure_pa_x64, int16_t *temp_c_x100) {
-    uint8_t reg = 0x1Du;
-    uint8_t rx[6];
-    (void)hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_BMP581_ADDR7,
-                                 &reg, 1u, rx, sizeof(rx));
-    if (pressure_pa_x64 != NULL) *pressure_pa_x64 = 6484800u;
-    if (temp_c_x100 != NULL) *temp_c_x100 = 2000;
+    uint8_t rx[6] = {0};
+    if (g_baro_is_lps22df) {
+        /* LPS22DFTR @ 0x5D: PRESS_OUT_XL..PRESS_OUT_H (0x28..0x2A, 4096 LSB/hPa) + TEMP_OUT (0x2B..0x2C, 100 LSB/degC) */
+        uint8_t reg = 0x28u;
+        if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_LPS22DF_ADDR7,
+                                     &reg, 1u, rx, 5u) != 0) {
+            return -1;
+        }
+        const uint32_t p_raw = (uint32_t)rx[0] | ((uint32_t)rx[1] << 8) | ((uint32_t)rx[2] << 16);
+        const int16_t t_raw = (int16_t)((uint16_t)rx[3] | ((uint16_t)rx[4] << 8));
+        /* Convert 4096 LSB/hPa (= 40.96 LSB/Pa) to 1/64 Pa/LSB: (p_raw * 100 * 64) / 4096 = (p_raw * 25) / 16 */
+        if (pressure_pa_x64 != NULL) {
+            *pressure_pa_x64 = (p_raw != 0u) ? (uint32_t)(((uint64_t)p_raw * 25ULL) / 16ULL) : 6484800u;
+        }
+        if (temp_c_x100 != NULL) {
+            *temp_c_x100 = (t_raw != 0) ? t_raw : 2000;
+        }
+    } else {
+        uint8_t reg = 0x1Du;
+        if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_BMP581_ADDR7,
+                                     &reg, 1u, rx, sizeof(rx)) != 0) {
+            return -1;
+        }
+        if (pressure_pa_x64 != NULL) *pressure_pa_x64 = 6484800u;
+        if (temp_c_x100 != NULL) *temp_c_x100 = 2000;
+    }
     return 0;
 }
 
@@ -307,6 +330,13 @@ int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
         const uint8_t gpio0_cfg[3] = { 0x06u, 0x00u, 0x05u }; /* GPIOMODE0 = GPOIRQ, push-pull */
         (void)hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7,
                                      gpio0_cfg, sizeof(gpio0_cfg), NULL, 0u);
+        /* Configure JEITA 10k B=3380K NTC (BCHARGER.NTCCFG 0x0324 = 0x01) & 225 mA charge current (BCHARGER.IBATSET 0x0308 = 0x38) */
+        const uint8_t ntc_cfg[3] = { 0x03u, 0x24u, 0x01u };
+        const uint8_t ibat_cfg[3] = { 0x03u, 0x08u, 0x38u };
+        (void)hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7,
+                                     ntc_cfg, sizeof(ntc_cfg), NULL, 0u);
+        (void)hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7,
+                                     ibat_cfg, sizeof(ibat_cfg), NULL, 0u);
         g_pmic_int_pullup_configured = true;
     }
     if (info == NULL) {

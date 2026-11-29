@@ -17,4 +17,9 @@
   (pad "6" smd roundrect (at 1.050 0.250) (size 0.550 0.280) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "7" smd roundrect (at 1.050 -0.250) (size 0.550 0.280) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "8" smd roundrect (at 1.050 -0.750) (size 0.550 0.280) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
+  (model "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Package_SO.3dshapes/VSSOP-8_2.3x2mm_P0.5mm.step"
+    (offset (xyz 0 0.000 0))
+    (scale (xyz 1.000 1.000 1.000))
+    (rotate (xyz 0 0 0.0))
+  )
 )

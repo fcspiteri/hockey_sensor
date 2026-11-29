@@ -11,4 +11,9 @@
   (fp_rect (start -1.400 -0.800) (end 1.400 0.800) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))
   (pad "1" smd roundrect (at -1.000 0.000) (size 0.600 0.700) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "2" smd roundrect (at 1.000 0.000) (size 0.600 0.700) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
+  (model "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Diode_SMD.3dshapes/D_SOD-323.step"
+    (offset (xyz 0 0.000 0))
+    (scale (xyz 1.000 1.000 1.000))
+    (rotate (xyz 0 0 0.0))
+  )
 )

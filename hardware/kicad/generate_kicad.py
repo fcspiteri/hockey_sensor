@@ -33,6 +33,58 @@ BOARD_L_MM = 38.0  # along +X_S (KiCad Y: 81.0 .. 119.0)
 BOARD_THICK_MM = 0.80
 
 
+KICAD_3DMODEL_DIR = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels"
+
+# Mapping from footprint short name -> (relative .step path under KICAD_3DMODEL_DIR, rot_z_deg, offset_y_mm, scale_xyz)
+FP_3D_MODELS: dict[str, tuple[str, float, float, tuple[float, float, float]]] = {
+    "C_0402_1005Metric": ("Capacitor_SMD.3dshapes/C_0402_1005Metric.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "C_0603_1608Metric": ("Capacitor_SMD.3dshapes/C_0603_1608Metric.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "R_0402_1005Metric": ("Resistor_SMD.3dshapes/R_0402_1005Metric.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "L_0402_1005Metric": ("Inductor_SMD.3dshapes/L_0402_1005Metric.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "L_0402_1005Metric_Vert": ("Inductor_SMD.3dshapes/L_0402_1005Metric.step", 90.0, 0.0, (1.0, 1.0, 1.0)),
+    "L_0603_1608Metric": ("Inductor_SMD.3dshapes/L_0603_1608Metric.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "L_0603_1608Metric_Vert": ("Inductor_SMD.3dshapes/L_0603_1608Metric.step", 90.0, 0.0, (1.0, 1.0, 1.0)),
+    "L_2016_2016Metric": ("Inductor_SMD.3dshapes/L_Murata_DFE201610P.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "LED_0603_1608Metric": ("LED_SMD.3dshapes/LED_0603_1608Metric.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "D_SOD-523": ("Diode_SMD.3dshapes/D_SOD-523.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "D_SOD-323": ("Diode_SMD.3dshapes/D_SOD-323.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "SOT-563": ("Package_TO_SOT_SMD.3dshapes/SOT-563.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "VSSOP-8_2.3x2mm_P0.5mm": ("Package_SO.3dshapes/VSSOP-8_2.3x2mm_P0.5mm.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "USON-10_2.5x1.0mm_P0.5mm": ("Package_SON.3dshapes/WSON-10-1EP_2x3mm_P0.5mm_EP0.84x2.4mm.step", 0.0, 0.0, (1.1, 0.7, 1.0)),
+    "QFN-32-1EP_5x5mm_P0.5mm": ("Package_DFN_QFN.3dshapes/QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "Nordic_AQFN-94-1EP_7x7mm_P0.4mm": ("Package_DFN_QFN.3dshapes/Nordic_AQFN-73-1EP_7x7mm_P0.5mm.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "WSON-8-1EP_8x6mm_P1.27mm": ("Package_SON.3dshapes/WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm.step", 0.0, 0.0, (1.0, 1.6, 1.0)),
+    "LGA-14_2.5x3.0mm_P0.5mm": ("Package_LGA.3dshapes/Bosch_LGA-14_3x2.5mm_P0.5mm.step", 90.0, 0.0, (1.0, 1.0, 1.0)),
+    "LGA-16_3.0x3.25mm_P0.5mm": ("Package_LGA.3dshapes/LGA-16_3x3mm_P0.5mm.step", 0.0, 0.0, (1.0, 1.08, 1.0)),
+    "LGA-16_3.0x3.0mm_P0.5mm": ("Package_LGA.3dshapes/LGA-16_3x3mm_P0.5mm.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "LGA-10_2.0x2.0mm_P0.5mm": ("Package_LGA.3dshapes/ST_HLGA-10_2x2mm_P0.5mm_LayoutBorder3x2y.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "Crystal_SMD_2016-4Pin_2.0x1.6mm": ("Crystal.3dshapes/Crystal_SMD_2016-4Pin_2.0x1.6mm.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "Crystal_SMD_2012-2Pin_2.0x1.2mm": ("Capacitor_SMD.3dshapes/C_0805_2012Metric.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "SW_SPST_EVPAW": ("Button_Switch_SMD.3dshapes/SW_SPST_Panasonic_EVQPL_3PL_5PL_PT_A08.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "Johanson_2450AT18B100": ("RF_Antenna.3dshapes/Johanson_2450AT18x100.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "USB_C_Receptacle_GCT_USB4720-03-A_IP67": ("Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+}
+
+
+def _footprint_3d_model_sexpr(fp_short: str, indent: str = "    ", hide: bool = False) -> list[str]:
+    m = FP_3D_MODELS.get(fp_short)
+    if not m:
+        return []
+    rel_path, rot_z, off_y, (sx, sy, sz) = m
+    full_path = f"{KICAD_3DMODEL_DIR}/{rel_path}"
+    hide_line = [f"{indent}  (hide yes)"] if hide else []
+    return (
+        [f'{indent}(model "{full_path}"']
+        + hide_line
+        + [
+            f"{indent}  (offset (xyz 0 {off_y:.3f} 0))",
+            f"{indent}  (scale (xyz {sx:.3f} {sy:.3f} {sz:.3f}))",
+            f"{indent}  (rotate (xyz 0 0 {rot_z:.1f}))",
+            f"{indent})",
+        ]
+    )
+
+
 def _det_uuid(seed_str: str) -> str:
     return str(uuid.uuid5(uuid.NAMESPACE_OID, f"hockey_sensor_kicad_v1:{seed_str}"))
 
@@ -69,6 +121,7 @@ NET_LIST: list[str] = [
     "",
     "GND",
     "VBUS_5V",
+    "VBUSOUT",
     "VBAT",
     "VSYS",
     "VDD_1V8",
@@ -175,6 +228,57 @@ def _ic_dual_row_pads(
         pads.append((pnum, round(span_x / 2.0, 3), y, pw, ph, pin_nets.get(pnum, "GND")))
     if ep_net is not None:
         pads.append((str(n_pins + 1), 0.0, 0.0, ep_w, ep_h, ep_net))
+    return tuple(pads)
+
+
+def _ic_lga_4sided_pads(
+    n_left: int,
+    n_bottom: int,
+    span_x: float,
+    span_y: float,
+    pitch: float,
+    pw: float,
+    ph: float,
+    pin_nets: dict[str, str],
+) -> tuple[tuple[str, float, float, float, float, str], ...]:
+    """4-sided perimeter LGA pads (CCW from top-left Pin 1): left, bottom, right, top."""
+    pads: list[tuple[str, float, float, float, float, str]] = []
+    idx = 1
+    y0_l = -0.5 * (n_left - 1) * pitch
+    for i in range(n_left):
+        pnum = str(idx)
+        pads.append((pnum, round(-span_x / 2.0, 3), round(y0_l + i * pitch, 3), pw, ph, pin_nets.get(pnum, "")))
+        idx += 1
+    x0_b = -0.5 * (n_bottom - 1) * pitch
+    for i in range(n_bottom):
+        pnum = str(idx)
+        pads.append((pnum, round(x0_b + i * pitch, 3), round(span_y / 2.0, 3), ph, pw, pin_nets.get(pnum, "")))
+        idx += 1
+    for i in range(n_left):
+        pnum = str(idx)
+        pads.append((pnum, round(span_x / 2.0, 3), round(-y0_l - i * pitch, 3), pw, ph, pin_nets.get(pnum, "")))
+        idx += 1
+    for i in range(n_bottom):
+        pnum = str(idx)
+        pads.append((pnum, round(-x0_b - i * pitch, 3), round(-span_y / 2.0, 3), ph, pw, pin_nets.get(pnum, "")))
+        idx += 1
+    return tuple(pads)
+
+
+def _ic_adxl372_lga16_pads(pin_nets: dict[str, str]) -> tuple[tuple[str, float, float, float, float, str], ...]:
+    """ADXL372 CC-16-4 3.0x3.25mm LGA-16: Pin 1 top center, 2..8 left, 9 bottom center, 10..16 right."""
+    pads: list[tuple[str, float, float, float, float, str]] = [
+        ("1", 0.0, -1.425, 0.25, 0.45, pin_nets.get("1", "")),
+    ]
+    for i in range(7):
+        pnum = str(2 + i)
+        y = round(-1.50 + i * 0.50, 3)
+        pads.append((pnum, -1.25, y, 0.45, 0.25, pin_nets.get(pnum, "")))
+    pads.append(("9", 0.0, 1.425, 0.25, 0.45, pin_nets.get("9", "")))
+    for i in range(7):
+        pnum = str(10 + i)
+        y = round(1.50 - i * 0.50, 3)
+        pads.append((pnum, 1.25, y, 0.45, 0.25, pin_nets.get(pnum, "")))
     return tuple(pads)
 
 
@@ -333,7 +437,7 @@ def build_placements() -> list[ComponentPlacement]:
     u1_nets: dict[str, str] = {b: "VDD_1V8" for b in u1_vdd_balls}
     u1_nets.update({b: "GND" for b in u1_gnd_balls})
     u1_nets.update({
-        "A5": "VBUS_5V",
+        "A5": "VBUSOUT",
         "A13": "DECA",
         "A15": "DECD",
         "A21": "NRF_DCC",
@@ -386,7 +490,7 @@ def build_placements() -> list[ComponentPlacement]:
     #   7=GPIO0(PMIC_INT_P1.05), 8=GPIO1(NC), 9=GPIO2(NC), 10=GPIO3(NC), 11=GPIO4(NC), 12=VDDIO(VDD_1V8),
     #   13=SDA(I2C2_PMIC_SDA_P0.23), 14=SCL(I2C2_PMIC_SCL_P0.24), 15=SHPHLD(PMIC_SHPHLD),
     #   16=VSET2(PMIC_VSET2), 17=VSET1(PMIC_VSET1), 18=NTC(PMIC_NTC), 19=VBAT, 20=VSYS,
-    #   21=VBUS(VBUS_5V), 22=VBUSOUT(VBUS_5V), 23..31=NC(CC1/CC2/LED0..2/LSIN1..2/LSOUT1..2 unused),
+    #   21=VBUS(VBUS_5V), 22=VBUSOUT(VBUSOUT -> U1 A5), 23..31=NC(CC1/CC2/LED0..2/LSIN1..2/LSOUT1..2 unused),
     #   32=VOUT2(VDD_3V0), EP=AVSS(GND)
     u2_nets = {
         "1": "VDD_1V8",
@@ -410,7 +514,7 @@ def build_placements() -> list[ComponentPlacement]:
         "19": "VBAT",
         "20": "VSYS",
         "21": "VBUS_5V",
-        "22": "VBUS_5V",
+        "22": "VBUSOUT",
         "23": "",
         "24": "",
         "25": "",
@@ -422,21 +526,21 @@ def build_placements() -> list[ComponentPlacement]:
         "31": "",
         "32": "VDD_3V0",
     }
-    # U3: ICM-42688-P LGA-14 (Exact TDK DS-000347 Table 11 Pinout)
-    #   1=SDO/AD0(SPI4_MISO), 2=NC, 3=NC, 4=INT1, 5=VDDIO, 6=GND, 7=RESV(GND),
-    #   8=VDD, 9=INT2, 10=RESV(GND per DS-000347 Table 11), 11=RESV(GND), 12=AP_CS, 13=AP_SCLK, 14=AP_SDI
+    # U3: LSM6DS3TR-C LGA-14 (ST DS10935 Table 2 Mode 1 Pinout)
+    #   1=SDO/SA0(SPI4_MISO), 2=SDx(VDD_1V8), 3=SCx(VDD_1V8), 4=INT1, 5=VDDIO, 6=GND, 7=GND,
+    #   8=VDD, 9=INT2, 10=NC, 11=NC, 12=CS, 13=SCL, 14=SDA
     u3_nets = {
         "1": "SPI4_MISO_P0.10",
-        "2": "",
-        "3": "",
+        "2": "VDD_1V8",
+        "3": "VDD_1V8",
         "4": "IMU_INT1_P0.04",
         "5": "VDD_1V8",
         "6": "GND",
         "7": "GND",
         "8": "VDD_1V8",
         "9": "IMU_INT2_P0.05",
-        "10": "GND",
-        "11": "GND",
+        "10": "",
+        "11": "",
         "12": "SPI4_CS_IMU_N_P0.11",
         "13": "SPI4_SCK_P0.08",
         "14": "SPI4_MOSI_P0.09",
@@ -484,9 +588,9 @@ def build_placements() -> list[ComponentPlacement]:
         "15": "MAG_INT_3V0",
         "16": "",
     }
-    # U6: BMP581 LGA-10 (Exact Bosch BMP581 Datasheet Table 23 Pinout)
-    #   1=VDDIO, 2=SCK/SCL, 3=VSS(GND), 4=SDI/SDA, 5=SDO(tied to VDD_1V8 for I2C addr 0x47),
-    #   6=CSB(tied to VDD_1V8 for I2C mode), 7=INT, 8=VSS(GND), 9=VSS(GND), 10=VDD
+    # U6: LPS22DFTR HLGA-10L (ST DS13992 Table 2 Pinout)
+    #   1=VDD_IO, 2=SCL/SPC, 3=RES(GND), 4=SDA/SDI/SDO, 5=SDO/SA0(VDD_1V8 -> 0x5D),
+    #   6=CS(VDD_1V8 -> I2C), 7=GND, 8=GND, 9=INT_DRDY, 10=VDD
     u6_nets = {
         "1": "VDD_1V8",
         "2": "I2C0_SCL_1V8_P1.03",
@@ -494,9 +598,9 @@ def build_placements() -> list[ComponentPlacement]:
         "4": "I2C0_SDA_1V8_P1.02",
         "5": "VDD_1V8",
         "6": "VDD_1V8",
-        "7": "BARO_INT_P1.04",
+        "7": "GND",
         "8": "GND",
-        "9": "GND",
+        "9": "BARO_INT_P1.04",
         "10": "VDD_1V8",
     }
     u7_nets = {
@@ -592,9 +696,9 @@ def build_placements() -> list[ComponentPlacement]:
         # Sensor Frame S Aligned Triad (Centered away from M1.4 corner screws and inductors!)
         ComponentPlacement(
             refdes="U3",
-            value="ICM-42688-P",
-            mpn="ICM-42688-P",
-            manufacturer="TDK InvenSense",
+            value="LSM6DS3TR-C",
+            mpn="LSM6DS3TR-C",
+            manufacturer="STMicroelectronics",
             footprint="HKS:LGA-14_2.5x3.0mm_P0.5mm",
             pkg_w_mm=2.5,
             pkg_l_mm=3.0,
@@ -605,7 +709,7 @@ def build_placements() -> list[ComponentPlacement]:
             dnp=False,
             category="Sensor",
             rail="1.8V",
-            pads=_ic_dual_row_pads(14, 2.3, 0.4, 0.5, 0.28, u3_nets),
+            pads=_ic_lga_4sided_pads(4, 3, 2.2, 2.7, 0.50, 0.50, 0.28, u3_nets),
             notes="Primary 6-DOF IMU at exact PCB geometric center (0,0), aligned to Sensor Frame S",
         ),
         ComponentPlacement(
@@ -620,11 +724,11 @@ def build_placements() -> list[ComponentPlacement]:
             ys_mm=5.0,
             rot_deg=0.0,
             layer="F.Cu",
-            dnp=False,
+            dnp=True,
             category="Sensor",
             rail="1.8V",
-            pads=_ic_dual_row_pads(16, 2.8, 0.38, 0.5, 0.25, u4_nets),
-            notes="+-200g High-g impact accelerometer on isolated SPIM1 (8 MHz), aligned to Frame S",
+            pads=_ic_adxl372_lga16_pads(u4_nets),
+            notes="DNP on 0-15g baseline build; optional +-200g High-g impact accelerometer on isolated SPIM1 (8 MHz)",
         ),
         ComponentPlacement(
             refdes="U5",
@@ -641,14 +745,14 @@ def build_placements() -> list[ComponentPlacement]:
             dnp=False,
             category="Sensor",
             rail="3.0V",
-            pads=_ic_dual_row_pads(16, 2.8, 0.35, 0.5, 0.25, u5_nets),
+            pads=_ic_lga_4sided_pads(4, 4, 2.5, 2.5, 0.50, 0.50, 0.25, u5_nets),
             notes="3-axis magnetometer (>14 mm away from PMIC inductors L1/L2), aligned to Frame S",
         ),
         ComponentPlacement(
             refdes="U6",
-            value="BMP581",
-            mpn="BMP581",
-            manufacturer="Bosch Sensortec",
+            value="LPS22DFTR",
+            mpn="LPS22DFTR",
+            manufacturer="STMicroelectronics",
             footprint="HKS:LGA-10_2.0x2.0mm_P0.5mm",
             pkg_w_mm=2.0,
             pkg_l_mm=2.0,
@@ -659,14 +763,14 @@ def build_placements() -> list[ComponentPlacement]:
             dnp=False,
             category="Sensor",
             rail="1.8V",
-            pads=_ic_dual_row_pads(10, 1.8, 0.4, 0.45, 0.25, u6_nets),
+            pads=_ic_lga_4sided_pads(3, 2, 1.6, 1.6, 0.50, 0.40, 0.25, u6_nets),
             notes="Barometric pressure sensor under 2.5 mm ePTFE Gore acoustic/baro vent port",
         ),
         ComponentPlacement(
             refdes="U7",
-            value="W25N01JWZEIG",
-            mpn="W25N01JWZEIG",
-            manufacturer="Winbond",
+            value="MX35UF1G24AD-Z4I",
+            mpn="MX35UF1G24AD-Z4I",
+            manufacturer="Macronix",
             footprint="HKS:WSON-8-1EP_8x6mm_P1.27mm",
             pkg_w_mm=6.0,
             pkg_l_mm=8.0,
@@ -737,13 +841,13 @@ def build_placements() -> list[ComponentPlacement]:
         # Connectors, Antenna, Crystals, Switch, LEDs
         ComponentPlacement(
             refdes="J1",
-            value="USB4720-03-A",
-            mpn="USB4720-03-A",
+            value="USB4105-GF-A",
+            mpn="USB4105-GF-A",
             manufacturer="GCT",
             footprint="HKS:USB_C_Receptacle_GCT_USB4720-03-A_IP67",
             pkg_w_mm=8.94,
-            pkg_l_mm=6.2,
-            xs_mm=-16.0,
+            pkg_l_mm=7.35,
+            xs_mm=-16.95,
             ys_mm=0.0,
             rot_deg=0.0,
             layer="F.Cu",
@@ -751,20 +855,24 @@ def build_placements() -> list[ComponentPlacement]:
             category="Connector",
             rail="VBUS_5V",
             pads=(
-                ("A1", -3.2, -2.5, 0.4, 1.1, "GND"),
-                ("A4", -2.2, -2.5, 0.4, 1.1, "VBUS_5V"),
-                ("A5", -1.2, -2.5, 0.3, 1.1, "USB_CC1"),
-                ("A6", -0.4, -2.5, 0.3, 1.1, "USB_D_P"),
-                ("A7", 0.4, -2.5, 0.3, 1.1, "USB_D_N"),
-                ("B7", -0.4, -0.8, 0.3, 1.0, "USB_D_N"),
-                ("B6", 0.4, -0.8, 0.3, 1.0, "USB_D_P"),
-                ("B5", 1.2, -2.5, 0.3, 1.1, "USB_CC2"),
-                ("B4", 2.2, -2.5, 0.4, 1.1, "VBUS_5V"),
-                ("B1", 3.2, -2.5, 0.4, 1.1, "GND"),
-                ("S1", -4.3, 0.0, 1.0, 1.8, "GND"),
-                ("S2", 4.3, 0.0, 1.0, 1.8, "GND"),
+                ("A1", -3.20, -3.68, 0.60, 1.15, "GND"),
+                ("A4", -2.40, -3.68, 0.60, 1.15, "VBUS_5V"),
+                ("B8", -1.75, -3.68, 0.30, 1.15, ""),
+                ("A5", -1.25, -3.68, 0.30, 1.15, "USB_CC1"),
+                ("B7", -0.75, -3.68, 0.30, 1.15, "USB_D_N"),
+                ("A6", -0.25, -3.68, 0.30, 1.15, "USB_D_P"),
+                ("A7", 0.25, -3.68, 0.30, 1.15, "USB_D_N"),
+                ("B6", 0.75, -3.68, 0.30, 1.15, "USB_D_P"),
+                ("A8", 1.25, -3.68, 0.30, 1.15, ""),
+                ("B5", 1.75, -3.68, 0.30, 1.15, "USB_CC2"),
+                ("B4", 2.40, -3.68, 0.60, 1.15, "VBUS_5V"),
+                ("B1", 3.20, -3.68, 0.60, 1.15, "GND"),
+                ("S1", -4.32, -3.105, 1.00, 2.10, "GND"),
+                ("S2", 4.32, -3.105, 1.00, 2.10, "GND"),
+                ("S3", -4.32, 0.925, 1.00, 1.65, "GND"),
+                ("S4", 4.32, 0.925, 1.00, 1.65, "GND"),
             ),
-            notes="IP67 mid-mount waterproof USB-C receptacle at -X_S bottom edge (A6/B6=D+, A7/B7=D-)",
+            notes="16-pin USB-C 2.0 receptacle (GCT USB4105-GF-A / USB4720-03-A) at -X_S bottom edge with 12 single-row SMD pads, 4 THT shield slots, and 2 NPTH alignment holes",
         ),
         ComponentPlacement(
             refdes="J2",
@@ -794,9 +902,9 @@ def build_placements() -> list[ComponentPlacement]:
         ),
         ComponentPlacement(
             refdes="A1",
-            value="2450AT18B0100001E",
-            mpn="2450AT18B0100001E",
-            manufacturer="Johanson Technology",
+            value="RFANT3216120A5T",
+            mpn="RFANT3216120A5T",
+            manufacturer="Walsin",
             footprint="HKS:Johanson_2450AT18B100",
             pkg_w_mm=3.2,
             pkg_l_mm=1.6,
@@ -808,10 +916,11 @@ def build_placements() -> list[ComponentPlacement]:
             category="RF",
             rail="RF_50R",
             pads=(
-                ("1", -1.3, 0.0, 0.8, 1.4, "RF_ANT_FEED"),
-                ("2", 1.3, 0.0, 0.8, 1.4, ""),
+                ("1", -1.35, 0.0, 0.70, 1.40, "RF_ANT_FEED"),
+                ("2", 0.00, 0.0, 0.50, 1.40, ""),
+                ("3", 1.35, 0.0, 0.70, 1.40, ""),
             ),
-            notes="2.4 GHz BLE 5.3 ceramic chip antenna flush at +X_S top board edge (0.40 mm from edge, Pad 1=50R Feed, Pad 2=Isolated Mechanical Anchor NC)",
+            notes="2.4 GHz BLE 5.3 3-pad ceramic chip antenna flush at +X_S top board edge (Pad 1=50R Feed, Pad 2=ID NC, Pad 3=Anchor NC)",
         ),
         ComponentPlacement(
             refdes="Y1",
@@ -856,21 +965,26 @@ def build_placements() -> list[ComponentPlacement]:
         ),
         ComponentPlacement(
             refdes="SW1",
-            value="EVPAWCD4A",
-            mpn="EVPAWCD4A",
-            manufacturer="Panasonic",
+            value="SKRPABE010",
+            mpn="SKRPABE010",
+            manufacturer="Alps Alpine",
             footprint="HKS:SW_SPST_EVPAW",
-            pkg_w_mm=3.0,
-            pkg_l_mm=2.0,
-            xs_mm=-10.0,
-            ys_mm=8.5,
+            pkg_w_mm=4.2,
+            pkg_l_mm=3.2,
+            xs_mm=-9.2,
+            ys_mm=9.5,
             rot_deg=0.0,
             layer="F.Cu",
             dnp=False,
             category="Switch",
             rail="SHPHLD",
-            pads=_two_pad("PMIC_SHPHLD", "GND", pitch=2.4, pw=0.7, ph=1.2),
-            notes="0.60 mm IP67 tactile dome switch on SHPHLD & D2 cathode",
+            pads=(
+                ("1", -2.10, -1.10, 1.10, 0.80, "PMIC_SHPHLD"),
+                ("2", 2.10, -1.10, 1.10, 0.80, "PMIC_SHPHLD"),
+                ("3", -2.10, 1.10, 1.10, 0.80, "GND"),
+                ("4", 2.10, 1.10, 1.10, 0.80, "GND"),
+            ),
+            notes="Alps SKRPABE010 4-pin J-lead tactile dome switch on SHPHLD & D2 cathode",
         ),
         ComponentPlacement(
             refdes="D1",
@@ -899,7 +1013,7 @@ def build_placements() -> list[ComponentPlacement]:
             pkg_w_mm=2.5,
             pkg_l_mm=1.3,
             xs_mm=-10.0,
-            ys_mm=4.5,
+            ys_mm=3.8,
             rot_deg=0.0,
             layer="F.Cu",
             dnp=False,
@@ -1129,7 +1243,7 @@ def build_placements() -> list[ComponentPlacement]:
             category="Thermistor",
             rail="PMIC_NTC",
             pads=_two_pad("PMIC_NTC", "GND", pitch=0.9, pw=0.5, ph=0.5),
-            notes="DNI backup NTC footprint (BT1 integrated 10k B=3380K NTC used)",
+            notes="DNP (BT1 3-wire LiPo pack has integrated 10k B=3380K NTC on /PMIC_NTC)",
         ),
         ComponentPlacement(
             refdes="BT1",
@@ -1168,9 +1282,9 @@ def build_placements() -> list[ComponentPlacement]:
         ("R9", "10k_CS_IMU", "ERJ-2GEJ103X", 3.5, -1.5, "SPI4_CS_IMU_N_P0.11", "VDD_1V8", "1.8V", "ICM-42688 CS PU"),
         ("R10", "10k_CS_HIGHG", "ERJ-2GEJ103X", 2.2, 5.0, "SPI1_CS_HIGHG_N_P0.22", "VDD_1V8", "1.8V", "ADXL372 CS PU"),
         ("R11", "10k_CS_FLASH", "ERJ-2GEJ103X", 4.6, -11.5, "QSPI_CS_N_P0.18", "VDD_1V8", "1.8V", "W25N01JW CS PU"),
-        ("R12", "100k_GATE_G", "ERJ-2GEJ104X", -10.8, 11.2, "LED_G_GATE_P1.07", "GND", "1.8V", "Q1A gate pulldown"),
-        ("R13", "100k_GATE_R", "ERJ-2GEJ104X", -11.8, 11.2, "LED_R_GATE_P1.08", "GND", "1.8V", "Q1B gate pulldown"),
-        ("R14", "100k_BTN_PU", "ERJ-2GEJ104X", -8.0, 7.6, "BTN_USER_N_P1.06", "VDD_1V8", "1.8V", "P1.06 1.8V button PU"),
+        ("R12", "100k_GATE_G", "ERJ-2GEJ104X", -15.5, 6.0, "LED_G_GATE_P1.07", "GND", "1.8V", "Q1A gate pulldown"),
+        ("R13", "100k_GATE_R", "ERJ-2GEJ104X", -16.5, 6.0, "LED_R_GATE_P1.08", "GND", "1.8V", "Q1B gate pulldown"),
+        ("R14", "100k_BTN_PU", "ERJ-2GEJ104X", -4.8, 6.0, "BTN_USER_N_P1.06", "VDD_1V8", "1.8V", "P1.06 1.8V button PU"),
         ("R15", "4.7k_3V0_SDA", "ERJ-2GEJ472X", 4.0, 11.2, "I2C0_SDA_3V0", "VDD_3V0", "3.0V", "MMC5983MA 3.0V SDA PU"),
         ("R16", "4.7k_3V0_SCL", "ERJ-2GEJ472X", 2.8, 11.2, "I2C0_SCL_3V0", "VDD_3V0", "3.0V", "MMC5983MA 3.0V SCL PU"),
         ("R17", "200k_PCA_EN", "ERJ-2GEJ204X", 0.4, 11.2, "PCA9306_EN", "VDD_3V0", "3.0V", "PCA9306 VREF2/EN bias"),
@@ -1546,13 +1660,26 @@ def write_kicad_libraries(kicad_dir: Path, comps: list[ComponentPlacement]) -> N
         if is_npth:
             fp_lines.append('  (pad "" np_thru_hole circle (at 0 0) (size 1.5 1.5) (drill 1.5) (layers "*.Cu" "*.Mask"))')
         else:
+            if fp_short == "USB_C_Receptacle_GCT_USB4720-03-A_IP67":
+                fp_lines.append('  (pad "" np_thru_hole circle (at -2.890 -2.605) (size 0.650 0.650) (drill 0.650) (layers "*.Cu" "*.Mask"))')
+                fp_lines.append('  (pad "" np_thru_hole circle (at 2.890 -2.605) (size 0.650 0.650) (drill 0.650) (layers "*.Cu" "*.Mask"))')
             for pnum, dx, dy, pw, ph, _pnet in c.pads:
+                if fp_short == "USB_C_Receptacle_GCT_USB4720-03-A_IP67" and pnum.startswith("S"):
+                    dh = round(ph - 0.40, 3)
+                    fp_lines.append(
+                        f'  (pad "{pnum}" thru_hole oval (at {dx:.3f} {dy:.3f}) (size {pw:.3f} {ph:.3f})'
+                        f' (drill oval 0.600 {dh:.3f}) (layers "*.Cu" "*.Mask" "F.Paste"))'
+                    )
+                    continue
                 pshape = "circle" if (fp_short == "Nordic_AQFN-94-1EP_7x7mm_P0.4mm" and pnum != "EP") else "roundrect"
                 rr_str = "" if pshape == "circle" else " (roundrect_rratio 0.25)"
                 fp_lines.append(
                     f'  (pad "{pnum}" smd {pshape} (at {dx:.3f} {dy:.3f}) (size {pw:.3f} {ph:.3f})'
                     f' (layers "F.Cu" "F.Paste" "F.Mask"){rr_str})'
                 )
+        model_block = _footprint_3d_model_sexpr(fp_short, indent="  ")
+        if model_block:
+            fp_lines.extend(model_block)
         fp_lines.append(")")
         (pretty_dir / f"{fp_short}.kicad_mod").write_text("\n".join(fp_lines) + "\n", encoding="utf-8")
 
@@ -1858,6 +1985,11 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
                     f' (layers "F.Cu" "F.Paste" "F.Mask"){rr_str}'
                     f' (net {net_id} "{pcb_net}") (uuid "{_det_uuid(f"pad:{c.refdes}:{pnum}")}"))'
                 )
+        fp_short = c.footprint.split(":")[-1]
+        is_dnp_model = c.dnp or c.refdes in ("U4", "J2", "C28", "BT1") and c.refdes != "RT1"
+        model_block = _footprint_3d_model_sexpr(fp_short, indent="    ", hide=is_dnp_model)
+        if model_block:
+            lines.extend(model_block)
         lines.append('  )')
 
     # 5. Pre-routed 50-Ohm GCPW RF feed on F.Cu + short DCDC switching loops (L3/L4) on F.Cu + 8.0 x 8.0 mm All-Layer (L1-L4) RF Keepout
@@ -1907,28 +2039,26 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
         "B4": [(round(u1x - 2.65, 3), round(u1y - 3.45, 3))],
         "B6": [(round(u1x - 2.00, 3), round(u1y - 2.25, 3))],
         "B8": [(round(u1x - 1.50, 3), round(u1y - 1.55, 3))],
-        "B28": [(round(u1x + 2.60, 3), round(u1y - 3.45, 3))],
-        "B30": [(round(u1x + 3.20, 3), round(u1y - 3.35, 3))],
+        "B28": [(round(u1x + 2.65, 3), round(u1y - 3.50, 3))],
+        "B30": [(round(u1x + 3.25, 3), round(u1y - 3.35, 3))],
         # Left inner column (dx = -2.80): P2..AH2 escape inward in +X
         "P2": [(round(u1x - 2.25, 3), round(u1y - 0.40, 3))],
-        "V2": [(round(u1x - 2.38, 3), round(u1y + 0.14, 3)), (round(u1x - 1.55, 3), round(u1y + 0.14, 3))],
-        "Y2": [(round(u1x - 2.25, 3), round(u1y + 0.47, 3))],
-        "AB2": [(round(u1x - 2.45, 3), round(u1y + 0.86, 3)), (round(u1x - 1.55, 3), round(u1y + 0.86, 3))],
-        "AD2": [(round(u1x - 2.25, 3), round(u1y + 1.25, 3))],
-        "AF2": [(round(u1x - 2.45, 3), round(u1y + 1.65, 3)), (round(u1x - 1.65, 3), round(u1y + 1.65, 3))],
-        "AH2": [(round(u1x - 2.38, 3), round(u1y + 2.10, 3))],
-        # Bottom inner row (dy = +2.80): AK2 escapes outward-left to (-3.20, +3.25); AK4..AK24 escape inward onto 2 staggered rows (vertical stub then via!)
+        "V2": [(round(u1x - 2.35, 3), round(u1y + 0.02, 3)), (round(u1x - 1.30, 3), round(u1y - 0.10, 3))],
+        "Y2": [(round(u1x - 1.85, 3), round(u1y + 0.36, 3))],
+        "AB2": [(round(u1x - 2.35, 3), round(u1y + 0.85, 3)), (round(u1x - 1.35, 3), round(u1y + 0.72, 3))],
+        "AH2": [(round(u1x - 2.33, 3), round(u1y + 1.78, 3))],
+        # Bottom inner row (dy = +2.80): AK2 escapes outward-left; AK4..AK24 escape onto 2 staggered rows!
         "AK2": [(round(u1x - 3.20, 3), round(u1y + 3.25, 3))],
-        "AK4": [(round(u1x - 1.92, 3), round(u1y + 2.34, 3))],
-        "AK8": [(round(u1x - 1.40, 3), round(u1y + 2.25, 3))],
-        "AK10": [(round(u1x - 1.04, 3), round(u1y + 2.50, 3)), (round(u1x - 1.04, 3), round(u1y + 1.55, 3))],
-        "AK12": [(round(u1x - 0.65, 3), round(u1y + 2.25, 3))],
-        "AK14": [(round(u1x - 0.25, 3), round(u1y + 2.50, 3)), (round(u1x - 0.25, 3), round(u1y + 1.55, 3))],
-        "AK16": [(round(u1x + 0.12, 3), round(u1y + 2.25, 3))],
-        "AK18": [(round(u1x + 0.48, 3), round(u1y + 2.50, 3)), (round(u1x + 0.48, 3), round(u1y + 1.55, 3))],
-        "AK20": [(round(u1x + 0.85, 3), round(u1y + 2.25, 3))],
-        "AK22": [(round(u1x + 1.25, 3), round(u1y + 2.50, 3)), (round(u1x + 1.25, 3), round(u1y + 1.55, 3))],
-        "AK24": [(round(u1x + 1.70, 3), round(u1y + 2.25, 3))],
+        "AK4": [(round(u1x - 2.22, 3), round(u1y + 2.45, 3)), (round(u1x - 1.72, 3), round(u1y + 1.35, 3))],
+        "AK8": [(round(u1x - 1.60, 3), round(u1y + 2.10, 3))],
+        "AK10": [(round(u1x - 1.20, 3), round(u1y + 2.45, 3)), (round(u1x - 1.05, 3), round(u1y + 1.25, 3))],
+        "AK12": [(round(u1x - 0.80, 3), round(u1y + 2.15, 3))],
+        "AK14": [(round(u1x - 0.40, 3), round(u1y + 1.30, 3))],
+        "AK16": [(round(u1x + 0.00, 3), round(u1y + 2.05, 3))],
+        "AK18": [(round(u1x + 0.40, 3), round(u1y + 1.30, 3))],
+        "AK20": [(round(u1x + 0.80, 3), round(u1y + 2.15, 3))],
+        "AK22": [(round(u1x + 1.20, 3), round(u1y + 1.30, 3))],
+        "AK24": [(round(u1x + 1.60, 3), round(u1y + 2.15, 3))],
         # Outer row VDD_1V8 balls (dedicated VDD_1V8 vias so all 17 VDD_1V8 balls on U1 are pre-escaped and outer signal balls have wide-open channels)
         "A19": [(round(u1x + 0.60, 3), round(u1y - 3.70, 3))],
         "C1": [(round(u1x - 3.70, 3), round(u1y - 2.60, 3))],
@@ -1962,7 +2092,7 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
         if (vx, vy) not in placed_u1_vias:
             placed_u1_vias.add((vx, vy))
             lines.append(
-                f'  (via (at {vx:.3f} {vy:.3f}) (size 0.4) (drill 0.2) (layers "F.Cu" "B.Cu") (net {p_net_id}) (uuid "{_det_uuid(f"u1_in_v:{pnum}")}"))'
+                f'  (via (at {vx:.3f} {vy:.3f}) (size 0.5) (drill 0.3) (layers "F.Cu" "B.Cu") (net {p_net_id}) (uuid "{_det_uuid(f"u1_in_v:{pnum}")}"))'
             )
 
     kx0 = x1 - 8.0  # 136.0
@@ -2050,11 +2180,11 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
     PROD_OVERRIDES: dict[str, tuple[str, str, str, str, str, str, bool]] = {
         "U1": ("NRF5340-QKAA-R7", "AQFN-94(7x7)", "NRF5340-QKAA-R7", "Nordic Semicon", "C3606967", "nRF5340-QKAA", False),
         "U2": ("nPM1300-QEAA-R7", "QFN-32(5x5)", "nPM1300-QEAA-R7", "Nordic Semicon", "C7501206", "nPM1300-QEAAC0 (C9900192425), nPM1300-QEAA-R (C7466043)", False),
-        "U3": ("LSM6DS3TR-C", "LGA-14(2.5x3)", "LSM6DS3TR-C", "STMicroelectronics", "C967633", "BMI270 (C2836813 ~$2.20), QMI8658C (C2842151 ~$0.75), ICM-42688-P (C1850418)", False),
-        "U4": ("ADXL372BCCZ-RL7", "LGA-16(3x3.3)", "ADXL372BCCZ-RL7", "Analog Devices", "C579465", "DNP (Unpopulated on cost-optimized build; FW runs single-IMU mode on U3)", True),
+        "U3": ("LSM6DS3TR-C", "LGA-14(2.5x3)", "LSM6DS3TR-C", "STMicroelectronics", "C967633", "", False),
+        "U4": ("ADXL372BCCZ-RL7", "LGA-16(3x3.3)", "ADXL372BCCZ-RL7", "Analog Devices", "C579465", "DNP (0-15g baseline build; FW runs single-IMU mode on U3)", True),
         "U5": ("MMC5983MA", "LGA-16(3x3)", "MMC5983MA", "MEMSIC", "C404329", "MMC5983MA-B", False),
-        "U6": ("LPS22DFTR", "HLGA-10(2x2)", "LPS22DFTR", "STMicroelectronics", "C3253714", "BMP388 (C779278), LPS22HHTR (C2827824), BMP390 (C5124834), BMP581 (C5362283)", False),
-        "U7": ("MX35UF1G24AD-Z4I", "WSON-8(6x8)", "MX35UF1G24AD-Z4I", "Macronix", "C20099991", "FM25M64C-1AIB4R (C725998 ~$0.80), IS25WP256D-JLLE-TR (C2899450), XT26Q01DWSIGA (C3019013), W25N01JWZEIG (C17584941)", False),
+        "U6": ("LPS22DFTR", "HLGA-10(2x2)", "LPS22DFTR", "STMicroelectronics", "C3253714", "", False),
+        "U7": ("MX35UF1G24AD-Z4I", "WSON-8(6x8)", "MX35UF1G24AD-Z4I", "Macronix", "C20099991", "XT26Q01DWSIGA (C3019013), W25N01JWZEIG (C17584941)", False),
         "U8": ("PCA9306DCUR", "VSSOP-8", "PCA9306DCUR", "Texas Instruments", "C33196", "PCA9306DCT", False),
         "U9": ("SN74AXC1T45DRLR", "SOT-563", "SN74AXC1T45DRLR", "Texas Instruments", "C191003", "74AXC1T45", False),
         "U10": ("TPD4E05U06DQAR", "DFN2510-10L", "TPD4E05U06DQAR", "DOWO / TI", "C22390021", "TPD4E05U06DQAR (C136675 USON-10(1x2.5))", False),
@@ -2085,7 +2215,7 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
         "C26": ("CL10A475KO8NNNC", "0603", "CL10A475KO8NNNC", "Samsung", "C19666", "GRM188R61C475KAAJD (C29823), GRM188R61A475KE15D", False),
         "C27": ("TCC0402COG1R2C500AT", "0402", "TCC0402COG1R2C500AT", "CCTC", "C880658", "0402N1R2C500CT (C3890089), GJM1555C1H1R2WB01D", False),
         "C28": ("GRM1555C1HR80WA01D", "0402", "GRM1555C1HR80WA01D", "Murata", "C85589", "GJM1555C1HR80BB01D (C192055), GJM1555C1HR80WB01D", True),
-        "RT1": ("NCP15XH103F03RC", "0402", "NCP15XH103F03RC", "Murata", "C13564", "SDNT1005X103F3380FTF (C300051), ERT-J0EG103FA", False),
+        "RT1": ("NCP15XH103F03RC", "0402", "NCP15XH103F03RC", "Murata", "C13564", "DNP (BT1 3-wire LiPo pack has integrated 10k B=3380K NTC on /PMIC_NTC)", True),
         "BT1": ("502535-450mAh-LiPo-Pads", "Battery_Pads_3Pin", "502535-450mAh-LiPo", "Generic-LiPo", "", "DNP Bare PCB Wire-Solder Pads for Off-Board LiPo Cell", True),
         "R1": ("0402WGF4702TCE", "0402", "0402WGF4702TCE", "UNI-ROYAL", "C25792", "RC0402FR-0747KL, ERJ-2RKF4702X", False),
         "R2": ("0402WGF1503TCE", "0402", "0402WGF1503TCE", "UNI-ROYAL", "C25756", "RC0402FR-07150KL, ERJ-2RKF1503X", False),
@@ -2147,10 +2277,12 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
             w.writerow([val, ",".join(refs), fp, lcsc, mpn, mfg, len(refs), "", alts])
 
     # 2. Centroid Pick-and-Place (CPL / .pos CSV) — includes all 76 non-Mechanical BOM designators (including J2, C28, RT1, BT1) for 100% 1-to-1 parity with hockey_sensor_pcba_bom.csv
+    #    IMPORTANT: Uses standard 7-column JLCPCB CPL header (Designator,Val,Package,Mid X,Mid Y,Rotation,Layer)
+    #    and negative Cartesian Mid Y (-kicad_y_mm) matching exported Gerber/Excellon coordinates and hockey_sensor_pos_top.csv!
     cpl_path = prod_dir / "hockey_sensor_cpl_pick_and_place.csv"
     with cpl_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["Designator", "Val", "Package", "Mid X (mm)", "Mid Y (mm)", "Frame_S_X (mm)", "Frame_S_Y (mm)", "Rotation", "Layer"])
+        w.writerow(["Designator", "Val", "Package", "Mid X", "Mid Y", "Rotation", "Layer"])
         for c in comps:
             if c.category == "Mechanical":
                 continue
@@ -2159,23 +2291,23 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
                 (c.value, c.footprint.split(":")[-1], c.mpn, c.manufacturer, "", "", c.dnp),
             )
             rot_cpl = 90.0 if c.refdes in ("L4", "L5") else c.rot_deg
+            mid_x = c.kicad_x_mm
+            mid_y = -c.kicad_y_mm
             w.writerow([
                 c.refdes,
                 ov[0],
                 ov[1],
-                f"{c.kicad_x_mm:.3f}",
-                f"{c.kicad_y_mm:.3f}",
-                f"{c.xs_mm:+.3f}",
-                f"{c.ys_mm:+.3f}",
+                f"{mid_x:.4f}",
+                f"{mid_y:.4f}",
                 f"{rot_cpl:.1f}",
                 "top" if c.layer == "F.Cu" else "bottom",
             ])
 
-    # 2b. Populated-only CPL CSV (excludes DNP items J2, C28, RT1, BT1 to pair 1-to-1 with hockey_sensor_pcba_bom_populated_only.csv)
+    # 2b. Populated-only CPL CSV (excludes DNP items U4, J2, C28, BT1 to pair 1-to-1 with hockey_sensor_pcba_bom_populated_only.csv)
     cpl_pop_path = prod_dir / "hockey_sensor_cpl_populated_only.csv"
     with cpl_pop_path.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["Designator", "Val", "Package", "Mid X (mm)", "Mid Y (mm)", "Frame_S_X (mm)", "Frame_S_Y (mm)", "Rotation", "Layer"])
+        w.writerow(["Designator", "Val", "Package", "Mid X", "Mid Y", "Rotation", "Layer"])
         for c in comps:
             if c.category == "Mechanical":
                 continue
@@ -2186,14 +2318,14 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
             if ov[6]:
                 continue
             rot_cpl = 90.0 if c.refdes in ("L4", "L5") else c.rot_deg
+            mid_x = c.kicad_x_mm
+            mid_y = -c.kicad_y_mm
             w.writerow([
                 c.refdes,
                 ov[0],
                 ov[1],
-                f"{c.kicad_x_mm:.3f}",
-                f"{c.kicad_y_mm:.3f}",
-                f"{c.xs_mm:+.3f}",
-                f"{c.ys_mm:+.3f}",
+                f"{mid_x:.4f}",
+                f"{mid_y:.4f}",
                 f"{rot_cpl:.1f}",
                 "top" if c.layer == "F.Cu" else "bottom",
             ])

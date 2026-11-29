@@ -44,7 +44,7 @@ FRAME_CRC_BYTES = 4
 MAX_CHUNK_BYTES = 4096
 
 ICM_ACCEL_SCALE_MPS2_PER_LSB = 9.80665 / 2048.0  # 0.0047884033203125
-ICM_GYRO_SCALE_RADS_PER_LSB = (math.pi / 180.0) / 16.4  # 0.001064225153655079
+ICM_GYRO_SCALE_RADS_PER_LSB = 0.070 * (math.pi / 180.0)  # 0.0012217304763960306 (LSM6DS3TR-C 70 mdps/LSB)
 ADXL372_SCALE_MPS2_PER_LSB = 0.980665  # 100 mg/LSB right-aligned >> 4
 MMC5983MA_SCALE_UT_PER_LSB = 100.0 / 16384.0  # 0.006103515625
 BMP581_SCALE_PA_PER_LSB = 1.0 / 64.0  # 0.015625
@@ -1739,8 +1739,8 @@ def _check_m1_five_metrics(contract: dict[str, Any], spec_text: str) -> list[Rub
     accel_ok = (
         schema_ok
         and "acceleration" in ut
-        and acc_range == [-2008.40192, 2008.40192]
-        and bool(re.search(r"(?<![\d.])200\s*g(?![A-Za-z0-9_])", acc_tol))
+        and acc_range == [-156.9064, 156.9064]
+        and bool(re.search(r"(?<![\d.])(?:15|16)\s*g(?![A-Za-z0-9_])", acc_tol))
     )
     pos_ok = (
         schema_ok

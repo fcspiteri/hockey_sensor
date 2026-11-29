@@ -428,9 +428,12 @@ static void test_usb_protocol_all_commands_and_10_statuses(void) {
     hks_put_u32_le(ack_pl + 8u, hks_crc32(file_buf, byte_size) ^ 1u);
     send_cmd_expect(&proto, HKS_CMD_ACK_VERIFY, 12u, ack_pl, 44u, HKS_STATUS_ERR_VERIFY_MISMATCH, rsp, &rlen);
 
-    /* ACK_VERIFY hash_mode=1 (all-zero SHA-256) */
+    /* ACK_VERIFY 44-byte with all-zero SHA-256 MUST fail verification (no silent bypass) */
     hks_put_u32_le(ack_pl + 8u, hks_crc32(file_buf, byte_size));
-    send_cmd_expect(&proto, HKS_CMD_ACK_VERIFY, 13u, ack_pl, 44u, HKS_STATUS_OK, rsp, &rlen);
+    send_cmd_expect(&proto, HKS_CMD_ACK_VERIFY, 13u, ack_pl, 44u, HKS_STATUS_ERR_VERIFY_MISMATCH, rsp, &rlen);
+
+    /* ACK_VERIFY 12-byte (CRC32-only, hash_mode=1) */
+    send_cmd_expect(&proto, HKS_CMD_ACK_VERIFY, 13u, ack_pl, 12u, HKS_STATUS_OK, rsp, &rlen);
     ASSERT_EQ_U32(rsp[HKS_PROTO_RSP_HDR_BYTES + 1u], 1u);
 
     /* ACK_VERIFY hash_mode=2 (CRC32 + SHA-256) */

@@ -63,6 +63,7 @@ typedef struct {
     uint8_t              rx_crc[4];
     size_t               rx_crc_pos;
     size_t               rx_drain_rem;
+    uint32_t             rx_drain_crc;
     uint8_t              rsp_scratch[HKS_READ_CHUNK_RSP_HDR_BYTES + HKS_PROTO_MAX_CHUNK_BYTES];
     uint8_t              tx_buf[HKS_PROTO_MAX_TX_FRAME];
 } hks_protocol_t;
