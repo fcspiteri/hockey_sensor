@@ -167,7 +167,7 @@ def _place_post_route_gnd_vias(board: "pcbnew.BOARD") -> int:
     for trk in board.GetTracks():
         if trk.GetClass() == "PCB_VIA":
             vpos = trk.GetPosition()
-            vias_info.append((pcbnew.ToMM(vpos.x), pcbnew.ToMM(vpos.y), pcbnew.ToMM(trk.GetWidth()) / 2.0, trk.GetNetCode()))
+            vias_info.append((pcbnew.ToMM(vpos.x), pcbnew.ToMM(vpos.y), pcbnew.ToMM(trk.GetWidth(pcbnew.F_Cu)) / 2.0, trk.GetNetCode()))
         else:
             s = trk.GetStart()
             e = trk.GetEnd()
@@ -240,7 +240,7 @@ def _place_post_route_gnd_vias(board: "pcbnew.BOARD") -> int:
 
     added = 0
     pad_xy = {(ref, pnum): (px, py, pnet) for ref, pnum, px, py, _pw, _ph, pnet in pads_info}
-    for (r1, p1), (r2, p2) in [(("U4", "12"), ("U4", "13")), (("U10", "3"), ("U10", "8"))]:
+    for (r1, p1), (r2, p2) in [(("U4", "12"), ("U4", "13"))]:
         if (r1, p1) in pad_xy and (r2, p2) in pad_xy and pad_xy[(r1, p1)][2] == gnd_code and pad_xy[(r2, p2)][2] == gnd_code:
             x1, y1, _ = pad_xy[(r1, p1)]
             x2, y2, _ = pad_xy[(r2, p2)]
@@ -276,7 +276,7 @@ def _place_post_route_gnd_vias(board: "pcbnew.BOARD") -> int:
             continue
         # Search concentric rings around the GND / VDD_1V8 pad across 16 angles for a DRC-clean via spot
         found = False
-        for dist in (0.40, 0.48, 0.56, 0.65, 0.78, 0.92, 1.08, 1.25, 1.45, 1.70, 2.00, 2.35):
+        for dist in (0.40, 0.48, 0.56, 0.65, 0.78, 0.92, 1.08, 1.25, 1.45, 1.70, 2.00):
             if found:
                 break
             rx = round(pw / 2.0 + dist - 0.20, 3)
@@ -317,7 +317,7 @@ def _place_post_route_gnd_vias(board: "pcbnew.BOARD") -> int:
                     for ovx, ovy, ovr, onet in vias_info:
                         if onet == net_code:
                             continue
-                        if math.hypot(sx - ovx, sy - ovy) < 0.06 + ovr + 0.105:
+                        if math.hypot(sx - ovx, sy - ovy) < 0.06 + ovr + 0.15:
                             stub_ok = False
                             break
                     if not stub_ok:
@@ -820,6 +820,250 @@ def _place_post_route_gnd_vias(board: "pcbnew.BOARD") -> int:
     return added
 
 
+def _fix_drc_residuals(board: "pcbnew.BOARD") -> None:
+    """Resolve residual post-autoroute clearances, dangling vias, and unrouted pins."""
+    def _add_seg(netname: str, x1: float, y1: float, x2: float, y2: float, layer: int, width: float = 0.10) -> None:
+        net = board.FindNet(netname)
+        if not net:
+            return
+        t = pcbnew.PCB_TRACK(board)
+        t.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(x1), pcbnew.FromMM(y1)))
+        t.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(x2), pcbnew.FromMM(y2)))
+        t.SetWidth(pcbnew.FromMM(width))
+        t.SetLayer(layer)
+        t.SetNetCode(net.GetNetCode())
+        board.Add(t)
+
+    def _add_via(netname: str, vx: float, vy: float) -> None:
+        net = board.FindNet(netname)
+        if not net:
+            return
+        v = pcbnew.PCB_VIA(board)
+        v.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy)))
+        v.SetWidth(pcbnew.FromMM(0.50))
+        v.SetDrill(pcbnew.FromMM(0.30))
+        v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+        v.SetNetCode(net.GetNetCode())
+        board.Add(v)
+
+    # 1. Nudge specific Freerouting vertices with < 0.090 mm clearance
+    nudges = [
+        ("/DECUSB", pcbnew.B_Cu, 122.9222, 88.485, 0.0, -0.035),
+        ("/DECUSB", pcbnew.B_Cu, 123.0486, 88.6114, 0.0, -0.035),
+        ("/USB_CC1", pcbnew.F_Cu, 128.5045, 111.6211, -0.018, 0.0),
+        ("/USB_CC1", pcbnew.F_Cu, 128.4751, 111.5917, -0.018, 0.0),
+        ("/SPI4_CS_IMU_N_P0.11", pcbnew.F_Cu, 124.1, 94.3, -0.021, 0.0),
+        ("/USB_D_P", pcbnew.In2_Cu, 125.305, 93.5503, 0.030, 0.025),
+        ("/USB_D_P", pcbnew.In2_Cu, 125.47, 93.3775, 0.015, -0.015),
+        ("/USB_D_P", pcbnew.In2_Cu, 125.47, 93.4103, 0.015, -0.015),
+        ("/USB_D_P", pcbnew.In2_Cu, 125.5589, 93.2636, 0.015, -0.015),
+        ("/USB_D_P", pcbnew.F_Cu, 133.6313, 112.1881, 0.035, 0.0),
+        ("/USB_D_P", pcbnew.F_Cu, 133.6313, 113.8618, 0.035, 0.0),
+        ("/PMIC_SHPHLD", pcbnew.F_Cu, 125.066, 111.334, 0.0, 0.140),
+    ]
+    for trk in board.GetTracks():
+        if trk.GetClass() == "PCB_VIA":
+            continue
+        nname = trk.GetNetname()
+        lay = trk.GetLayer()
+        s = trk.GetStart()
+        e = trk.GetEnd()
+        sx, sy = pcbnew.ToMM(s.x), pcbnew.ToMM(s.y)
+        ex, ey = pcbnew.ToMM(e.x), pcbnew.ToMM(e.y)
+        for nn, nl, tx, ty, dx, dy in nudges:
+            if nname == nn and lay == nl:
+                if math.hypot(sx - tx, sy - ty) < 0.06:
+                    trk.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(sx + dx), pcbnew.FromMM(sy + dy)))
+                    if nn in ("/USB_CC1", "/SPI4_CS_IMU_N_P0.11", "/USB_D_P") and nl != pcbnew.F_Cu or nn in ("/USB_CC1", "/SPI4_CS_IMU_N_P0.11"):
+                        trk.SetWidth(pcbnew.FromMM(0.090))
+                if math.hypot(ex - tx, ey - ty) < 0.06:
+                    trk.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(ex + dx), pcbnew.FromMM(ey + dy)))
+                    if nn in ("/USB_CC1", "/SPI4_CS_IMU_N_P0.11") or (nn == "/USB_D_P" and nl == pcbnew.In2_Cu):
+                        trk.SetWidth(pcbnew.FromMM(0.090))
+
+    # 2. Obstacle-aware 0.10 mm grid A* router for remaining unconnected items
+    import heapq
+    STEP = 0.10
+    LAYERS = (pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)
+
+    def _snap(v: float) -> int:
+        return int(round(v / STEP))
+
+    def _collect_obstacles(self_nc: int):
+        pads_obs = []
+        for fp in board.GetFootprints():
+            for p in fp.Pads():
+                if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
+                    pos = p.GetPosition()
+                    pads_obs.append((pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y), pcbnew.ToMM(p.GetDrillSize().x) / 2.0, pcbnew.ToMM(p.GetDrillSize().y) / 2.0, -1, True))
+                    continue
+                if p.GetNetCode() == self_nc:
+                    continue
+                pos = p.GetPosition()
+                sz = p.GetSize()
+                is_th = p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
+                pads_obs.append((pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y), pcbnew.ToMM(sz.x) / 2.0, pcbnew.ToMM(sz.y) / 2.0, p.GetNetCode(), is_th))
+        vias_obs = []
+        same_vias = []
+        trks_obs = {l: [] for l in LAYERS + (pcbnew.In1_Cu,)}
+        for t in board.GetTracks():
+            if t.GetClass() == "PCB_VIA":
+                vp = t.GetPosition()
+                if t.GetNetCode() == self_nc:
+                    same_vias.append((pcbnew.ToMM(vp.x), pcbnew.ToMM(vp.y)))
+                else:
+                    vias_obs.append((pcbnew.ToMM(vp.x), pcbnew.ToMM(vp.y), pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu)) / 2.0))
+                continue
+            if t.GetNetCode() == self_nc:
+                continue
+            if t.GetLayer() in trks_obs:
+                s, e = t.GetStart(), t.GetEnd()
+                trks_obs[t.GetLayer()].append((pcbnew.ToMM(s.x), pcbnew.ToMM(s.y), pcbnew.ToMM(e.x), pcbnew.ToMM(e.y), pcbnew.ToMM(t.GetWidth()) / 2.0))
+        return pads_obs, vias_obs, same_vias, trks_obs
+
+    def _pt_clear(x: float, y: float, li: int, is_via: bool, pads_obs, vias_obs, same_vias, trks_obs, sx_mm: float = 0.0, sy_mm: float = 0.0, gx_mm: float = 0.0, gy_mm: float = 0.0) -> bool:
+        if not (116.6 <= x <= 143.4 and 81.6 <= y <= 118.4):
+            return False
+        if x >= 135.75 and y <= 89.25:
+            return False
+        r = 0.25 if is_via else 0.048
+        clr = 0.094
+        near_endpoint = (math.hypot(x - sx_mm, y - sy_mm) < 0.62) or (math.hypot(x - gx_mm, y - gy_mm) < 0.62)
+        for ovx, ovy, ovr in vias_obs:
+            if math.hypot(x - ovx, y - ovy) < r + ovr + clr:
+                return False
+        if is_via:
+            for svx, svy in same_vias:
+                if math.hypot(x - svx, y - svy) < 0.52:
+                    return False
+        if not near_endpoint or is_via:
+            for px, py, pw, ph, _pn, is_th in pads_obs:
+                if is_via or is_th or li == 0:
+                    dx_g = max(0.0, abs(x - px) - pw)
+                    dy_g = max(0.0, abs(y - py) - ph)
+                    if math.hypot(dx_g, dy_g) < r + clr:
+                        return False
+        check_layers = (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu) if is_via else (LAYERS[li],)
+        for lay in check_layers:
+            for x1, y1, x2, y2, tr in trks_obs[lay]:
+                if _seg_dist(x, y, x1, y1, x2, y2) < r + tr + clr:
+                    return False
+        return True
+
+    def _astar_route(netname: str, sx_mm: float, sy_mm: float, sli: int, gx_mm: float, gy_mm: float, gli: int) -> bool:
+        net = board.FindNet(netname)
+        if not net:
+            return False
+        nc = net.GetNetCode()
+        pads_obs, vias_obs, same_vias, trks_obs = _collect_obstacles(nc)
+        sx_i, sy_i = _snap(sx_mm), _snap(sy_mm)
+        gx_i, gy_i = _snap(gx_mm), _snap(gy_mm)
+        start = (sx_i, sy_i, sli)
+        goal = (gx_i, gy_i, gli)
+        pq = [(abs(gx_i - sx_i) + abs(gy_i - sy_i), 0.0, start)]
+        came = {start: None}
+        gscore = {start: 0.0}
+        visited = set()
+        iters = 0
+        while pq and iters < 60000:
+            iters += 1
+            _, cost, cur = heapq.heappop(pq)
+            if cur in visited:
+                continue
+            visited.add(cur)
+            cx, cy, cli = cur
+            if cur == goal or (cli == gli and abs(cx - gx_i) <= 1 and abs(cy - gy_i) <= 1):
+                if cur != goal:
+                    came[goal] = cur
+                    cur = goal
+                path = []
+                while cur is not None:
+                    path.append(cur)
+                    cur = came[cur]
+                path.reverse()
+                # Emit segments and vias (snapping exact start/end)
+                pts_mm = [(sx_mm, sy_mm, sli)] + [(px * STEP, py * STEP, pli) for px, py, pli in path[1:-1]] + [(gx_mm, gy_mm, gli)]
+                for (ax, ay, al), (bx, by, bl) in zip(pts_mm, pts_mm[1:]):
+                    if al != bl:
+                        _add_via(netname, ax, ay)
+                    elif math.hypot(bx - ax, by - ay) > 0.005:
+                        _add_seg(netname, ax, ay, bx, by, LAYERS[al], 0.10)
+                print(f"ASTAR_OK {netname} iters={iters} steps={len(pts_mm)}")
+                return True
+            # Planar moves (orthogonal + 45-degree diagonals to escape 0.40 mm BGA/aQFN pitch)
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+                nx, ny = cx + dx, cy + dy
+                nxt = (nx, ny, cli)
+                if nxt in visited:
+                    continue
+                if (nx, ny, cli) != goal and not _pt_clear(nx * STEP, ny * STEP, cli, False, pads_obs, vias_obs, same_vias, trks_obs, sx_mm, sy_mm, gx_mm, gy_mm):
+                    continue
+                ncost = cost + (1.414 if (dx != 0 and dy != 0) else 1.0)
+                if ncost < gscore.get(nxt, 1e18):
+                    gscore[nxt] = ncost
+                    came[nxt] = cur
+                    heapq.heappush(pq, (ncost + math.hypot(gx_i - nx, gy_i - ny), ncost, nxt))
+            # Layer switch via
+            if _pt_clear(cx * STEP, cy * STEP, cli, True, pads_obs, vias_obs, same_vias, trks_obs, sx_mm, sy_mm, gx_mm, gy_mm):
+                for nli in (0, 1, 2):
+                    if nli == cli:
+                        continue
+                    nxt = (cx, cy, nli)
+                    if nxt in visited:
+                        continue
+                    ncost = cost + 8.0
+                    if ncost < gscore.get(nxt, 1e18):
+                        gscore[nxt] = ncost
+                        came[nxt] = cur
+                        heapq.heappush(pq, (ncost + abs(gx_i - cx) + abs(gy_i - cy), ncost, nxt))
+        print(f"ASTAR_FAIL {netname} iters={iters}")
+        return False
+
+    # Connect U2.6 -> U2.EP on F.Cu (inside U2 package) and route remaining items
+    _add_seg("/GND", 121.100, 109.250, 122.100, 109.250, pcbnew.F_Cu, 0.15)
+    _astar_route("/GND", 119.950, 110.200, 0, 121.100, 109.250, 0)
+    _astar_route("/GND", 123.700, 91.500, 0, 124.200, 89.900, 0)
+    _astar_route("/GND", 128.100, 111.600, 0, 128.850, 111.600, 0)
+    _astar_route("/GND", 128.850, 111.600, 0, 131.150, 111.600, 0)
+    _astar_route("/PMIC_VSET2", 125.250, 110.900, 0, 118.5852, 110.6648, 2)
+    _astar_route("/ADXL_INT2_P0.07", 123.700, 93.100, 0, 135.000, 101.925, 0)
+    _astar_route("/I2C0_SCL_1V8_P1.03", 123.700, 93.500, 0, 131.6073, 98.2745, 2)
+    _astar_route("/I2C0_SCL_1V8_P1.03", 137.700, 105.500, 0, 136.818, 98.974, 2)
+
+    # 6. Remove dangling non-power vias connected on <= 1 copper layer
+    gnd_net = board.FindNet("/GND") or board.FindNet("GND")
+    v18_net = board.FindNet("/VDD_1V8") or board.FindNet("VDD_1V8")
+    pwr_codes = {
+        gnd_net.GetNetCode() if gnd_net else -1,
+        v18_net.GetNetCode() if v18_net else -1,
+    }
+    pad_pts = [
+        (pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y), p.GetNetCode())
+        for fp in board.GetFootprints()
+        for p in fp.Pads()
+        if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH
+    ]
+    all_trks = list(board.GetTracks())
+    for item in all_trks:
+        if item.GetClass() != "PCB_VIA" or item.GetNetCode() in pwr_codes:
+            continue
+        vp = item.GetPosition()
+        vx, vy = pcbnew.ToMM(vp.x), pcbnew.ToMM(vp.y)
+        vn = item.GetNetCode()
+        layers = set()
+        if any(pn == vn and math.hypot(vx - px, vy - py) < 0.18 for px, py, pn in pad_pts):
+            layers.add(pcbnew.F_Cu)
+        for trk in all_trks:
+            if trk.GetClass() == "PCB_VIA" or trk.GetNetCode() != vn:
+                continue
+            s, e = trk.GetStart(), trk.GetEnd()
+            if (math.hypot(vx - pcbnew.ToMM(s.x), vy - pcbnew.ToMM(s.y)) < 0.08 or
+                    math.hypot(vx - pcbnew.ToMM(e.x), vy - pcbnew.ToMM(e.y)) < 0.08):
+                layers.add(trk.GetLayer())
+        if len(layers) <= 1:
+            board.Remove(item)
+
+
 def import_ses(pcb_path: Path, ses_path: Path) -> None:
     # Normalize FreeRouting 0.75x neckdown widths (e.g. path <layer> 674 -> 900) so all imported tracks >= 0.090 mm
     # and move In2.Cu routed signal segments to In1.Cu during import (we swap In1.Cu/In2.Cu roles or move In2.Cu to B.Cu/In1.Cu? Wait: S-M4 requires In1.Cu to be the solid GND plane under F.Cu!)
@@ -853,6 +1097,7 @@ def import_ses(pcb_path: Path, ses_path: Path) -> None:
     pcbnew.SaveBoard(str(pcb_path), board)
     board = pcbnew.LoadBoard(str(pcb_path))
     added_vias = _place_post_route_gnd_vias(board)
+    _fix_drc_residuals(board)
     pcbnew.SaveBoard(str(pcb_path), board)
     # Add and fill the solid F.Cu (GND), In1.Cu (GND), B.Cu (GND), and In2.Cu (VDD_1V8) copper pours
     _add_copper_pour_zones(pcb_path)

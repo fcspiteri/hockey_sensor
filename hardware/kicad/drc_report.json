@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-11-29T10:43:19",
+    "date": "2026-11-29T14:13:38",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -36,29 +36,6 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [/GND] of R2 on F.Cu",
-                    "pos": {
-                        "x": 119.95,
-                        "y": 110.2
-                    },
-                    "uuid": "d8e8d493-b006-54bd-af50-11ba0cc89871"
-                },
-                {
-                    "description": "Pad 6 [/GND] of U2 on F.Cu",
-                    "pos": {
-                        "x": 121.1,
-                        "y": 109.25
-                    },
-                    "uuid": "89097090-2e16-5e05-b496-ea9bf211257b"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "Pad T2 [/GND] of U1 on F.Cu",
                     "pos": {
                         "x": 123.7,
@@ -72,30 +49,7 @@
                         "x": 123.7,
                         "y": 90.449999
                     },
-                    "uuid": "155dba1c-f137-4677-8055-3b130a27de88"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 2 [/GND] of D1 on F.Cu",
-                    "pos": {
-                        "x": 128.1,
-                        "y": 111.6
-                    },
-                    "uuid": "3810450f-9a54-546f-bc48-c448d57b8ce1"
-                },
-                {
-                    "description": "Pad 3 [/GND] of U10 on F.Cu",
-                    "pos": {
-                        "x": 128.85,
-                        "y": 111.6
-                    },
-                    "uuid": "a8875e22-dcbe-5d3f-a38e-07c6fe9ff7cb"
+                    "uuid": "16ff1104-4c3f-4ce9-8867-3575845b4fc1"
                 }
             ],
             "severity": "error",
@@ -118,7 +72,7 @@
                         "x": 118.5852,
                         "y": 110.6648
                     },
-                    "uuid": "e50e36e5-fb19-437e-8cae-93e4be3b55f9"
+                    "uuid": "eb4c0ad5-5c22-4707-8822-fa9e9d98c67e"
                 }
             ],
             "severity": "error",
@@ -127,6 +81,14 @@
         {
             "description": "Missing connection between items",
             "items": [
+                {
+                    "description": "Track [/I2C0_SCL_1V8_P1.03] on F.Cu, length 0.0325 mm",
+                    "pos": {
+                        "x": 131.6073,
+                        "y": 98.2427
+                    },
+                    "uuid": "5ad18555-e12e-4598-8b79-e1dd022540ef"
+                },
                 {
                     "description": "Pad AF2 [/I2C0_SCL_1V8_P1.03] of U1 on F.Cu",
                     "pos": {
@@ -134,37 +96,6 @@
                         "y": 93.5
                     },
                     "uuid": "d47bbea1-dbfb-5e26-a80e-8ad9e90c8419"
-                },
-                {
-                    "description": "Track [/I2C0_SCL_1V8_P1.03] on F.Cu, length 0.0325 mm",
-                    "pos": {
-                        "x": 131.6073,
-                        "y": 98.2427
-                    },
-                    "uuid": "0c504018-eb80-4fc6-833b-5d9d24578602"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad 2 [/I2C0_SCL_1V8_P1.03] of U6 on F.Cu",
-                    "pos": {
-                        "x": 137.7,
-                        "y": 105.5
-                    },
-                    "uuid": "3e74fdcc-1dcd-5da1-a7b6-76e6c2c0401c"
-                },
-                {
-                    "description": "Track [/I2C0_SCL_1V8_P1.03] on In1.Cu, length 2.5246 mm",
-                    "pos": {
-                        "x": 134.2933,
-                        "y": 98.9738
-                    },
-                    "uuid": "6d1e4477-9ba4-42d9-b88d-a9d372aed38a"
                 }
             ],
             "severity": "error",
@@ -196,199 +127,153 @@
     ],
     "violations": [
         {
-            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0745 mm)",
+            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0759 mm)",
             "items": [
+                {
+                    "description": "Track [/USB_D_P] on In2.Cu, length 0.2191 mm",
+                    "pos": {
+                        "x": 125.335,
+                        "y": 93.5753
+                    },
+                    "uuid": "af92d206-3396-4d39-aca5-7652eecfc48f"
+                },
+                {
+                    "description": "Via [/QSPI_SCK_P0.17] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 125.7,
+                        "y": 93.7
+                    },
+                    "uuid": "d5582460-5029-4486-9cc2-8d34228449b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0747 mm)",
+            "items": [
+                {
+                    "description": "Track [/USB_D_P] on In2.Cu, length 0.7504 mm",
+                    "pos": {
+                        "x": 125.305,
+                        "y": 94.3251
+                    },
+                    "uuid": "74165222-a64d-48dc-8c13-492fbbeb4f2e"
+                },
+                {
+                    "description": "Via [/QSPI_SCK_P0.17] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 125.7,
+                        "y": 93.7
+                    },
+                    "uuid": "d5582460-5029-4486-9cc2-8d34228449b3"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0749 mm)",
+            "items": [
+                {
+                    "description": "Track [/USB_D_P] on In2.Cu, length 0.0361 mm",
+                    "pos": {
+                        "x": 125.5739,
+                        "y": 93.2486
+                    },
+                    "uuid": "2a1e85a4-9bc9-4104-b0fd-40680c71ef10"
+                },
                 {
                     "description": "Via [/QSPI_IO2_WP_P0.15] on F.Cu - B.Cu",
                     "pos": {
                         "x": 125.3,
                         "y": 93.0
                     },
-                    "uuid": "289bf4d0-21a2-4a35-89cd-290bd1481949"
-                },
+                    "uuid": "fa35cc13-7504-4563-a971-52a46b2fcf17"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0745 mm)",
+            "items": [
                 {
                     "description": "Track [/USB_D_P] on In2.Cu, length 0.1611 mm",
                     "pos": {
-                        "x": 125.445,
-                        "y": 93.3775
+                        "x": 125.46,
+                        "y": 93.3625
                     },
-                    "uuid": "d3be6b7c-3f9e-4539-a471-3222f0f7b8c9"
+                    "uuid": "5b27b595-c013-4c41-aab4-1df42a33d525"
+                },
+                {
+                    "description": "Via [/QSPI_IO2_WP_P0.15] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 125.3,
+                        "y": 93.0
+                    },
+                    "uuid": "fa35cc13-7504-4563-a971-52a46b2fcf17"
                 }
             ],
             "severity": "error",
             "type": "clearance"
         },
         {
-            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0859 mm)",
+            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0871 mm)",
             "items": [
                 {
-                    "description": "Track [/DECUSB] on B.Cu, length 0.1788 mm",
+                    "description": "Pad 2 [/GND] of D1 on F.Cu",
                     "pos": {
-                        "x": 122.9222,
-                        "y": 88.485
-                    },
-                    "uuid": "1c3af6a8-3b8a-49de-8c3f-2d08e3373f40"
-                },
-                {
-                    "description": "Via [/VDD_1V8] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 122.8,
-                        "y": 88.9
-                    },
-                    "uuid": "49f27f42-ab41-4170-b290-8e49ee57a00d"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0863 mm)",
-            "items": [
-                {
-                    "description": "Pad B1 [/GND] of J1 on F.Cu",
-                    "pos": {
-                        "x": 133.2,
-                        "y": 113.27
-                    },
-                    "uuid": "988c13a2-4623-5d85-b403-4631390a1809"
-                },
-                {
-                    "description": "Track [/USB_D_P] on F.Cu, length 1.6487 mm",
-                    "pos": {
-                        "x": 133.6313,
-                        "y": 112.2131
-                    },
-                    "uuid": "f35fda00-64a5-4e10-911a-742dceed35fa"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0755 mm)",
-            "items": [
-                {
-                    "description": "Track [/USB_CC1] on F.Cu, length 0.1341 mm",
-                    "pos": {
-                        "x": 128.5045,
-                        "y": 111.6211
-                    },
-                    "uuid": "22486036-bb8b-4961-988e-84530ad11da0"
-                },
-                {
-                    "description": "Pad 3 [/GND] of U10 on F.Cu",
-                    "pos": {
-                        "x": 128.85,
+                        "x": 128.1,
                         "y": 111.6
                     },
-                    "uuid": "a8875e22-dcbe-5d3f-a38e-07c6fe9ff7cb"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0755 mm)",
-            "items": [
+                    "uuid": "3810450f-9a54-546f-bc48-c448d57b8ce1"
+                },
                 {
                     "description": "Track [/USB_CC1] on F.Cu, length 0.0416 mm",
                     "pos": {
-                        "x": 128.4751,
+                        "x": 128.4571,
                         "y": 111.5917
                     },
-                    "uuid": "633bcd4a-6f93-4b1e-84fa-92ea7274889a"
-                },
+                    "uuid": "fc6e5ef4-9018-48c4-b6ff-e828f4714c24"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0871 mm)",
+            "items": [
                 {
-                    "description": "Pad 3 [/GND] of U10 on F.Cu",
+                    "description": "Pad 2 [/GND] of D1 on F.Cu",
                     "pos": {
-                        "x": 128.85,
+                        "x": 128.1,
                         "y": 111.6
                     },
-                    "uuid": "a8875e22-dcbe-5d3f-a38e-07c6fe9ff7cb"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0842 mm)",
-            "items": [
-                {
-                    "description": "Track [/SPI4_CS_IMU_N_P0.11] on F.Cu, length 0.4441 mm",
-                    "pos": {
-                        "x": 124.1,
-                        "y": 94.3
-                    },
-                    "uuid": "11f1fba9-da92-461f-9594-1b67396c1e1a"
+                    "uuid": "3810450f-9a54-546f-bc48-c448d57b8ce1"
                 },
                 {
-                    "description": "Pad AK6 [unconnected-(U1-PAK6-PadAK6)] of U1 on F.Cu",
+                    "description": "Track [/USB_CC1] on F.Cu, length 1.0668 mm",
                     "pos": {
-                        "x": 124.5,
-                        "y": 94.3
+                        "x": 128.4571,
+                        "y": 111.5917
                     },
-                    "uuid": "1aef96ea-c70c-5116-a8f6-cad62672c30e"
+                    "uuid": "b47742b7-87e7-4ff9-8110-995515ae8c3e"
                 }
             ],
             "severity": "error",
             "type": "clearance"
         },
         {
-            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0766 mm)",
+            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0873 mm)",
             "items": [
                 {
-                    "description": "Track [/GND] on F.Cu, length 2.3000 mm",
+                    "description": "Track [/USB_CC1] on F.Cu, length 0.1353 mm",
                     "pos": {
-                        "x": 128.85,
-                        "y": 111.6
-                    },
-                    "uuid": "19e26523-d436-4396-8a80-e2f797d3cdb8"
-                },
-                {
-                    "description": "Via [/USB_D_N] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 129.5602,
-                        "y": 111.1984
-                    },
-                    "uuid": "47d97480-c86c-4134-b83d-69fdd956c47b"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Clearance violation ( clearance 0.0900 mm; actual 0.0859 mm)",
-            "items": [
-                {
-                    "description": "Via [/VDD_1V8] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 122.8,
-                        "y": 88.9
-                    },
-                    "uuid": "49f27f42-ab41-4170-b290-8e49ee57a00d"
-                },
-                {
-                    "description": "Track [/DECUSB] on B.Cu, length 0.1850 mm",
-                    "pos": {
-                        "x": 123.0486,
-                        "y": 88.6114
-                    },
-                    "uuid": "5fa2d32e-214a-4cc2-88a9-658dff0440b0"
-                }
-            ],
-            "severity": "error",
-            "type": "clearance"
-        },
-        {
-            "description": "Front solder mask aperture bridges items with different nets",
-            "items": [
-                {
-                    "description": "Track [/USB_CC1] on F.Cu, length 0.1341 mm",
-                    "pos": {
-                        "x": 128.5045,
+                        "x": 128.4865,
                         "y": 111.6211
                     },
-                    "uuid": "22486036-bb8b-4961-988e-84530ad11da0"
+                    "uuid": "01d8354a-82bf-442a-a905-81914e808d63"
                 },
                 {
                     "description": "Pad 3 [/GND] of U10 on F.Cu",
@@ -400,90 +285,22 @@
                 }
             ],
             "severity": "error",
-            "type": "solder_mask_bridge"
+            "type": "clearance"
         },
         {
-            "description": "Front solder mask aperture bridges items with different nets",
+            "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Track [/USB_CC1] on F.Cu, length 0.0416 mm",
-                    "pos": {
-                        "x": 128.4751,
-                        "y": 111.5917
-                    },
-                    "uuid": "633bcd4a-6f93-4b1e-84fa-92ea7274889a"
-                },
-                {
-                    "description": "Pad 3 [/GND] of U10 on F.Cu",
-                    "pos": {
-                        "x": 128.85,
-                        "y": 111.6
-                    },
-                    "uuid": "a8875e22-dcbe-5d3f-a38e-07c6fe9ff7cb"
-                }
-            ],
-            "severity": "error",
-            "type": "solder_mask_bridge"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [/HFXO_XC2] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 129.75,
-                        "y": 88.15
-                    },
-                    "uuid": "af3bae63-6533-4905-a2e6-3e2b886be1de"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [/LED_G_ANODE] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 141.0533,
-                        "y": 112.4033
-                    },
-                    "uuid": "937216b2-5c2a-4038-9be8-68da727e2903"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [/PMIC_VSET2] on F.Cu - B.Cu",
+                    "description": "Track [/PMIC_VSET2] on F.Cu, length 0.6573 mm",
                     "pos": {
                         "x": 118.5852,
                         "y": 110.6648
                     },
-                    "uuid": "64cc6dbc-3709-494b-b7c5-a5187950e04e"
+                    "uuid": "eb4c0ad5-5c22-4707-8822-fa9e9d98c67e"
                 }
             ],
             "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [/QSPI_IO0_MOSI_P0.13] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 124.3,
-                        "y": 95.6539
-                    },
-                    "uuid": "7bb5f342-e0b2-441a-83b2-171fe5ec8736"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
+            "type": "track_dangling"
         },
         {
             "description": "Footprint 'USB_C_Receptacle_GCT_USB4105-GF-A' does not match copy in library 'HKS'",

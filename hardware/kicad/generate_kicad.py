@@ -1257,7 +1257,7 @@ def build_placements() -> list[ComponentPlacement]:
             ys_mm=-7.5,
             rot_deg=0.0,
             layer="F.Cu",
-            dnp=False,
+            dnp=True,
             category="Battery",
             rail="VBAT_3.7V",
             pads=(
@@ -2049,7 +2049,7 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
         "AH2": [(round(u1x - 2.45, 3), round(u1y + 2.35, 3))],
         # Bottom inner row (dy = +2.80): AK2 escapes outward-left; AK4..AK24 escape onto 2 staggered rows!
         "AK2": [(round(u1x - 3.20, 3), round(u1y + 3.25, 3))],
-        "AK4": [(round(u1x - 2.04, 3), round(u1y + 2.54, 3)), (round(u1x - 1.92, 3), round(u1y + 1.50, 3))],
+        "AK4": [(round(u1x - 2.07, 3), round(u1y + 2.53, 3)), (round(u1x - 1.92, 3), round(u1y + 1.50, 3))],
         "AK8": [(round(u1x - 1.59, 3), round(u1y + 2.15, 3))],
         "AK10": [(round(u1x - 1.20, 3), round(u1y + 1.50, 3))],
         "AK12": [(round(u1x - 0.80, 3), round(u1y + 2.20, 3))],

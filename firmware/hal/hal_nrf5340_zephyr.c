@@ -23,6 +23,7 @@
 #define LSM6DS3_REG_CTRL1_XL     0x10u
 #define LSM6DS3_REG_CTRL2_G      0x11u
 #define LSM6DS3_REG_CTRL3_C      0x12u
+#define LSM6DS3_REG_FIFO_CTRL3   0x08u
 #define LSM6DS3_REG_FIFO_CTRL5   0x0Au
 #define LSM6DS3_REG_OUT_TEMP_L   0x20u
 #define LSM6DS3_REG_FIFO_STATUS1 0x3Au
@@ -163,7 +164,7 @@ static int spi_xfer_dev(const struct device *dev, uint32_t freq_hz,
 
 int hks_hal_spi_xfer(hks_hal_spi_bus_t bus, const uint8_t *tx, uint8_t *rx, size_t len) {
     if (bus == HKS_SPI_BUS_SPIM4_IMU) {
-        return spi_xfer_dev(g_spi4_dev, 16000000u, PIN_IMU_CS_N, tx, rx, len);
+        return spi_xfer_dev(g_spi4_dev, 8000000u, PIN_IMU_CS_N, tx, rx, len);
     }
     return spi_xfer_dev(g_spi1_dev, 8000000u, PIN_HIGHG_CS_N, tx, rx, len);
 }
@@ -196,11 +197,13 @@ int hks_hal_imu_read_fifo(hks_imu_sample_t *out, size_t max_samples,
         const uint8_t cfg_xl[2]  = { LSM6DS3_REG_CTRL1_XL, 0x54u }; /* 208 Hz +-16g */
         const uint8_t cfg_g[2]   = { LSM6DS3_REG_CTRL2_G,  0x5Cu }; /* 208 Hz +-2000dps */
         const uint8_t cfg_c3[2]  = { LSM6DS3_REG_CTRL3_C,  0x44u }; /* BDU=1, IF_INC=1 */
+        const uint8_t cfg_ff3[2] = { LSM6DS3_REG_FIFO_CTRL3, 0x09u }; /* Gyro+Accel decimation=1 */
         const uint8_t cfg_ff5[2] = { LSM6DS3_REG_FIFO_CTRL5, 0x2Eu }; /* 208 Hz continuous FIFO */
         uint8_t rx[2];
         (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_xl, rx, 2u);
         (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_g,  rx, 2u);
         (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_c3, rx, 2u);
+        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_ff3, rx, 2u);
         (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_ff5, rx, 2u);
         g_imu_init_done = true;
     }
@@ -228,17 +231,26 @@ int hks_hal_imu_read_fifo(hks_imu_sample_t *out, size_t max_samples,
         avail_samples = max_samples;
     }
     for (size_t i = 0u; i < avail_samples; i++) {
-        uint8_t ftx[13] = { (uint8_t)(LSM6DS3_REG_FIFO_DATA_L | 0x80u) };
-        uint8_t frx[13] = { 0 };
-        if (hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, ftx, frx, sizeof(ftx)) != 0) {
+        int16_t words[6] = {0};
+        bool ok = true;
+        for (size_t w = 0u; w < 6u; w++) {
+            uint8_t ftx[3] = { (uint8_t)(LSM6DS3_REG_FIFO_DATA_L | 0x80u), 0u, 0u };
+            uint8_t frx[3] = { 0u, 0u, 0u };
+            if (hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, ftx, frx, sizeof(ftx)) != 0) {
+                ok = false;
+                break;
+            }
+            words[w] = (int16_t)((uint16_t)frx[1] | ((uint16_t)frx[2] << 8));
+        }
+        if (!ok) {
             break;
         }
-        out[i].gx_i16 = (int16_t)((uint16_t)frx[1]  | ((uint16_t)frx[2]  << 8));
-        out[i].gy_i16 = (int16_t)((uint16_t)frx[3]  | ((uint16_t)frx[4]  << 8));
-        out[i].gz_i16 = (int16_t)((uint16_t)frx[5]  | ((uint16_t)frx[6]  << 8));
-        out[i].ax_i16 = (int16_t)((uint16_t)frx[7]  | ((uint16_t)frx[8]  << 8));
-        out[i].ay_i16 = (int16_t)((uint16_t)frx[9]  | ((uint16_t)frx[10] << 8));
-        out[i].az_i16 = (int16_t)((uint16_t)frx[11] | ((uint16_t)frx[12] << 8));
+        out[i].gx_i16 = words[0];
+        out[i].gy_i16 = words[1];
+        out[i].gz_i16 = words[2];
+        out[i].ax_i16 = words[3];
+        out[i].ay_i16 = words[4];
+        out[i].az_i16 = words[5];
         (*out_count)++;
     }
     return 0;

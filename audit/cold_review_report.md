@@ -334,3 +334,47 @@ Commit `3b23e02` resolved several major issues from the first audit (4-sided LGA
 - **C-04 (scale/pinouts/alternates)**: Gyro scale updated to `70.0 mdps/LSB`; incompatible `U3`/`U6`/`U7` alternates removed from BOM; `u3_nets` (`SDx`/`SCx`) and `u6_nets` (`LPS22DFTR`) pinouts fixed; `hks_hal_baro_read` updated for `LPS22DFTR` (`0x5D`).
 - **C-05**: `RT1` marked `DNP` in both BOMs (`BT1` 3-wire NTC only); `NTCCFG`/`IBATSET` writes added to `hks_hal_pmic_read`.
 - **H-01 (`VBUSOUT`)**, **H-02 (drill deduplication)**, **H-03 (page/window scratch buffers)**, **M-01 (`50 Hz` EKF, mag averaging, tilt-dip Jacobian, Joseph update, bout merge)**, **M-02 (`ACK_VERIFY`/drain/`reset_input_buffer`)**, **M-03 (`hks_attitude.c`)**, and **L-01 (BOM sync)** were addressed.
+
+
+---
+
+# Third Cold Audit (`HEAD = acee86c`, 2026-11-29)
+
+**Verdict:** **NOT FABRICATION-READY (DRC & ZIP Drill Regression + Zephyr HAL Runtime Bugs)**  
+*(Read-only audit of commit `acee86c`.)*
+
+Commit `acee86c` resolved the 9 copper shorts, 5 crossing tracks, 87 undersized `0.40 mm` via pads (all 380 vias are now `0.50 mm` pad / `0.30 mm` drill), `0.09 mm` power rail traces (widened to `0.15–0.20 mm`), `fusion_pipeline.py:1155` `UnboundLocalError`, `208 Hz` ODR contract support, `hks_flash_log_erase_all()` stack array, and added a real Zephyr HAL (`hal_nrf5340_zephyr.c`). However, **the PCB still fails DRC with 15 violations and 7 unconnected items, the Gerber ZIP still bundles contradictory old + new drill files, and the new Zephyr HAL/app has several runtime-blocking bugs.**
+
+## Verification Checks Run
+- `make -C firmware test`: **PASS** (`ALL 13 M3 TESTS PASSED`)
+- `python3 hardware/tests/test_hardware_budgets.py`: **PASS** (`Ran 8 tests in 2.680s OK`)
+- `python3 docs/validate_contract.py`: **PASS** (`CONTRACT_VALID`, `Ran 27 tests in 1.325s OK`)
+- `pytest`: not installed in the local Python environment (`sim/tests` and `e2e` pytest suites not executed via `pytest`).
+
+## Remaining & Newly Introduced Findings
+
+### [CRITICAL-1] PCB Still Fails DRC with 15 Violations & 7 Unconnected Items
+- **Files:** `hardware/kicad/drc_report.json` (`2026-11-29T10:43:19`), `drc_report.json` (stale `2026-11-26`)
+- **Evidence:**
+  - **8 `clearance` errors** (`0.0745–0.0863 mm` actual vs `0.0900 mm` min)
+  - **2 `solder_mask_bridge` errors** (front solder mask aperture bridges items with different nets)
+  - **4 `via_dangling` warnings** and **1 `lib_footprint_mismatch` warning** (`USB_C_Receptacle_GCT_USB4105-GF-A`)
+  - **7 unconnected items**
+  - Root `drc_report.json` remains stale (`0` violations from `2026-11-26`).
+
+### [CRITICAL-2] `hockey_sensor_gerbers_and_drills.zip` Still Bundles Contradictory Old + New Drill Files
+- **Files:** `hardware/kicad/production/hockey_sensor_gerbers_and_drills.zip`
+- **Evidence:**
+  - Even though `hockey_sensor-PTH.drl` and `hockey_sensor-NPTH.drl` were deleted from `hardware/kicad/production/gerbers/` on disk, `hockey_sensor_gerbers_and_drills.zip` (`17` files) still contains **both** old `hockey_sensor-PTH.drl` (`5,808 B`, `08:27:02`) + `hockey_sensor-NPTH.drl` (`382 B`, `08:27:02`) **and** the new mixed-plating `hockey_sensor.drl` (`5,957 B`, `10:43:40`), causing double-hit drills / CAM rejection.
+
+### [HIGH-1] Zephyr HAL (`hal_nrf5340_zephyr.c`), Devicetree Overlay, and `main.c` Have Runtime-Blocking Bugs
+- **Files:** `firmware/hal/hal_nrf5340_zephyr.c` (lines 166, 199, 231–242), `firmware/app/boards/nrf5340_hks_cpuapp.overlay`, `firmware/app/src/main.c` (lines 28–36, 92–94, 127–129, 147–170)
+- **Evidence:**
+  - **`LSM6DS3TR-C` FIFO Never Populated & Overclocked**: `FIFO_CTRL3` (`0x08`) is never configured (defaults to `0x00` = gyro & accel disabled in FIFO, so `FIFO_STATUS1` always reads `0`); `FIFO_DATA_OUT_L/H` (`0x3E..0x3F`) is a 2-byte word port rather than a 12-byte register burst; and `16 MHz` SPI (`line 166`) exceeds `LSM6DS3TR-C`'s `10 MHz` max SPI clock.
+  - **Missing `pinctrl` in Devicetree Overlay**: `nrf5340_hks_cpuapp.overlay` enables `&spi4`, `&spi1`, `&i2c0`, `&i2c2`, and `&spi3` without `pinctrl-0` / `pinctrl-names` pin assignments.
+  - **BLE NUS RX Is a No-Op**: `nus_rx_write()` (`main.c:28-36`) discards incoming bytes and never feeds `hks_protocol_feed_bytes()` or sends `bt_gatt_notify()`.
+  - **Stale `aux_env.validity_flags` & Ignored `step_out.frame_flags`**: `main.c:147,155,170` ORs `validity_flags` cumulatively without clearing after `hks_flash_log_append_aux_env()`, marking stale `25 Hz` baro and `1 Hz` PMIC readings as fresh at `50 Hz`; `frame_flags` ignores `step_out.frame_flags` from `hks_attitude_step()`.
+
+### [LOW-1] `pos_top.csv` vs `cpl_pick_and_place.csv` Row-Count Mismatch (`72` vs `71`)
+- **Files:** `hardware/kicad/production/hockey_sensor_pos_top.csv`, `hardware/kicad/production/hockey_sensor_cpl_pick_and_place.csv`
+- **Evidence:** `acee86c` removed DNP rows from `cpl_pick_and_place.csv` (`71` rows), while `pos_top.csv` still has `72` rows.

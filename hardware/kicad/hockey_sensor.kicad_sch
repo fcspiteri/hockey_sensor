@@ -4018,7 +4018,7 @@
     (uuid "6752e0de-d9a9-509f-8de3-f9f2a1ae1b72")
   )
   (symbol (lib_id "HKS:BT1_502535-450mAh-LiPo-Pads") (at 254.00 347.98 0) (unit 1)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+    (exclude_from_sim no) (in_bom no) (on_board yes) (dnp yes)
     (uuid "45da6297-21b1-5d1c-bdb8-3ba653b5e1e9")
     (property "Reference" "BT1" (at 254.00 339.09 0) (effects (font (size 1.27 1.27))))
     (property "Value" "502535-450mAh-LiPo-Pads" (at 254.00 341.63 0) (effects (font (size 1.27 1.27))))
