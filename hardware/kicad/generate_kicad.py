@@ -62,7 +62,7 @@ FP_3D_MODELS: dict[str, tuple[str, float, float, tuple[float, float, float]]] = 
     "Crystal_SMD_2012-2Pin_2.0x1.2mm": ("Capacitor_SMD.3dshapes/C_0805_2012Metric.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
     "SW_SPST_EVPAW": ("Button_Switch_SMD.3dshapes/SW_SPST_Panasonic_EVQPL_3PL_5PL_PT_A08.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
     "Johanson_2450AT18B100": ("RF_Antenna.3dshapes/Johanson_2450AT18x100.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
-    "USB_C_Receptacle_GCT_USB4720-03-A_IP67": ("Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
+    "USB_C_Receptacle_GCT_USB4105-GF-A": ("Connector_USB.3dshapes/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal.step", 0.0, 0.0, (1.0, 1.0, 1.0)),
 }
 
 
@@ -844,7 +844,7 @@ def build_placements() -> list[ComponentPlacement]:
             value="USB4105-GF-A",
             mpn="USB4105-GF-A",
             manufacturer="GCT",
-            footprint="HKS:USB_C_Receptacle_GCT_USB4720-03-A_IP67",
+            footprint="HKS:USB_C_Receptacle_GCT_USB4105-GF-A",
             pkg_w_mm=8.94,
             pkg_l_mm=7.35,
             xs_mm=-16.95,
@@ -1474,8 +1474,8 @@ def write_kicad_pro(path: Path) -> None:
                     "min_text_thickness": 0.08,
                     "min_through_hole_diameter": 0.3,
                     "min_track_width": 0.09,
-                    "min_via_annular_width": 0.05,
-                    "min_via_diameter": 0.4,
+                    "min_via_annular_width": 0.1,
+                    "min_via_diameter": 0.5,
                     "solder_mask_to_copper_clearance": 0.04,
                     "use_height_for_length_calcs": True,
                 },
@@ -1660,11 +1660,11 @@ def write_kicad_libraries(kicad_dir: Path, comps: list[ComponentPlacement]) -> N
         if is_npth:
             fp_lines.append('  (pad "" np_thru_hole circle (at 0 0) (size 1.5 1.5) (drill 1.5) (layers "*.Cu" "*.Mask"))')
         else:
-            if fp_short == "USB_C_Receptacle_GCT_USB4720-03-A_IP67":
+            if fp_short == "USB_C_Receptacle_GCT_USB4105-GF-A":
                 fp_lines.append('  (pad "" np_thru_hole circle (at -2.890 -2.605) (size 0.650 0.650) (drill 0.650) (layers "*.Cu" "*.Mask"))')
                 fp_lines.append('  (pad "" np_thru_hole circle (at 2.890 -2.605) (size 0.650 0.650) (drill 0.650) (layers "*.Cu" "*.Mask"))')
             for pnum, dx, dy, pw, ph, _pnet in c.pads:
-                if fp_short == "USB_C_Receptacle_GCT_USB4720-03-A_IP67" and pnum.startswith("S"):
+                if fp_short == "USB_C_Receptacle_GCT_USB4105-GF-A" and pnum.startswith("S"):
                     dh = round(ph - 0.40, 3)
                     fp_lines.append(
                         f'  (pad "{pnum}" thru_hole oval (at {dx:.3f} {dy:.3f}) (size {pw:.3f} {ph:.3f})'
@@ -2042,23 +2042,23 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
         "B28": [(round(u1x + 2.65, 3), round(u1y - 3.50, 3))],
         "B30": [(round(u1x + 3.25, 3), round(u1y - 3.35, 3))],
         # Left inner column (dx = -2.80): P2..AH2 escape inward in +X
-        "P2": [(round(u1x - 2.25, 3), round(u1y - 0.40, 3))],
-        "V2": [(round(u1x - 2.35, 3), round(u1y + 0.02, 3)), (round(u1x - 1.30, 3), round(u1y - 0.10, 3))],
-        "Y2": [(round(u1x - 1.85, 3), round(u1y + 0.36, 3))],
-        "AB2": [(round(u1x - 2.35, 3), round(u1y + 0.85, 3)), (round(u1x - 1.35, 3), round(u1y + 0.72, 3))],
-        "AH2": [(round(u1x - 2.33, 3), round(u1y + 1.78, 3))],
+        "P2": [(round(u1x - 2.25, 3), round(u1y - 0.50, 3))],
+        "V2": [(round(u1x - 2.35, 3), round(u1y + 0.02, 3)), (round(u1x - 1.30, 3), round(u1y - 0.15, 3))],
+        "Y2": [(round(u1x - 1.85, 3), round(u1y + 0.42, 3))],
+        "AB2": [(round(u1x - 2.35, 3), round(u1y + 0.90, 3)), (round(u1x - 1.35, 3), round(u1y + 0.78, 3))],
+        "AH2": [(round(u1x - 2.45, 3), round(u1y + 2.35, 3))],
         # Bottom inner row (dy = +2.80): AK2 escapes outward-left; AK4..AK24 escape onto 2 staggered rows!
         "AK2": [(round(u1x - 3.20, 3), round(u1y + 3.25, 3))],
-        "AK4": [(round(u1x - 2.22, 3), round(u1y + 2.45, 3)), (round(u1x - 1.72, 3), round(u1y + 1.35, 3))],
-        "AK8": [(round(u1x - 1.60, 3), round(u1y + 2.10, 3))],
-        "AK10": [(round(u1x - 1.20, 3), round(u1y + 2.45, 3)), (round(u1x - 1.05, 3), round(u1y + 1.25, 3))],
-        "AK12": [(round(u1x - 0.80, 3), round(u1y + 2.15, 3))],
-        "AK14": [(round(u1x - 0.40, 3), round(u1y + 1.30, 3))],
-        "AK16": [(round(u1x + 0.00, 3), round(u1y + 2.05, 3))],
-        "AK18": [(round(u1x + 0.40, 3), round(u1y + 1.30, 3))],
-        "AK20": [(round(u1x + 0.80, 3), round(u1y + 2.15, 3))],
-        "AK22": [(round(u1x + 1.20, 3), round(u1y + 1.30, 3))],
-        "AK24": [(round(u1x + 1.60, 3), round(u1y + 2.15, 3))],
+        "AK4": [(round(u1x - 2.04, 3), round(u1y + 2.54, 3)), (round(u1x - 1.92, 3), round(u1y + 1.50, 3))],
+        "AK8": [(round(u1x - 1.59, 3), round(u1y + 2.15, 3))],
+        "AK10": [(round(u1x - 1.20, 3), round(u1y + 1.50, 3))],
+        "AK12": [(round(u1x - 0.80, 3), round(u1y + 2.20, 3))],
+        "AK14": [(round(u1x - 0.40, 3), round(u1y + 1.50, 3))],
+        "AK16": [(round(u1x + 0.00, 3), round(u1y + 2.20, 3))],
+        "AK18": [(round(u1x + 0.40, 3), round(u1y + 1.50, 3))],
+        "AK20": [(round(u1x + 0.80, 3), round(u1y + 2.20, 3))],
+        "AK22": [(round(u1x + 1.20, 3), round(u1y + 1.50, 3))],
+        "AK24": [(round(u1x + 1.60, 3), round(u1y + 2.20, 3))],
         # Outer row VDD_1V8 balls (dedicated VDD_1V8 vias so all 17 VDD_1V8 balls on U1 are pre-escaped and outer signal balls have wide-open channels)
         "A19": [(round(u1x + 0.60, 3), round(u1y - 3.70, 3))],
         "C1": [(round(u1x - 3.70, 3), round(u1y - 2.60, 3))],
@@ -2073,7 +2073,9 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
         "AL11": [(round(u1x - 1.00, 3), round(u1y + 3.70, 3))],
         "AL17": [(round(u1x + 0.20, 3), round(u1y + 3.70, 3))],
         "AL25": [(round(u1x + 1.80, 3), round(u1y + 3.70, 3))],
-        "N31": [(round(u1x + 3.70, 3), round(u1y - 0.45, 3))],
+        "N31": [(round(u1x + 3.70, 3), round(u1y - 0.55, 3))],
+        "W31": [(round(u1x + 3.95, 3), round(u1y + 0.10, 3))],
+        "AA31": [(round(u1x + 3.75, 3), round(u1y + 0.75, 3))],
         "AJ31": [(round(u1x + 3.70, 3), round(u1y + 2.60, 3))],
     }
     placed_u1_vias: set[tuple[float, float]] = set()
@@ -2290,6 +2292,8 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
                 c.refdes,
                 (c.value, c.footprint.split(":")[-1], c.mpn, c.manufacturer, "", "", c.dnp),
             )
+            if ov[6]:
+                continue
             rot_cpl = 90.0 if c.refdes in ("L4", "L5") else c.rot_deg
             mid_x = c.kicad_x_mm
             mid_y = -c.kicad_y_mm
@@ -2315,6 +2319,8 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
                 c.refdes,
                 (c.value, c.footprint.split(":")[-1], c.mpn, c.manufacturer, "", "", c.dnp),
             )
+            if ov[6]:
+                continue
             if ov[6]:
                 continue
             rot_cpl = 90.0 if c.refdes in ("L4", "L5") else c.rot_deg

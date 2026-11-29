@@ -83,7 +83,7 @@
     (component "HKS:USON-10_2.5x1.0mm_P0.5mm"
       (place U10 130000 -111600 front 0 (PN TPD4E05U06DQAR))
     )
-    (component "HKS:USB_C_Receptacle_GCT_USB4720-03-A_IP67"
+    (component "HKS:USB_C_Receptacle_GCT_USB4105-GF-A"
       (place J1 130000 -116950 front 0 (PN "USB4105-GF-A"))
     )
     (component "HKS:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical"
@@ -441,7 +441,7 @@
       (pin RoundRect[T]Pad_450.000000x220.000000_55.209000_um_0.000000_0 9 1150 400)
       (pin RoundRect[T]Pad_450.000000x220.000000_55.209000_um_0.000000_0 10 1150 800)
     )
-    (image "HKS:USB_C_Receptacle_GCT_USB4720-03-A_IP67"
+    (image "HKS:USB_C_Receptacle_GCT_USB4105-GF-A"
       (outline (polygon signal 0  4615 -3820  -4615 -3820  -4615 3820  4615 3820))
       (outline (path signal 100  -4470 3675  4470 3675  4470 -3675  -4470 -3675  -4470 3675))
       (pin RoundRect[T]Pad_600.000000x1150.000000_150.571000_um_0.000000_0 A1 -3200 3680)
@@ -856,10 +856,10 @@
       (attach off)
     )
     (padstack "Via[0-3]_400:300_um"
-      (shape (circle F.Cu 400))
-      (shape (circle In1.Cu 400))
-      (shape (circle In2.Cu 400))
-      (shape (circle B.Cu 400))
+      (shape (circle F.Cu 500))
+      (shape (circle In1.Cu 500))
+      (shape (circle In2.Cu 500))
+      (shape (circle B.Cu 500))
       (attach off)
     )
     (padstack "Via[0-3]_500:300_um"
@@ -1243,8 +1243,8 @@
       /RF_ANT_FEED /RF_ANT_OUT /RF_MATCH_MID /SPI1_CS_HIGHG_N_P0.22 /SPI1_MISO_P0.21
       /SPI1_MOSI_P0.20 /SPI1_SCK_P0.19 /SPI4_CS_IMU_N_P0.11 /SPI4_MISO_P0.10
       /SPI4_MOSI_P0.09 /SPI4_SCK_P0.08 /SW1_BUCK1 /SW2_BUCK2 /SWDCLK /SWDIO
-      /USB_CC1 /USB_CC2 /USB_D_N /USB_D_P /VBAT /VBUSOUT /VBUS_5V /VDD_1V8
-      /VDD_3V0 /VSYS "unconnected-(A1-P2-Pad2)" "unconnected-(A1-P3-Pad3)"
+      /USB_CC1 /USB_CC2 /USB_D_N /USB_D_P    
+        "unconnected-(A1-P2-Pad2)" "unconnected-(A1-P3-Pad3)"
       "unconnected-(J1-PA8-PadA8)" "unconnected-(J1-PB8-PadB8)" "unconnected-(U1-PA17-PadA17)"
       "unconnected-(U1-PAA1-PadAA1)" "unconnected-(U1-PAE31-PadAE31)" "unconnected-(U1-PAK26-PadAK26)"
       "unconnected-(U1-PAK28-PadAK28)" "unconnected-(U1-PAK30-PadAK30)" "unconnected-(U1-PAK6-PadAK6)"
@@ -1261,10 +1261,28 @@
       "unconnected-(U5-P14-Pad14)" "unconnected-(U5-P16-Pad16)" "unconnected-(U5-P3-Pad3)"
       "unconnected-(U5-P7-Pad7)" "unconnected-(U5-P8-Pad8)"
       (circuit
-        (use_via "Via[0-3]_400:300_um")
+        (use_via "Via[0-3]_500:300_um")
       )
       (rule
         (width 90)
+        (clearance 90)
+      )
+    )
+    (class Power_1V8_3V0_VBAT /VBAT /VSYS /VDD_3V0 /VBUS_5V /VBUSOUT
+      (circuit
+        (use_via "Via[0-3]_500:300_um")
+      )
+      (rule
+        (width 200)
+        (clearance 90)
+      )
+    )
+    (class Power_VDD_1V8 /VDD_1V8
+      (circuit
+        (use_via "Via[0-3]_500:300_um")
+      )
+      (rule
+        (width 150)
         (clearance 90)
       )
     )
@@ -1283,22 +1301,23 @@
     (wire (path F.Cu 150  128700 -85750  128750 -85500)(net /DECR)(type route))
     (wire (path F.Cu 100  125900 -88300  125900 -87800)(net /DECA)(type route))
     (wire (path F.Cu 100  127100 -88300  127100 -87800)(net /VDD_1V8)(type route))
-    (wire (path F.Cu 100  123700 -92700  124150 -92350  125150 -92220)(net /ADXL_INT1_P0.06)(type route))
+    (wire (path F.Cu 100  129700 -92500  130250 -92250)(net /SWDIO)(type route))
+    (wire (path F.Cu 100  123700 -92700  124150 -92400  125150 -92280)(net /ADXL_INT1_P0.06)(type route))
     (wire (path F.Cu 100  123300 -92900  122800 -92900)(net /VDD_1V8)(type route))
     (wire (path F.Cu 100  123300 -93700  122800 -93700)(net /VDD_1V8)(type route))
-    (wire (path F.Cu 100  123700 -93900  124170 -93280)(net /SPI4_SCK_P0.08)(type route))
+    (wire (path F.Cu 100  123700 -93900  124050 -93850)(net /SPI4_SCK_P0.08)(type route))
     (wire (path F.Cu 100  129700 -94100  130200 -94100)(net /VDD_1V8)(type route))
     (wire (path F.Cu 100  123700 -94300  123300 -94750)(net /SPI4_MISO_P0.10)(type route))
-    (wire (path F.Cu 100  124100 -94300  124280 -93950  124780 -92850)(net /SPI4_CS_IMU_N_P0.11)(type route))
-    (wire (path F.Cu 100  124900 -94300  124900 -93600)(net /QSPI_IO1_MISO_P0.14)(type route))
-    (wire (path F.Cu 100  125300 -94300  125300 -93950  125450 -92750)(net /QSPI_IO2_WP_P0.15)(type route))
-    (wire (path F.Cu 100  125700 -94300  125700 -93650)(net /QSPI_SCK_P0.17)(type route))
-    (wire (path F.Cu 100  126100 -94300  126100 -92800)(net /QSPI_CS_N_P0.18)(type route))
-    (wire (path F.Cu 100  126500 -94300  126500 -93550)(net /SPI1_MOSI_P0.20)(type route))
-    (wire (path F.Cu 100  126900 -94300  126900 -92800)(net /SPI1_CS_HIGHG_N_P0.22)(type route))
-    (wire (path F.Cu 100  127300 -94300  127300 -93650)(net /I2C2_PMIC_SDA_P0.23)(type route))
-    (wire (path F.Cu 100  127700 -94300  127700 -92800)(net /PMIC_INT_P1.05)(type route))
-    (wire (path F.Cu 100  128100 -94300  128100 -93650)(net /LED_G_GATE_P1.07)(type route))
+    (wire (path F.Cu 100  124100 -94300  124460 -94040  124580 -93000)(net /SPI4_CS_IMU_N_P0.11)(type route))
+    (wire (path F.Cu 100  124900 -94300  124910 -93650)(net /QSPI_IO1_MISO_P0.14)(type route))
+    (wire (path F.Cu 100  125300 -94300  125300 -93000)(net /QSPI_IO2_WP_P0.15)(type route))
+    (wire (path F.Cu 100  125700 -94300  125700 -93700)(net /QSPI_SCK_P0.17)(type route))
+    (wire (path F.Cu 100  126100 -94300  126100 -93000)(net /QSPI_CS_N_P0.18)(type route))
+    (wire (path F.Cu 100  126500 -94300  126500 -93700)(net /SPI1_MOSI_P0.20)(type route))
+    (wire (path F.Cu 100  126900 -94300  126900 -93000)(net /SPI1_CS_HIGHG_N_P0.22)(type route))
+    (wire (path F.Cu 100  127300 -94300  127300 -93700)(net /I2C2_PMIC_SDA_P0.23)(type route))
+    (wire (path F.Cu 100  127700 -94300  127700 -93000)(net /PMIC_INT_P1.05)(type route))
+    (wire (path F.Cu 100  128100 -94300  128100 -93700)(net /LED_G_GATE_P1.07)(type route))
     (wire (path F.Cu 100  123900 -94700  123900 -95200)(net /VDD_1V8)(type route))
     (wire (path F.Cu 100  124700 -94700  124700 -95200)(net /VDD_1V8)(type route))
     (wire (path F.Cu 100  125500 -94700  125500 -95200)(net /VDD_1V8)(type route))
@@ -1314,29 +1333,31 @@
     (wire (path F.Cu 100  123300 -89300  122800 -89500)(net /VDD_1V8)(type route))
     (wire (path F.Cu 100  129700 -89300  130150 -89300)(net /VDD_1V8)(type route))
     (wire (path F.Cu 100  123300 -90500  122800 -90500)(net /VDD_1V8)(type route))
-    (wire (path F.Cu 100  129700 -90900  130200 -91050)(net /VDD_1V8)(type route))
-    (wire (path F.Cu 100  123700 -91100  124250 -91100)(net /MAG_INT_1V8_P1.01)(type route))
+    (wire (path F.Cu 100  129700 -90900  130200 -90950)(net /VDD_1V8)(type route))
+    (wire (path F.Cu 100  123700 -91100  124250 -91000)(net /MAG_INT_1V8_P1.01)(type route))
     (wire (path F.Cu 100  123300 -91700  122800 -91700)(net /VDD_1V8)(type route))
-    (wire (path F.Cu 100  123700 -91900  124150 -91520  125200 -91400)(net /IMU_INT1_P0.04)(type route))
-    (wire (path F.Cu 100  123700 -92300  124650 -91860)(net /IMU_INT2_P0.05)(type route))
+    (wire (path F.Cu 100  123700 -91900  124150 -91520  125200 -91350)(net /IMU_INT1_P0.04)(type route))
+    (wire (path F.Cu 100  129700 -92100  130450 -91600)(net /SWDCLK)(type route))
+    (wire (path F.Cu 100  123700 -92300  124650 -91920)(net /IMU_INT2_P0.05)(type route))
     (via "Via[0-3]_500:300_um"  125900 -87800 (net /DECA)(type route))
     (via "Via[0-3]_500:300_um"  127100 -87800 (net /VDD_1V8)(type route))
-    (via "Via[0-3]_500:300_um"  125150 -92220 (net /ADXL_INT1_P0.06)(type route))
+    (via "Via[0-3]_500:300_um"  130250 -92250 (net /SWDIO)(type route))
+    (via "Via[0-3]_500:300_um"  125150 -92280 (net /ADXL_INT1_P0.06)(type route))
     (via "Via[0-3]_500:300_um"  122800 -92900 (net /VDD_1V8)(type route))
     (via "Via[0-3]_500:300_um"  122800 -93700 (net /VDD_1V8)(type route))
-    (via "Via[0-3]_500:300_um"  124170 -93280 (net /SPI4_SCK_P0.08)(type route))
+    (via "Via[0-3]_500:300_um"  124050 -93850 (net /SPI4_SCK_P0.08)(type route))
     (via "Via[0-3]_500:300_um"  130200 -94100 (net /VDD_1V8)(type route))
     (via "Via[0-3]_500:300_um"  123300 -94750 (net /SPI4_MISO_P0.10)(type route))
-    (via "Via[0-3]_500:300_um"  124780 -92850 (net /SPI4_CS_IMU_N_P0.11)(type route))
-    (via "Via[0-3]_500:300_um"  124900 -93600 (net /QSPI_IO1_MISO_P0.14)(type route))
-    (via "Via[0-3]_500:300_um"  125450 -92750 (net /QSPI_IO2_WP_P0.15)(type route))
-    (via "Via[0-3]_500:300_um"  125700 -93650 (net /QSPI_SCK_P0.17)(type route))
-    (via "Via[0-3]_500:300_um"  126100 -92800 (net /QSPI_CS_N_P0.18)(type route))
-    (via "Via[0-3]_500:300_um"  126500 -93550 (net /SPI1_MOSI_P0.20)(type route))
-    (via "Via[0-3]_500:300_um"  126900 -92800 (net /SPI1_CS_HIGHG_N_P0.22)(type route))
-    (via "Via[0-3]_500:300_um"  127300 -93650 (net /I2C2_PMIC_SDA_P0.23)(type route))
-    (via "Via[0-3]_500:300_um"  127700 -92800 (net /PMIC_INT_P1.05)(type route))
-    (via "Via[0-3]_500:300_um"  128100 -93650 (net /LED_G_GATE_P1.07)(type route))
+    (via "Via[0-3]_500:300_um"  124580 -93000 (net /SPI4_CS_IMU_N_P0.11)(type route))
+    (via "Via[0-3]_500:300_um"  124910 -93650 (net /QSPI_IO1_MISO_P0.14)(type route))
+    (via "Via[0-3]_500:300_um"  125300 -93000 (net /QSPI_IO2_WP_P0.15)(type route))
+    (via "Via[0-3]_500:300_um"  125700 -93700 (net /QSPI_SCK_P0.17)(type route))
+    (via "Via[0-3]_500:300_um"  126100 -93000 (net /QSPI_CS_N_P0.18)(type route))
+    (via "Via[0-3]_500:300_um"  126500 -93700 (net /SPI1_MOSI_P0.20)(type route))
+    (via "Via[0-3]_500:300_um"  126900 -93000 (net /SPI1_CS_HIGHG_N_P0.22)(type route))
+    (via "Via[0-3]_500:300_um"  127300 -93700 (net /I2C2_PMIC_SDA_P0.23)(type route))
+    (via "Via[0-3]_500:300_um"  127700 -93000 (net /PMIC_INT_P1.05)(type route))
+    (via "Via[0-3]_500:300_um"  128100 -93700 (net /LED_G_GATE_P1.07)(type route))
     (via "Via[0-3]_500:300_um"  123900 -95200 (net /VDD_1V8)(type route))
     (via "Via[0-3]_500:300_um"  124700 -95200 (net /VDD_1V8)(type route))
     (via "Via[0-3]_500:300_um"  125500 -95200 (net /VDD_1V8)(type route))
@@ -1352,10 +1373,11 @@
     (via "Via[0-3]_500:300_um"  122800 -89500 (net /VDD_1V8)(type route))
     (via "Via[0-3]_500:300_um"  130150 -89300 (net /VDD_1V8)(type route))
     (via "Via[0-3]_500:300_um"  122800 -90500 (net /VDD_1V8)(type route))
-    (via "Via[0-3]_500:300_um"  130200 -91050 (net /VDD_1V8)(type route))
-    (via "Via[0-3]_500:300_um"  124250 -91100 (net /MAG_INT_1V8_P1.01)(type route))
+    (via "Via[0-3]_500:300_um"  130200 -90950 (net /VDD_1V8)(type route))
+    (via "Via[0-3]_500:300_um"  124250 -91000 (net /MAG_INT_1V8_P1.01)(type route))
     (via "Via[0-3]_500:300_um"  122800 -91700 (net /VDD_1V8)(type route))
-    (via "Via[0-3]_500:300_um"  125200 -91400 (net /IMU_INT1_P0.04)(type route))
-    (via "Via[0-3]_500:300_um"  124650 -91860 (net /IMU_INT2_P0.05)(type route))
+    (via "Via[0-3]_500:300_um"  125200 -91350 (net /IMU_INT1_P0.04)(type route))
+    (via "Via[0-3]_500:300_um"  130450 -91600 (net /SWDCLK)(type route))
+    (via "Via[0-3]_500:300_um"  124650 -91920 (net /IMU_INT2_P0.05)(type route))
   )
 )

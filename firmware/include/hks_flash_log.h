@@ -100,6 +100,7 @@ typedef struct {
     uint8_t          scratch_frame[HKS_MAX_FRAME_BYTES];
     uint8_t          scratch_payload[HKS_MAX_PAYLOAD_BYTES];
     uint8_t          scratch_locs[HKS_PART_SESSION_INDEX_BLOCKS * HKS_NAND_PAGES_PER_BLOCK * 16u];
+    uint16_t         scratch_blocks[HKS_PART_RING_BLOCKS];
 } hks_flash_log_t;
 
 /* Initialize NAND, scan BBM markers, load FACTORY_CAL, replay SESSION_INDEX,

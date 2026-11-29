@@ -532,7 +532,7 @@
         "session_id": { "type": "integer", "minimum": 1, "maximum": 18446744073709551615 },
         "start_utc_ms": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
         "device_id": { "type": "integer", "minimum": 1, "maximum": 18446744073709551615 },
-        "imu_odr_hz": { "type": "integer", "enum": [100, 200, 400] },
+        "imu_odr_hz": { "type": "integer", "enum": [100, 200, 208, 400] },
         "high_g_odr_hz": { "type": "integer", "enum": [0, 400, 800, 1600, 3200] },
         "mag_odr_hz": { "type": "integer", "enum": [25, 50, 100] },
         "baro_odr_hz": { "type": "integer", "enum": [10, 25, 50] },
@@ -576,7 +576,7 @@
         "seq": { "type": "integer", "minimum": 0, "maximum": 65535 },
         "timestamp_us": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
         "sample_count": { "type": "integer", "minimum": 1, "maximum": 338 },
-        "odr_hz": { "type": "integer", "enum": [100, 200, 400] },
+        "odr_hz": { "type": "integer", "enum": [100, 200, 208, 400] },
         "temp_c_x100": { "type": "integer", "minimum": -4000, "maximum": 8500 },
         "samples": {
           "type": "array",

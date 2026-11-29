@@ -272,3 +272,65 @@ Recent commits and uncommitted working-tree edits attempted to make the board tu
 | **Barometer Bench/Door Detection** | `25 Hz` pressure (`1/64 Pa/LSB`) via ePTFE vent | **FAIL** | `U6` footprint is fake 2-row LGA-10 (`C-01`), `LPS22DFTR` pinout mismatches Bosch `BMP581` net assignment, and `hks_hal_baro_read()` is hardcoded to `BMP581` (`0x47`) so `LPS22DFTR` (`0x5D`) always fails (`C-04`). |
 | **Anchor-Free Trajectory & Shift Analytics** | `<= 2.0 m` RMSE, shift timing `<= 1.5 s`, on-ice stoppage immunity | **DEGRADED** | Passes synthetic benchmark only because `physics_sim.py` injects oracle `SHIFT_HINT` markers never emitted by firmware; real `>= 5 s` on-ice faceoffs trigger bench teleportation, and timestamp gaps corrupt output timeline (`H-04`, `M-01`). |
 | **PCB Fabrication & Turnkey Package** | DRC-clean, JLCPCB 4-layer manufacturable, consistent BOM/CPL/Gerbers | **FAIL** | All 367 vias have `0.050–0.0625 mm` annular ring (`0.30 mm` drill / `0.40 mm` pad), turnkey ZIPs bundle contradictory mixed + stale split drill files and stale ODB++/IPC-2581/PDFs, and `pos_top.csv` is out of sync (`H-01`, `H-02`). |
+
+
+---
+
+# Second Cold Audit (`HEAD = 3b23e02`, 2026-11-29)
+
+**Verdict:** **STILL DO NOT FABRICATE / NOT PRODUCTION-READY**  
+*(Read-only audit of commit `3b23e02`.)*
+
+Commit `3b23e02` resolved several major issues from the first audit (4-sided LGA footprints, `0–15 g` spec update, `SW1`/`A1` pad layouts, `LSM6DS3TR-C` gyro scale, `LPS22DFTR` pinout/driver, `RT1` DNP parity, `VBUSOUT` separation, `hks_flash_log.c` scratch buffers, `hks_protocol.c` CRC-before-drain, `SerialCdcTransport` buffer flush, and `ekf_hz=50`). However, **the latest PCB fails DRC with 46 violations including 9 direct copper shorts (baked into the exported Gerbers), 87 vias still have `0.050 mm` annular rings, power rails remain `0.09 mm`, the MCU HAL is still a RAM stub, and `fusion_pipeline.py` introduced an `UnboundLocalError`.**
+
+## Verification Checks Run
+- `make -C firmware test`: **PASS** (`ALL 13 M3 TESTS PASSED`)
+- `python3 hardware/power_budget.py` & `python3 hardware/tests/test_hardware_budgets.py`: **PASS** (`Ran 8 tests in 7.772s OK`)
+- `python3 docs/validate_contract.py`: **PASS** (`CONTRACT_VALID`, `Ran 27 tests in 6.028s OK`)
+- `pytest`: not installed in the local Python environment (`sim/tests` and `e2e` pytest suites not executed via `pytest`).
+
+## Remaining & Newly Introduced Findings
+
+### [CRITICAL-1] PCB Fails DRC with 46 Violations & 11 Unconnected Nets (9 Copper Shorts Exported to Gerbers)
+- **Files:** `hardware/kicad/drc_report.json`, `drc_report.json`, `hardware/kicad/production/hockey_sensor_gerbers_and_drills.zip`
+- **Evidence:**
+  - `hardware/kicad/drc_report.json` (`2026-11-29T08:25:37`) reports **46 DRC violations** and **11 unconnected items**:
+    - **9 `shorting_items` errors**: `/GND` shorted to `/VDD_3V0` (3×), `/I2C0_SCL_1V8_P1.03` shorted to `/I2C0_SCL_3V0` (3×), `/MAG_INT_3V0` shorted to `/VDD_3V0`, `/IMU_INT2_P0.05` shorted to `/IMU_INT1_P0.04`, and `/IMU_INT1_P0.04` shorted to `/GND`.
+    - **5 `tracks_crossing`**, **16 `clearance`** (down to `0.0154 mm` vs `0.0900 mm` min), **1 `solder_mask_bridge`**, **10 `track_dangling`**, **1 `via_dangling`**, **3 `hole_to_hole`** (`0.0686 mm`), **1 `lib_footprint_mismatch`**, and **11 unconnected items**.
+  - Meanwhile, root `drc_report.json` is stale (`0 violations` from `2026-11-26T09:01:06`), and `hockey_sensor_gerbers_and_drills.zip` (`08:26`) was exported with these shorts and unconnected nets present.
+
+### [CRITICAL-2] Target MCU Firmware Is Still a Dummy RAM Stub (`hal_nrf5340_stub.c` & `main.c`)
+- **Files:** `firmware/app/CMakeLists.txt` (lines 9–18), `firmware/app/src/main.c` (lines 20–74), `firmware/hal/hal_nrf5340_stub.c` (lines 191–224)
+- **Evidence:**
+  - `firmware/app/CMakeLists.txt` still links `../hal/hal_nrf5340_stub.c`, where `hks_hal_spi_xfer`, `hks_hal_i2c_write_read`, `hks_hal_nand_*`, `hks_hal_usb_cdc_*`, and `hks_hal_imu_read_fifo` (`*out_count = 0u` unconditionally) remain dummy stubs.
+  - `firmware/app/src/main.c` never calls `hks_hal_imu_init()`, `hks_hal_mag_init()`, or `hks_hal_baro_init()`, never logs `AUX_ENV` (mag/baro), passes hardcoded `frame_flags = 0u` and `bh.odr_hz = 0` to `hks_flash_log_append_imu_batch()`, and registers no BLE GATT/NUS service or USB CDC-ACM RX/TX callbacks.
+
+### [HIGH-1] 87 Vias Still Have `0.050 mm` Annular Ring + Primary Power Rails Still `0.09 mm` (`3.5 mil`)
+- **Files:** `hardware/kicad/hockey_sensor.kicad_pcb`
+- **Evidence:**
+  - `290` vias were enlarged to `(size 0.5) (drill 0.3)`, but **`87` vias remain `(size 0.4) (drill 0.3)`** (`0.050 mm` annular ring, below JLCPCB's `0.10–0.13 mm` 4-layer minimum).
+  - All routed segments on `/VBAT` (`8/8`), `/VSYS` (`11/11`), `/VDD_3V0` (`46/46`), `/VBUS_5V` (`18/18`), `/VBUSOUT` (`18/18`), and `132/149` segments on `/VDD_1V8` are still **`0.09 mm` (`3.5 mil`)** minimum-width traces.
+
+### [HIGH-2] `sim/fusion_pipeline.py` Has a New `UnboundLocalError` + Remaining `208 Hz` vs `200 Hz` ODR Mismatch
+- **Files:** `sim/fusion_pipeline.py` (lines 1151–1159), `firmware/hal/hal_nrf5340_stub.c` (line 204), `INTERFACE_CONTRACT.json` (line 1346)
+- **Evidence:**
+  - **New `UnboundLocalError` (`fusion_pipeline.py:1155`)**: In the `cfg.output_hz > ekf_hz` upsampling branch, `t_out = (1.0 - alpha[:, 0]) * t_ekf[k0_arr] + alpha[:, 0] * t_ekf[k1_arr]` references `alpha`, `k0_arr`, and `k1_arr` **before** lines 1156–1159 define them (currently masked only because `ekf_hz` defaults to `50 == output_hz`).
+  - **`208 Hz` vs `200 Hz` ODR Drift**: `hal_nrf5340_stub.c:204` configures `LSM6DS3TR-C` for **`208 Hz`** (`0x54`/`0x5C`), while `INTERFACE_CONTRACT.json`, `flash_codec.py`, and `fusion_pipeline.py` still assume **`200 Hz`** (`+4.0%` clock drift = `+288 s` over 2 h).
+
+### [MEDIUM-1] `hockey_sensor_pos_top.csv` Out of Sync with CPL (`72` vs `76` Rows) & `J1` Footprint Mismatch
+- **Files:** `hardware/kicad/production/hockey_sensor_pos_top.csv`, `hardware/kicad/production/hockey_sensor_cpl_pick_and_place.csv`
+- **Evidence:**
+  - `hockey_sensor_pos_top.csv` has **72 rows** (missing `C28`, `J2`, `RT1`, `U4` vs `76` in `hockey_sensor_cpl_pick_and_place.csv`).
+  - `J1` still uses footprint `HKS:USB_C_Receptacle_GCT_USB4720-03-A_IP67` (`lib_footprint_mismatch` warning in DRC) while BOM/MPN is `USB4105-GF-A`.
+
+### [LOW-1] Remaining `~2 KiB` Stack Array in `hks_flash_log_erase_all()`
+- **Files:** `firmware/src/hks_flash_log.c` (line 2013), `firmware/app/prj.conf` (line 27)
+- **Evidence:** While the 2–6 KiB page/window buffers were moved into `hks_flash_log_t`, `hks_flash_log_erase_all()` still allocates `uint16_t blocks_to_erase[998]` (`1,996 B`, ~49% of Zephyr's `4096 B` `CONFIG_MAIN_STACK_SIZE`) on the stack.
+
+## Summary of Items Resolved in `3b23e02`
+- **C-01**: All 4 MEMS LGA footprints (`U3`, `U4`, `U5`, `U6`) converted to 4-sided `0.50 mm` perimeter LGAs.
+- **C-02**: `PROJECT_SPEC.md` and `INTERFACE_CONTRACT.json` updated to `0–15 g` (`U4` kept DNP).
+- **C-03 (pads)**: `SW_SPST_EVPAW` updated to 4-pad `SKRPABE010` layout and `Johanson_2450AT18B100` updated to 3-pad layout.
+- **C-04 (scale/pinouts/alternates)**: Gyro scale updated to `70.0 mdps/LSB`; incompatible `U3`/`U6`/`U7` alternates removed from BOM; `u3_nets` (`SDx`/`SCx`) and `u6_nets` (`LPS22DFTR`) pinouts fixed; `hks_hal_baro_read` updated for `LPS22DFTR` (`0x5D`).
+- **C-05**: `RT1` marked `DNP` in both BOMs (`BT1` 3-wire NTC only); `NTCCFG`/`IBATSET` writes added to `hks_hal_pmic_read`.
+- **H-01 (`VBUSOUT`)**, **H-02 (drill deduplication)**, **H-03 (page/window scratch buffers)**, **M-01 (`50 Hz` EKF, mag averaging, tilt-dip Jacobian, Joseph update, bout merge)**, **M-02 (`ACK_VERIFY`/drain/`reset_input_buffer`)**, **M-03 (`hks_attitude.c`)**, and **L-01 (BOM sync)** were addressed.

@@ -2010,7 +2010,7 @@ static hks_status_code_t delete_session_internal(hks_flash_log_t *log,
         return HKS_STATUS_ERR_NOT_VERIFIED;
     }
 
-    uint16_t blocks_to_erase[HKS_PART_RING_BLOCKS];
+    uint16_t *blocks_to_erase = log->scratch_blocks;
     uint16_t erase_cnt = 0u;
     uint16_t cur_b = (m->block_count > 0u) ? m->start_block : 0xFFFFu;
     for (uint16_t i = 0u; i < m->block_count && cur_b != 0xFFFFu; i++) {

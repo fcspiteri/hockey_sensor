@@ -14,5 +14,5 @@ target_sources(app PRIVATE
   ../src/hks_flash_log.c
   ../src/hks_protocol.c
   ../src/hks_attitude.c
-  ../hal/hal_nrf5340_stub.c
+  ../hal/hal_nrf5340_zephyr.c
 )

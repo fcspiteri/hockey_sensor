@@ -1152,11 +1152,11 @@ def run_fusion(
         up_factor = cfg.output_hz // ekf_hz
         n_out = n_ekf * up_factor
         dt_out = dt_ekf / up_factor
-        t_out = (1.0 - alpha[:, 0]) * t_ekf[k0_arr] + alpha[:, 0] * t_ekf[k1_arr]
         k_float = np.clip(np.arange(n_out, dtype=np.float64) / up_factor, 0.0, float(n_ekf - 1))
         k0_arr = np.floor(k_float).astype(np.int32)
         k1_arr = np.minimum(n_ekf - 1, k0_arr + 1)
         alpha = (k_float - k0_arr)[:, None]
+        t_out = (1.0 - alpha[:, 0]) * t_ekf[k0_arr] + alpha[:, 0] * t_ekf[k1_arr]
         p_out = (1.0 - alpha) * p_sm[k0_arr] + alpha * p_sm[k1_arr]
         v_out = (1.0 - alpha) * v_sm[k0_arr] + alpha * v_sm[k1_arr]
         ba_out = (1.0 - alpha) * ba_sm[k0_arr] + alpha * ba_sm[k1_arr]

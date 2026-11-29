@@ -97,7 +97,7 @@
     )
     (comp (ref "J1")
       (value "USB4105-GF-A")
-      (footprint "HKS:USB_C_Receptacle_GCT_USB4720-03-A_IP67")
+      (footprint "HKS:USB_C_Receptacle_GCT_USB4105-GF-A")
       (fields
         (field (name "MPN") "USB4105-GF-A")
         (field (name "Manufacturer") "GCT")
