@@ -850,19 +850,29 @@ def _fix_drc_residuals(board: "pcbnew.BOARD") -> None:
     nudges = [
         ("/DECUSB", pcbnew.B_Cu, 122.9222, 88.485, 0.0, -0.035),
         ("/DECUSB", pcbnew.B_Cu, 123.0486, 88.6114, 0.0, -0.035),
-        ("/USB_CC1", pcbnew.F_Cu, 128.5045, 111.6211, -0.018, 0.0),
-        ("/USB_CC1", pcbnew.F_Cu, 128.4751, 111.5917, -0.018, 0.0),
+        ("/USB_CC1", pcbnew.F_Cu, 128.5045, 111.6211, -0.025, 0.0),
+        ("/USB_CC1", pcbnew.F_Cu, 128.4751, 111.5917, -0.015, 0.0),
+        ("/IMU_INT1_P0.04", pcbnew.F_Cu, 124.150, 91.520, 0.0, 0.100),
+        ("/ADXL_INT1_P0.06", pcbnew.F_Cu, 124.150, 92.400, 0.0, -0.030),
+        ("/SPI4_CS_IMU_N_P0.11", pcbnew.F_Cu, 124.580, 93.000, -0.025, 0.175),
+        ("/SPI4_CS_IMU_N_P0.11", pcbnew.In1_Cu, 124.580, 93.000, -0.025, 0.175),
+        ("/QSPI_IO2_WP_P0.15", pcbnew.F_Cu, 125.300, 93.000, 0.040, 0.228),
+        ("/QSPI_IO2_WP_P0.15", pcbnew.In1_Cu, 125.300, 93.000, 0.040, 0.228),
+        ("/PMIC_NTC", pcbnew.In1_Cu, 126.1617, 110.2159, -0.312, 0.0),
         ("/SPI4_CS_IMU_N_P0.11", pcbnew.F_Cu, 124.1, 94.3, -0.021, 0.0),
-        ("/USB_D_P", pcbnew.In2_Cu, 125.305, 93.5503, 0.030, 0.025),
-        ("/USB_D_P", pcbnew.In2_Cu, 125.47, 93.3775, 0.015, -0.015),
-        ("/USB_D_P", pcbnew.In2_Cu, 125.47, 93.4103, 0.015, -0.015),
-        ("/USB_D_P", pcbnew.In2_Cu, 125.5589, 93.2636, 0.015, -0.015),
         ("/USB_D_P", pcbnew.F_Cu, 133.6313, 112.1881, 0.035, 0.0),
         ("/USB_D_P", pcbnew.F_Cu, 133.6313, 113.8618, 0.035, 0.0),
-        ("/PMIC_SHPHLD", pcbnew.F_Cu, 125.066, 111.334, 0.0, 0.140),
     ]
-    for trk in board.GetTracks():
+    for trk in list(board.GetTracks()):
         if trk.GetClass() == "PCB_VIA":
+            if trk.GetNetname() == "/SPI4_CS_IMU_N_P0.11":
+                vp = trk.GetPosition()
+                if math.hypot(pcbnew.ToMM(vp.x) - 124.580, pcbnew.ToMM(vp.y) - 93.000) < 0.06:
+                    trk.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(124.555), pcbnew.FromMM(93.175)))
+            elif trk.GetNetname() == "/QSPI_IO2_WP_P0.15":
+                vp = trk.GetPosition()
+                if math.hypot(pcbnew.ToMM(vp.x) - 125.300, pcbnew.ToMM(vp.y) - 93.000) < 0.06:
+                    trk.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(125.340), pcbnew.FromMM(93.228)))
             continue
         nname = trk.GetNetname()
         lay = trk.GetLayer()
@@ -870,16 +880,27 @@ def _fix_drc_residuals(board: "pcbnew.BOARD") -> None:
         e = trk.GetEnd()
         sx, sy = pcbnew.ToMM(s.x), pcbnew.ToMM(s.y)
         ex, ey = pcbnew.ToMM(e.x), pcbnew.ToMM(e.y)
+        # Remove cramped /USB_D_P In2.Cu segments between QSPI_IO2_WP and QSPI_SCK vias so A* can route cleanly around them
+        if nname == "/USB_D_P" and lay == pcbnew.In2_Cu and 125.25 <= sx <= 125.75 and 92.25 <= sy <= 94.40 and 125.25 <= ex <= 125.75 and 92.25 <= ey <= 94.40:
+            board.Remove(trk)
+            continue
+        if nname == "/QSPI_IO2_WP_P0.15" and lay == pcbnew.F_Cu and 125.25 <= sx <= 125.40 and 92.95 <= sy <= 94.35:
+            board.Remove(trk)
+            continue
         for nn, nl, tx, ty, dx, dy in nudges:
             if nname == nn and lay == nl:
-                if math.hypot(sx - tx, sy - ty) < 0.06:
+                if math.hypot(sx - tx, sy - ty) < 0.025:
                     trk.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(sx + dx), pcbnew.FromMM(sy + dy)))
-                    if nn in ("/USB_CC1", "/SPI4_CS_IMU_N_P0.11", "/USB_D_P") and nl != pcbnew.F_Cu or nn in ("/USB_CC1", "/SPI4_CS_IMU_N_P0.11"):
+                    if nn in ("/USB_CC1", "/SPI4_CS_IMU_N_P0.11", "/IMU_INT1_P0.04", "/ADXL_INT1_P0.06", "/QSPI_IO2_WP_P0.15"):
                         trk.SetWidth(pcbnew.FromMM(0.090))
-                if math.hypot(ex - tx, ey - ty) < 0.06:
+                    break
+        for nn, nl, tx, ty, dx, dy in nudges:
+            if nname == nn and lay == nl:
+                if math.hypot(ex - tx, ey - ty) < 0.025:
                     trk.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(ex + dx), pcbnew.FromMM(ey + dy)))
-                    if nn in ("/USB_CC1", "/SPI4_CS_IMU_N_P0.11") or (nn == "/USB_D_P" and nl == pcbnew.In2_Cu):
+                    if nn in ("/USB_CC1", "/SPI4_CS_IMU_N_P0.11", "/IMU_INT1_P0.04", "/ADXL_INT1_P0.06", "/QSPI_IO2_WP_P0.15"):
                         trk.SetWidth(pcbnew.FromMM(0.090))
+                    break
 
     # 2. Obstacle-aware 0.10 mm grid A* router for remaining unconnected items
     import heapq
@@ -987,7 +1008,7 @@ def _fix_drc_residuals(board: "pcbnew.BOARD") -> None:
                     if al != bl:
                         _add_via(netname, ax, ay)
                     elif math.hypot(bx - ax, by - ay) > 0.005:
-                        _add_seg(netname, ax, ay, bx, by, LAYERS[al], 0.10)
+                        _add_seg(netname, ax, ay, bx, by, LAYERS[al], 0.090)
                 print(f"ASTAR_OK {netname} iters={iters} steps={len(pts_mm)}")
                 return True
             # Planar moves (orthogonal + 45-degree diagonals to escape 0.40 mm BGA/aQFN pitch)
@@ -1025,9 +1046,37 @@ def _fix_drc_residuals(board: "pcbnew.BOARD") -> None:
     _astar_route("/GND", 123.700, 91.500, 0, 124.200, 89.900, 0)
     _astar_route("/GND", 128.100, 111.600, 0, 128.850, 111.600, 0)
     _astar_route("/GND", 128.850, 111.600, 0, 131.150, 111.600, 0)
-    _astar_route("/PMIC_VSET2", 125.250, 110.900, 0, 118.5852, 110.6648, 2)
-    _astar_route("/ADXL_INT2_P0.07", 123.700, 93.100, 0, 135.000, 101.925, 0)
-    _astar_route("/I2C0_SCL_1V8_P1.03", 123.700, 93.500, 0, 131.6073, 98.2745, 2)
+    _add_seg("/QSPI_IO2_WP_P0.15", 125.300, 94.300, 125.300, 93.700, pcbnew.F_Cu, 0.090)
+    _add_seg("/QSPI_IO2_WP_P0.15", 125.300, 93.700, 125.340, 93.220, pcbnew.F_Cu, 0.090)
+    _astar_route("/USB_D_P", 125.305, 94.3251, 1, 125.700, 92.2830, 1)
+    # Escape U2.16 (/PMIC_VSET2) rightward, drop via in open pocket (125.950, 110.780), A* on B.Cu to R2.1's B.Cu pad/track
+    _add_seg("/PMIC_VSET2", 125.250, 110.900, 125.950, 110.780, pcbnew.F_Cu, 0.090)
+    _add_via("/PMIC_VSET2", 125.950, 110.780)
+    _astar_route("/PMIC_VSET2", 125.950, 110.780, 2, 118.5852, 110.6648, 2)
+    # Route U1.T2 (/GND) past nudged V2 (/IMU_INT1_P0.04) directly to F.Cu /GND trunk at (124.800, 90.450)
+    _add_seg("/GND", 123.700, 91.500, 123.950, 91.430, pcbnew.F_Cu, 0.090)
+    _add_seg("/GND", 123.950, 91.430, 124.250, 91.402, pcbnew.F_Cu, 0.090)
+    _add_seg("/GND", 124.250, 91.402, 124.450, 91.350, pcbnew.F_Cu, 0.090)
+    _add_seg("/GND", 124.450, 91.350, 124.750, 91.150, pcbnew.F_Cu, 0.090)
+    _add_seg("/GND", 124.750, 91.150, 124.800, 91.000, pcbnew.F_Cu, 0.090)
+    _add_seg("/GND", 124.800, 91.000, 124.800, 90.450, pcbnew.F_Cu, 0.090)
+    # Escape U1.AD2 & U1.AF2 between Via [/ADXL_INT1] (125.15,92.28) and Via [/QSPI_IO2_WP] (125.315,93.210); route AF2 before AD2
+    _add_seg("/ADXL_INT2_P0.07", 123.700, 93.100, 124.100, 92.630, pcbnew.F_Cu, 0.090)
+    _add_seg("/ADXL_INT2_P0.07", 124.100, 92.630, 124.560, 92.570, pcbnew.F_Cu, 0.090)
+    _add_seg("/ADXL_INT2_P0.07", 124.560, 92.570, 124.980, 92.663, pcbnew.F_Cu, 0.090)
+    _add_seg("/ADXL_INT2_P0.07", 124.980, 92.663, 125.220, 92.666, pcbnew.F_Cu, 0.090)
+    _add_seg("/ADXL_INT2_P0.07", 125.220, 92.666, 125.600, 92.550, pcbnew.F_Cu, 0.090)
+    _add_seg("/ADXL_INT2_P0.07", 125.600, 92.550, 126.050, 92.150, pcbnew.F_Cu, 0.090)
+    _add_seg("/I2C0_SCL_1V8_P1.03", 123.700, 93.500, 124.150, 93.420, pcbnew.F_Cu, 0.090)
+    _add_seg("/I2C0_SCL_1V8_P1.03", 124.150, 93.420, 124.150, 92.855, pcbnew.F_Cu, 0.090)
+    _add_seg("/I2C0_SCL_1V8_P1.03", 124.150, 92.855, 124.540, 92.780, pcbnew.F_Cu, 0.090)
+    _add_seg("/I2C0_SCL_1V8_P1.03", 124.540, 92.780, 124.980, 92.853, pcbnew.F_Cu, 0.090)
+    _add_seg("/I2C0_SCL_1V8_P1.03", 124.980, 92.853, 125.245, 92.852, pcbnew.F_Cu, 0.090)
+    _add_seg("/I2C0_SCL_1V8_P1.03", 125.245, 92.852, 125.750, 92.700, pcbnew.F_Cu, 0.090)
+    _add_seg("/I2C0_SCL_1V8_P1.03", 125.750, 92.700, 126.100, 92.580, pcbnew.F_Cu, 0.090)
+    _add_seg("/I2C0_SCL_1V8_P1.03", 126.100, 92.580, 126.550, 92.550, pcbnew.F_Cu, 0.090)
+    _astar_route("/I2C0_SCL_1V8_P1.03", 126.550, 92.550, 0, 131.6073, 98.2745, 2)
+    _astar_route("/ADXL_INT2_P0.07", 126.050, 92.150, 0, 135.000, 101.925, 0)
     _astar_route("/I2C0_SCL_1V8_P1.03", 137.700, 105.500, 0, 136.818, 98.974, 2)
 
     # 6. Remove dangling non-power vias connected on <= 1 copper layer
