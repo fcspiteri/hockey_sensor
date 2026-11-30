@@ -378,3 +378,48 @@ Commit `acee86c` resolved the 9 copper shorts, 5 crossing tracks, 87 undersized 
 ### [LOW-1] `pos_top.csv` vs `cpl_pick_and_place.csv` Row-Count Mismatch (`72` vs `71`)
 - **Files:** `hardware/kicad/production/hockey_sensor_pos_top.csv`, `hardware/kicad/production/hockey_sensor_cpl_pick_and_place.csv`
 - **Evidence:** `acee86c` removed DNP rows from `cpl_pick_and_place.csv` (`71` rows), while `pos_top.csv` still has `72` rows.
+
+
+---
+
+# Fourth Cold Audit (`HEAD = d64999e`, 2026-11-29)
+
+**Verdict:** **NOT FABRICATION-READY (4 Unconnected Critical Nets + 7 Clearance DRC Errors + Zephyr Thread-Safety Race)**  
+*(Read-only audit of commit `d64999e`.)*
+
+Commit `d64999e` resolved the contradictory drill files in `hockey_sensor_gerbers_and_drills.zip` (now `14` files with only `hockey_sensor.drl`), synced `hockey_sensor_pos_top.csv` with `hockey_sensor_cpl_pick_and_place.csv` (`71` vs `71` rows), synced root `drc_report.json` with `hardware/kicad/drc_report.json`, fixed `LSM6DS3TR-C` FIFO configuration (`FIFO_CTRL3 = 0x09`, `8 MHz` SPI, 2-byte `FIFO_DATA_OUT_L` reads), added `pinctrl` pin assignments in `nrf5340_hks_cpuapp.overlay`, wired BLE NUS RX/TX chunked notifications, and cleared `aux_env.validity_flags` after each `AUX_ENV` append. However, **4 nets remain unconnected (including `/PMIC_VSET2` and `/I2C0_SCL_1V8_P1.03`), 7 clearance errors remain in DRC, the turnkey ZIP dropped CAD/STEP/PDF deliverables, and `main.c` has a thread-safety race between BLE RX and the main loop.**
+
+## Verification Checks Run
+- `make -C firmware test`: **PASS** (`ALL 13 M3 TESTS PASSED`)
+- `python3 hardware/tests/test_hardware_budgets.py`: **PASS** (`Ran 8 tests in 2.289s OK`)
+- `python3 docs/validate_contract.py`: **PASS** (`CONTRACT_VALID`, `Ran 27 tests in 1.102s OK`)
+- `pytest`: not installed in the local Python environment (`sim/tests` and `e2e` pytest suites not executed via `pytest`).
+
+## Remaining & Newly Observed Findings
+
+### [CRITICAL-1] PCB Still Fails DRC with 9 Violations & 4 Unconnected Nets (Including `/PMIC_VSET2` and `/I2C0_SCL_1V8_P1.03`)
+- **Files:** `hardware/kicad/drc_report.json` (`2026-11-29T14:13:38`), `drc_report.json` (`2026-11-29T14:13:38`)
+- **Evidence:**
+  - **4 Unconnected Items:**
+    1. `U2` Pad `16` (`/PMIC_VSET2`) — floating `VSET2` leaves `nPM1300` `BUCK1` (`VDD_1V8`) voltage selection undefined.
+    2. `U1` Pad `AF2` (`/I2C0_SCL_1V8_P1.03`) — disconnects `I2C0` clock from `U5` (`MMC5983MA`), `U6` (`LPS22DFTR`), and `U8`.
+    3. `U1` Pad `T2` (`/GND`) — missing connection to `/GND` track on `F.Cu`.
+    4. `U1` Pad `AD2` (`/ADXL_INT2_P0.07`) to `U4` Pad `9` (low impact while `U4` is DNP).
+  - **9 DRC Violations:**
+    - **7 `clearance` errors** (`0.0745–0.0873 mm` actual vs `0.0900 mm` min)
+    - **1 `track_dangling` warning**
+    - **1 `lib_footprint_mismatch` warning** (`USB_C_Receptacle_GCT_USB4105-GF-A`)
+
+### [HIGH-1] Zephyr Thread-Safety Race Between BLE `nus_rx_write()` and `main()` Loop
+- **Files:** `firmware/app/src/main.c` (lines 56–82, 136–205)
+- **Evidence:**
+  - `nus_rx_write()` executes in Zephyr's Bluetooth RX context and directly calls `hks_protocol_feed_bytes(&g_proto, ...)`, which reads/mutates `g_proto` and `g_flash_log` (including `scratch_frame`, `scratch_payload`, `scratch_page`, and SPI3 NAND transactions) while `main()` concurrently runs `hks_flash_log_append_*()` and `hks_protocol_poll_usb(&g_proto)` with **no mutex (`k_mutex`) or message queue** serialization.
+
+### [MEDIUM-1] Turnkey PCBA ZIP (`hockey_sensor_turnkey_pcba_package.zip`) Dropped STEP/ODB++/IPC-2581/PDFs
+- **Files:** `hardware/kicad/production/hockey_sensor_turnkey_pcba_package.zip`
+- **Evidence:**
+  - Shrinks from `13` files (`1.97 MB`) to `7` files (`171 KB`), omitting `hockey_sensor_pcba.step`, `hockey_sensor_odb.zip`, `hockey_sensor_ipc2581.xml`, and the schematic/PCB PDFs (while `FAB_NOTES.txt` inside still carries the `2026-11-26` timestamp).
+
+### [LOW-1] `base_flags` in `main.c:117-118` Still Unconditionally Sets `HKS_FLAG_HIGH_G_ACTIVE` When `U4` Is Present
+- **Files:** `firmware/app/src/main.c` (lines 117–118)
+- **Evidence:** `base_flags` sets `HKS_FLAG_HIGH_G_ACTIVE` whenever `hks_hal_highg_is_present()` is true rather than gating on actual high-g takeover (`step_out.frame_flags`). (Currently benign on `0–15 g` builds where `U4` is DNP.)
