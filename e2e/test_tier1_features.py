@@ -256,14 +256,15 @@ class TestF4HardwareEEDesign(unittest.TestCase):
         for part in (
             "nRF5340",
             "nPM1300",
-            "ICM-42688-P",
+            "LSM6DSOXTR",
             "ADXL372",
             "MMC5983MA",
-            "BMP581",
-            "W25N01JW",
+            "LPS22DFTR",
+            "MX35UF1G24AD-Z4I",
             "502535",
             "TPD4E05U06",
-            "2450AT18B",
+            "RFANT3216120A5T",
+            "USB4105-GF-A",
         ):
             self.assertIn(part, bom_txt, msg=f"Missing required COTS part '{part}' in hardware/ee/bom.csv")
 
@@ -285,12 +286,23 @@ class TestF4HardwareEEDesign(unittest.TestCase):
         for bus_name in ("SPIM4", "SPIM1", "TWIM0", "TWIM1", "QSPI", "USBD"):
             self.assertIn(bus_name, buses)
         pin_json = json.dumps(buses)
-        self.assertIn("ICM-42688-P", json.dumps(buses["SPIM4"]))
+        spim4_json = json.dumps(buses["SPIM4"])
+        self.assertTrue(
+            "LSM6DSOXTR" in spim4_json or "ICM-42688-P" in spim4_json,
+            msg=f"Unexpected primary IMU in SPIM4: {spim4_json}",
+        )
         self.assertIn("ADXL372", json.dumps(buses["SPIM1"]))
-        self.assertIn("0x30", json.dumps(buses["TWIM0"]))
-        self.assertTrue("0x47" in json.dumps(buses["TWIM0"]) or "0x46" in json.dumps(buses["TWIM0"]))
+        twim0_json = json.dumps(buses["TWIM0"])
+        self.assertIn("0x30", twim0_json)
+        self.assertTrue(
+            any(addr in twim0_json for addr in ("0x5D", "0x5C", "0x47", "0x46")),
+            msg=f"Missing barometer I2C address in TWIM0: {twim0_json}",
+        )
         self.assertIn("0x6B", json.dumps(buses["TWIM1"]))
-        self.assertIn("W25N01JW", pin_json)
+        self.assertTrue(
+            "MX35UF1G24AD-Z4I" in pin_json or "W25N01JW" in pin_json,
+            msg="Missing NAND flash part in pinmux_and_buses.json",
+        )
 
     def test_f4_t1_05_unified_1v8_rail_esd_usb_cc_compliance(self) -> None:
         m2 = helpers.require_m2()

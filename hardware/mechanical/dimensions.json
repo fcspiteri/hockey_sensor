@@ -104,15 +104,15 @@
       "sealing": "Ultrasonic/laser perimeter weld + silicone O-ring + tethered TPU USB-C plug"
     },
     "barometer_vent": {
-      "sensor": "BMP581",
-      "membrane_material": "ePTFE hydrophobic/oleophobic (Gore/Donaldson)",
+      "sensor": "LPS22DFTR",
+      "membrane_material": "ePTFE hydrophobic/oleophobic (Gore/Donaldson GAW334)",
       "port_diameter_mm": 2.5,
       "ip_rating": "IP67"
     },
     "usb_c_port": {
-      "part_number": "GCT USB4720-03-A",
+      "part_number": "GCT USB4105-GF-A",
       "ip_rating": "IP67",
-      "cover": "Captive Shore 70A TPU tethered plug"
+      "cover": "Captive Shore 70A TPU tethered plug (enclosure updated for top-mount USB4105-GF-A)"
     }
   },
   "coordinate_frame_markings": {

@@ -1,8 +1,8 @@
 /* nRF5340-QKAA Pinmux & Bus Overlay matching hardware/ee/pinmux_and_buses.json */
-/ {
-    chosen {
-        zephyr,console = &cdc_acm_uart0;
-    };
+/* Note: zephyr,console is intentionally NOT bound to cdc_acm_uart0 so boot logs never corrupt binary protocol frames. */
+
+&uart0 {
+    status = "disabled";
 };
 
 &pinctrl {
@@ -56,7 +56,7 @@
     status = "okay";
     pinctrl-0 = <&spi4_default>;
     pinctrl-names = "default";
-    /* LSM6DS3TR-C @ 8 MHz */
+    /* LSM6DSOXTR @ 8 MHz (max 10 MHz) */
 };
 
 &spi1 {

@@ -34,7 +34,7 @@ extern "C" {
 
 /* Exact sensor scales locked in INTERFACE_CONTRACT.json & docs/architecture.md */
 #define HKS_ACCEL_SCALE_MPS2_PER_LSB   (9.80665f / 2048.0f)
-#define HKS_GYRO_SCALE_RADS_PER_LSB    0.0012217304763960306f /* LSM6DS3TR-C 70.0 mdps/LSB @ +/-2000 dps */
+#define HKS_GYRO_SCALE_RADS_PER_LSB    0.0012217304763960306f /* LSM6DSOXTR 70.0 mdps/LSB @ +/-2000 dps */
 #define HKS_HIGH_G_SCALE_MPS2_PER_LSB  0.980665f
 #define HKS_MAG_SCALE_UT_PER_LSB       (100.0f / 16384.0f)
 #define HKS_PRESSURE_PA_PER_LSB        0.015625

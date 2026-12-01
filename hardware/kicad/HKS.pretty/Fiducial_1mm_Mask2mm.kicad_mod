@@ -1,0 +1,13 @@
+(footprint "Fiducial_1mm_Mask2mm"
+  (version 20240108)
+  (generator "pcbnew")
+  (generator_version "8.0")
+  (layer "F.Cu")
+  (descr "FIDUCIAL_1MM - 1.0 mm ENIG copper optical fiducial with 2.0 mm solder mask clearance for fine-pitch aQFN-94 SMT alignment")
+  (property "Reference" "REF**" (at 0 -1.600 0) (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11))))
+  (property "Value" "Fiducial_1mm_Mask2mm" (at 0 1.600 0) (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11))))
+  (attr smd exclude_from_pos_files exclude_from_bom dnp)
+  (fp_rect (start -1.000 -1.000) (end 1.000 1.000) (stroke (width 0.1) (type default)) (fill none) (layer "F.Fab"))
+  (fp_rect (start -1.150 -1.150) (end 1.150 1.150) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))
+  (pad "" smd circle (at 0 0) (size 1.000 1.000) (property pad_prop_fiducial_glob) (layers "F.Cu" "F.Mask") (solder_mask_margin 0.500) (clearance 0.600))
+)

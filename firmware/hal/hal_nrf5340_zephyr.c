@@ -1,5 +1,6 @@
 #include "hks_hal.h"
 
+#include <math.h>
 #include <string.h>
 
 #ifdef __ZEPHYR__
@@ -18,25 +19,48 @@
  * Aligned with hardware/ee/pinmux_and_buses.json & INTERFACE_CONTRACT.json
  * ========================================================================= */
 
-#define LSM6DS3_REG_WHO_AM_I     0x0Fu
-#define LSM6DS3_WHO_AM_I_VAL     0x6Au
-#define LSM6DS3_REG_CTRL1_XL     0x10u
-#define LSM6DS3_REG_CTRL2_G      0x11u
-#define LSM6DS3_REG_CTRL3_C      0x12u
-#define LSM6DS3_REG_FIFO_CTRL3   0x08u
-#define LSM6DS3_REG_FIFO_CTRL5   0x0Au
-#define LSM6DS3_REG_OUT_TEMP_L   0x20u
-#define LSM6DS3_REG_FIFO_STATUS1 0x3Au
-#define LSM6DS3_REG_FIFO_DATA_L  0x3Eu
+/* LSM6DSOXTR Primary 6-DOF IMU (SPIM4 @ 8 MHz, max 10 MHz) */
+#define LSM6DSOX_REG_FIFO_CTRL3   0x09u
+#define LSM6DSOX_REG_FIFO_CTRL4   0x0Au
+#define LSM6DSOX_REG_WHO_AM_I     0x0Fu
+#define LSM6DSOX_WHO_AM_I_VAL     0x6Cu
+#define LSM6DSOX_REG_CTRL1_XL     0x10u
+#define LSM6DSOX_REG_CTRL2_G      0x11u
+#define LSM6DSOX_REG_CTRL3_C      0x12u
+#define LSM6DSOX_REG_CTRL9_XL     0x18u
+#define LSM6DSOX_REG_OUT_TEMP_L   0x20u
+#define LSM6DSOX_REG_FIFO_STATUS1 0x3Au
+#define LSM6DSOX_REG_FIFO_DATA_TAG 0x78u
+#define LSM6DSOX_FIFO_TAG_GYRO    0x01u
+#define LSM6DSOX_FIFO_TAG_ACCEL   0x02u
 
+#ifndef HKS_HIGHG_DNP
+#define HKS_HIGHG_DNP            1
+#endif
 #define ADXL372_REG_DEVID_AD     0x00u
 #define ADXL372_DEVID_AD_VAL     0xADu
 #define ADXL372_REG_PARTID       0x02u
 #define ADXL372_PARTID_VAL       0xFAu
+#define ADXL372_REG_XDATA_H      0x08u
 
 #define HKS_MMC5983MA_ADDR7      0x30u
 #define HKS_LPS22DF_ADDR7        0x5Du
 #define HKS_NPM1300_ADDR7        0x6Bu
+
+/* nPM1300 16-bit register addresses (base, offset) */
+#define NPM1300_VBUSIN_BASE      0x02u
+#define NPM1300_VBUSIN_STATUS    0x07u
+#define NPM1300_BCHARGER_BASE    0x03u
+#define NPM1300_BCHG_IBATSET     0x08u
+#define NPM1300_BCHG_NTCCFG      0x24u
+#define NPM1300_BCHG_CHGSTATUS   0x34u
+#define NPM1300_ADC_BASE         0x05u
+#define NPM1300_ADC_TASK_VBAT    0x00u
+#define NPM1300_ADC_TASK_NTC     0x01u
+#define NPM1300_ADC_NTCRSEL      0x0Au
+#define NPM1300_ADC_VBAT_MSB     0x11u
+#define NPM1300_GPIO_BASE        0x06u
+#define NPM1300_GPIO_MODE0       0x00u
 
 /* MX35UF1G24AD / W25N01JW 1-bit SPI NAND opcodes */
 #define NAND_CMD_RESET           0xFFu
@@ -65,9 +89,19 @@ static const struct device *const g_gpio0    = DEVICE_DT_GET(DT_NODELABEL(gpio0)
 static const struct device *const g_gpio1    = DEVICE_DT_GET(DT_NODELABEL(gpio1));
 static const struct device *const g_cdc_dev  = DEVICE_DT_GET(DT_NODELABEL(cdc_acm_uart0));
 
+#define PIN_IMU_INT1     4u /* P0.04 */
+#define PIN_IMU_INT2     5u /* P0.05 */
+#define PIN_ADXL_INT1    6u /* P0.06 (DNP U4) */
+#define PIN_ADXL_INT2    7u /* P0.07 (DNP U4) */
 #define PIN_IMU_CS_N    11u /* P0.11 */
-#define PIN_HIGHG_CS_N  22u /* P0.22 */
+#define PIN_NAND_WP_N   15u /* P0.15 (/WP: must be driven HIGH 1.8 V in 1-bit SPI mode) */
+#define PIN_NAND_HOLD_N 16u /* P0.16 (/HOLD: must be driven HIGH 1.8 V in 1-bit SPI mode) */
 #define PIN_NAND_CS_N   18u /* P0.18 */
+#define PIN_HIGHG_MISO  21u /* P0.21 (DNP U4) */
+#define PIN_HIGHG_CS_N  22u /* P0.22 */
+#define PIN_MAG_INT      1u /* P1.01 */
+#define PIN_BARO_INT     4u /* P1.04 */
+#define PIN_PMIC_INT     5u /* P1.05 (nPM1300 GPIO0 IRQ, active-low) */
 #define PIN_BTN_USER_N   6u /* P1.06 */
 #define PIN_LED_GREEN    7u /* P1.07 */
 #define PIN_LED_RED      8u /* P1.08 */
@@ -90,8 +124,26 @@ static void ensure_gpio_init(void) {
         (void)gpio_pin_configure(g_gpio0, PIN_IMU_CS_N, GPIO_OUTPUT_HIGH);
         (void)gpio_pin_configure(g_gpio0, PIN_HIGHG_CS_N, GPIO_OUTPUT_HIGH);
         (void)gpio_pin_configure(g_gpio0, PIN_NAND_CS_N, GPIO_OUTPUT_HIGH);
+        /* MX35UF1G24AD-Z4I 1-bit SPI NAND requires /WP (P0.15) and /HOLD (P0.16) driven HIGH (1.8 V) */
+        (void)gpio_pin_configure(g_gpio0, PIN_NAND_WP_N, GPIO_OUTPUT_HIGH);
+        (void)gpio_pin_configure(g_gpio0, PIN_NAND_HOLD_N, GPIO_OUTPUT_HIGH);
+        /* Active IMU interrupts */
+        (void)gpio_pin_configure(g_gpio0, PIN_IMU_INT1, GPIO_INPUT);
+        (void)gpio_pin_configure(g_gpio0, PIN_IMU_INT2, GPIO_INPUT);
+        /* Park DNP U4 (ADXL372) pins safely with pull-downs so unpopulated nets never float */
+#if HKS_HIGHG_DNP
+        (void)gpio_pin_configure(g_gpio0, PIN_ADXL_INT1, GPIO_INPUT | GPIO_PULL_DOWN);
+        (void)gpio_pin_configure(g_gpio0, PIN_ADXL_INT2, GPIO_INPUT | GPIO_PULL_DOWN);
+        (void)gpio_pin_configure(g_gpio0, PIN_HIGHG_MISO, GPIO_INPUT | GPIO_PULL_DOWN);
+#else
+        (void)gpio_pin_configure(g_gpio0, PIN_ADXL_INT1, GPIO_INPUT);
+        (void)gpio_pin_configure(g_gpio0, PIN_ADXL_INT2, GPIO_INPUT);
+#endif
     }
     if (device_is_ready(g_gpio1)) {
+        (void)gpio_pin_configure(g_gpio1, PIN_MAG_INT, GPIO_INPUT);
+        (void)gpio_pin_configure(g_gpio1, PIN_BARO_INT, GPIO_INPUT);
+        (void)gpio_pin_configure(g_gpio1, PIN_PMIC_INT, GPIO_INPUT | GPIO_PULL_UP);
         (void)gpio_pin_configure(g_gpio1, PIN_BTN_USER_N, GPIO_INPUT | GPIO_PULL_UP);
         (void)gpio_pin_configure(g_gpio1, PIN_LED_GREEN, GPIO_OUTPUT_INACTIVE);
         (void)gpio_pin_configure(g_gpio1, PIN_LED_RED, GPIO_OUTPUT_INACTIVE);
@@ -194,21 +246,30 @@ int hks_hal_imu_read_fifo(hks_imu_sample_t *out, size_t max_samples,
         *out_count = 0u;
     }
     if (!g_imu_init_done) {
-        const uint8_t cfg_xl[2]  = { LSM6DS3_REG_CTRL1_XL, 0x54u }; /* 208 Hz +-16g */
-        const uint8_t cfg_g[2]   = { LSM6DS3_REG_CTRL2_G,  0x5Cu }; /* 208 Hz +-2000dps */
-        const uint8_t cfg_c3[2]  = { LSM6DS3_REG_CTRL3_C,  0x44u }; /* BDU=1, IF_INC=1 */
-        const uint8_t cfg_ff3[2] = { LSM6DS3_REG_FIFO_CTRL3, 0x09u }; /* Gyro+Accel decimation=1 */
-        const uint8_t cfg_ff5[2] = { LSM6DS3_REG_FIFO_CTRL5, 0x2Eu }; /* 208 Hz continuous FIFO */
+        /* Verify LSM6DSOXTR WHO_AM_I (0x0F == 0x6C) and disable I3C on SPI bus */
+        uint8_t id_tx[2] = { (uint8_t)(LSM6DSOX_REG_WHO_AM_I | 0x80u), 0x00u };
+        uint8_t id_rx[2] = { 0u, 0u };
+        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, id_tx, id_rx, sizeof(id_tx));
+
+        const uint8_t cfg_c9[2]  = { LSM6DSOX_REG_CTRL9_XL,   0x02u }; /* I3C_disable=1 */
+        const uint8_t cfg_c3[2]  = { LSM6DSOX_REG_CTRL3_C,    0x44u }; /* BDU=1, IF_INC=1 */
+        const uint8_t cfg_xl[2]  = { LSM6DSOX_REG_CTRL1_XL,   0x54u }; /* 208 Hz +-16g (0.488 mg/LSB) */
+        const uint8_t cfg_g[2]   = { LSM6DSOX_REG_CTRL2_G,    0x5Cu }; /* 208 Hz +-2000dps (70 mdps/LSB) */
+        const uint8_t cfg_ff3[2] = { LSM6DSOX_REG_FIFO_CTRL3, 0x55u }; /* Gyro 208 Hz + Accel 208 Hz BDR */
+        const uint8_t cfg_ff4[2] = { LSM6DSOX_REG_FIFO_CTRL4, 0x06u }; /* Continuous FIFO mode */
         uint8_t rx[2];
-        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_xl, rx, 2u);
-        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_g,  rx, 2u);
-        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_c3, rx, 2u);
+        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_c9,  rx, 2u);
+        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_c3,  rx, 2u);
+        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_xl,  rx, 2u);
+        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_g,   rx, 2u);
         (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_ff3, rx, 2u);
-        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_ff5, rx, 2u);
-        g_imu_init_done = true;
+        (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_ff4, rx, 2u);
+        if (id_rx[1] == LSM6DSOX_WHO_AM_I_VAL) {
+            g_imu_init_done = true;
+        }
     }
     if (temp_c_x100 != NULL) {
-        uint8_t tx[3] = { (uint8_t)(LSM6DS3_REG_OUT_TEMP_L | 0x80u), 0u, 0u };
+        uint8_t tx[3] = { (uint8_t)(LSM6DSOX_REG_OUT_TEMP_L | 0x80u), 0u, 0u };
         uint8_t rx[3] = { 0u, 0u, 0u };
         if (hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, tx, rx, 3u) == 0) {
             int16_t raw_t = (int16_t)((uint16_t)rx[1] | ((uint16_t)rx[2] << 8));
@@ -220,38 +281,48 @@ int hks_hal_imu_read_fifo(hks_imu_sample_t *out, size_t max_samples,
     if (out == NULL || out_count == NULL || max_samples == 0u) {
         return 0;
     }
-    uint8_t st_tx[3] = { (uint8_t)(LSM6DS3_REG_FIFO_STATUS1 | 0x80u), 0u, 0u };
+    uint8_t st_tx[3] = { (uint8_t)(LSM6DSOX_REG_FIFO_STATUS1 | 0x80u), 0u, 0u };
     uint8_t st_rx[3] = { 0u, 0u, 0u };
     if (hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, st_tx, st_rx, 3u) != 0) {
         return -1;
     }
-    uint16_t diff_words = (uint16_t)st_rx[1] | (((uint16_t)st_rx[2] & 0x0Fu) << 8);
-    size_t avail_samples = (size_t)(diff_words / 6u);
-    if (avail_samples > max_samples) {
-        avail_samples = max_samples;
+    /* LSM6DSOX FIFO_STATUS1/2 DIFF_FIFO[9:0] counts 7-byte tagged records (gyro + accel = 2 records/sample) */
+    uint16_t diff_records = (uint16_t)st_rx[1] | (((uint16_t)st_rx[2] & 0x03u) << 8);
+    size_t max_records = max_samples * 2u;
+    if ((size_t)diff_records > max_records) {
+        diff_records = (uint16_t)max_records;
     }
-    for (size_t i = 0u; i < avail_samples; i++) {
-        int16_t words[6] = {0};
-        bool ok = true;
-        for (size_t w = 0u; w < 6u; w++) {
-            uint8_t ftx[3] = { (uint8_t)(LSM6DS3_REG_FIFO_DATA_L | 0x80u), 0u, 0u };
-            uint8_t frx[3] = { 0u, 0u, 0u };
-            if (hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, ftx, frx, sizeof(ftx)) != 0) {
-                ok = false;
-                break;
-            }
-            words[w] = (int16_t)((uint16_t)frx[1] | ((uint16_t)frx[2] << 8));
-        }
-        if (!ok) {
+
+    hks_imu_sample_t cur = {0};
+    bool has_gyro = false;
+    bool has_accel = false;
+    for (uint16_t r = 0u; r < diff_records && *out_count < max_samples; r++) {
+        uint8_t ftx[8] = { (uint8_t)(LSM6DSOX_REG_FIFO_DATA_TAG | 0x80u), 0u, 0u, 0u, 0u, 0u, 0u, 0u };
+        uint8_t frx[8] = {0};
+        if (hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, ftx, frx, sizeof(ftx)) != 0) {
             break;
         }
-        out[i].gx_i16 = words[0];
-        out[i].gy_i16 = words[1];
-        out[i].gz_i16 = words[2];
-        out[i].ax_i16 = words[3];
-        out[i].ay_i16 = words[4];
-        out[i].az_i16 = words[5];
-        (*out_count)++;
+        uint8_t tag = (uint8_t)(frx[1] >> 3);
+        int16_t x = (int16_t)((uint16_t)frx[2] | ((uint16_t)frx[3] << 8));
+        int16_t y = (int16_t)((uint16_t)frx[4] | ((uint16_t)frx[5] << 8));
+        int16_t z = (int16_t)((uint16_t)frx[6] | ((uint16_t)frx[7] << 8));
+        if (tag == LSM6DSOX_FIFO_TAG_GYRO) {
+            cur.gx = x;
+            cur.gy = y;
+            cur.gz = z;
+            has_gyro = true;
+        } else if (tag == LSM6DSOX_FIFO_TAG_ACCEL) {
+            cur.ax = x;
+            cur.ay = y;
+            cur.az = z;
+            has_accel = true;
+        }
+        if (has_gyro && has_accel) {
+            out[*out_count] = cur;
+            (*out_count)++;
+            has_gyro = false;
+            has_accel = false;
+        }
     }
     return 0;
 }
@@ -278,11 +349,12 @@ int hks_hal_highg_read_fifo(hks_high_g_sample_t *out, size_t max_samples, size_t
     if (!hks_hal_highg_is_present() || out == NULL || out_count == NULL || max_samples == 0u) {
         return 0;
     }
-    uint8_t rx[6] = {0};
-    if (hks_hal_spi_xfer(HKS_SPI_BUS_SPIM1_HIGHG, NULL, rx, sizeof(rx)) == 0) {
-        out[0].ax = hks_adxl372_unpack_i12((uint16_t)(((uint16_t)rx[0] << 8) | rx[1]));
-        out[0].ay = hks_adxl372_unpack_i12((uint16_t)(((uint16_t)rx[2] << 8) | rx[3]));
-        out[0].az = hks_adxl372_unpack_i12((uint16_t)(((uint16_t)rx[4] << 8) | rx[5]));
+    uint8_t tx[7] = { (uint8_t)((ADXL372_REG_XDATA_H << 1) | 0x01u), 0u, 0u, 0u, 0u, 0u, 0u };
+    uint8_t rx[7] = {0};
+    if (hks_hal_spi_xfer(HKS_SPI_BUS_SPIM1_HIGHG, tx, rx, sizeof(tx)) == 0) {
+        out[0].ax = hks_adxl372_unpack_i12((uint16_t)(((uint16_t)rx[1] << 8) | rx[2]));
+        out[0].ay = hks_adxl372_unpack_i12((uint16_t)(((uint16_t)rx[3] << 8) | rx[4]));
+        out[0].az = hks_adxl372_unpack_i12((uint16_t)(((uint16_t)rx[5] << 8) | rx[6]));
         *out_count = 1u;
     }
     return 0;
@@ -333,32 +405,117 @@ int hks_hal_baro_read(uint32_t *pressure_pa_x64, int16_t *temp_c_x100) {
     return 0;
 }
 
+static int16_t npm1300_ntc_raw_to_c_x100(uint16_t ntc_raw, bool *ntc_fault) {
+    if (ntc_raw == 0u || ntc_raw >= 1023u) {
+        if (ntc_fault != NULL) {
+            *ntc_fault = true;
+        }
+        return 2000;
+    }
+    /* 10 kOhm B=3380 K NTC ratiometric against 10 kOhm pull-up (ADCNTCRSEL=10k) */
+    const float ratio = (float)ntc_raw / (float)(1023u - ntc_raw);
+    const float inv_t = (1.0f / 298.15f) + (logf(ratio) / 3380.0f);
+    if (inv_t <= 0.0f) {
+        if (ntc_fault != NULL) {
+            *ntc_fault = true;
+        }
+        return 2000;
+    }
+    float temp_c = (1.0f / inv_t) - 273.15f;
+    if (temp_c < -40.0f) {
+        temp_c = -40.0f;
+    } else if (temp_c > 85.0f) {
+        temp_c = 85.0f;
+    }
+    if (ntc_fault != NULL) {
+        *ntc_fault = false;
+    }
+    return (int16_t)(temp_c * 100.0f);
+}
+
 int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
     if (!g_pmic_init_done) {
-        const uint8_t gpio0_cfg[3] = { 0x06u, 0x00u, 0x05u };
-        const uint8_t ntc_cfg[3]   = { 0x03u, 0x24u, 0x01u };
-        const uint8_t ibat_cfg[3]  = { 0x03u, 0x08u, 0x38u };
+        const uint8_t gpio0_cfg[3]   = { NPM1300_GPIO_BASE, NPM1300_GPIO_MODE0, 0x05u }; /* GPOIRQ push-pull */
+        const uint8_t ntc_cfg[3]     = { NPM1300_BCHARGER_BASE, NPM1300_BCHG_NTCCFG, 0x01u }; /* 10k NTC */
+        const uint8_t ibat_cfg[3]    = { NPM1300_BCHARGER_BASE, NPM1300_BCHG_IBATSET, 0x38u }; /* 225 mA */
+        const uint8_t adc_ntc_cfg[3] = { NPM1300_ADC_BASE, NPM1300_ADC_NTCRSEL, 0x01u }; /* 10k NTC pull-up */
         (void)hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7, gpio0_cfg, 3u, NULL, 0u);
         (void)hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7, ntc_cfg, 3u, NULL, 0u);
         (void)hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7, ibat_cfg, 3u, NULL, 0u);
+        (void)hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7, adc_ntc_cfg, 3u, NULL, 0u);
         g_pmic_init_done = true;
     }
     if (info == NULL) {
         return -1;
     }
-    uint8_t reg[2] = { 0x05u, 0x11u }; /* ADC VBAT result */
-    uint8_t rx[2] = {0};
-    if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7, reg, 2u, rx, 2u) != 0) {
+
+    /* Trigger single-shot VBAT and NTC ADC conversions before reading results */
+    const uint8_t trig_vbat[3] = { NPM1300_ADC_BASE, NPM1300_ADC_TASK_VBAT, 0x01u };
+    const uint8_t trig_ntc[3]  = { NPM1300_ADC_BASE, NPM1300_ADC_TASK_NTC,  0x01u };
+    if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7, trig_vbat, 3u, NULL, 0u) != 0 ||
+        hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7, trig_ntc, 3u, NULL, 0u) != 0) {
+        info->pmic_status = (uint8_t)HKS_PMIC_I2C_ERR;
         return -1;
     }
-    uint16_t raw_v = (uint16_t)(((uint16_t)rx[0] << 2) | (rx[1] & 0x03u));
+    k_usleep(1000); /* Allow >=1 ms for nPM1300 ADC VBAT + NTC conversion */
+
+    /* Read 0x0511..0x0515: VBAT_MSB, NTC_MSB, TEMP_MSB, VSYS_MSB, GP0_LSBS */
+    uint8_t adc_reg[2] = { NPM1300_ADC_BASE, NPM1300_ADC_VBAT_MSB };
+    uint8_t adc_rx[5] = {0};
+    if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7, adc_reg, 2u, adc_rx, sizeof(adc_rx)) != 0) {
+        info->pmic_status = (uint8_t)HKS_PMIC_I2C_ERR;
+        return -1;
+    }
+    uint16_t raw_v = (uint16_t)(((uint16_t)adc_rx[0] << 2) | (adc_rx[4] & 0x03u));
+    uint16_t raw_ntc = (uint16_t)(((uint16_t)adc_rx[1] << 2) | ((adc_rx[4] >> 2) & 0x03u));
     uint16_t mv = (uint16_t)(((uint32_t)raw_v * 5000u) / 1023u);
-    info->vbatt_mv = (mv > 2500u) ? mv : 3900u;
-    info->batt_temp_c_x100 = 2000;
+    info->vbatt_mv = (mv >= 2500u && mv <= 4400u) ? mv : 3900u;
+
+    bool ntc_fault = false;
+    info->batt_temp_c_x100 = npm1300_ntc_raw_to_c_x100(raw_ntc, &ntc_fault);
     info->soc_pct_x10 = (info->vbatt_mv >= 4150u) ? 1000u :
                         (info->vbatt_mv <= 3300u) ? 0u :
                         (uint16_t)(((uint32_t)(info->vbatt_mv - 3300u) * 1000u) / 850u);
-    info->pmic_status = HKS_PMIC_FG_VALID | ((info->vbatt_mv < 3450u) ? HKS_PMIC_LOW_BATT : 0u);
+
+    /* Read VBUSINSTATUS (0x0207) and BCHGCHARGESTATUS (0x0334) */
+    uint8_t vbus_reg[2] = { NPM1300_VBUSIN_BASE, NPM1300_VBUSIN_STATUS };
+    uint8_t chg_reg[2]  = { NPM1300_BCHARGER_BASE, NPM1300_BCHG_CHGSTATUS };
+    uint8_t vbus_st = 0u;
+    uint8_t chg_st = 0u;
+    uint8_t status = (uint8_t)HKS_PMIC_FG_VALID;
+
+    if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7, vbus_reg, 2u, &vbus_st, 1u) == 0) {
+        if ((vbus_st & 0x01u) != 0u) {
+            status |= (uint8_t)HKS_PMIC_VBUS_PRESENT;
+        }
+    } else {
+        status |= (uint8_t)HKS_PMIC_I2C_ERR;
+    }
+
+    if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7, chg_reg, 2u, &chg_st, 1u) == 0) {
+        if ((chg_st & 0x1Cu) != 0u) { /* TRICKLE | CC | CV */
+            status |= (uint8_t)HKS_PMIC_CHARGING;
+        }
+        if ((chg_st & 0x02u) != 0u) { /* COMPLETED */
+            status |= (uint8_t)HKS_PMIC_CHARGE_DONE;
+        }
+        if ((chg_st & 0x40u) != 0u) { /* DIETEMPHIGHCHGPAUSED */
+            status |= (uint8_t)HKS_PMIC_THERM_WARN;
+        }
+    } else {
+        status |= (uint8_t)HKS_PMIC_I2C_ERR;
+    }
+
+    if (ntc_fault) {
+        status |= (uint8_t)HKS_PMIC_NTC_FAULT;
+    } else if (info->batt_temp_c_x100 < 0 || info->batt_temp_c_x100 > 4500) {
+        status |= (uint8_t)HKS_PMIC_THERM_WARN;
+    }
+    if (info->vbatt_mv < 3450u) {
+        status |= (uint8_t)HKS_PMIC_LOW_BATT;
+    }
+
+    info->pmic_status = status;
     return 0;
 }
 

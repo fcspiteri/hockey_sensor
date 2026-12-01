@@ -30,16 +30,17 @@ def export_dsn(pcb_path: Path, dsn_path: Path) -> None:
     )
     dsn_text = dsn_text.replace('(use_via "Via[0-3]_400:300_um")', '(use_via "Via[0-3]_500:300_um")')
     dsn_text = dsn_text.replace('(use_via "Via[0-3]_400:200_um")', '(use_via "Via[0-3]_500:300_um")')
-    pwr_nets_dsn = ["/VBAT", "/VSYS", "/VDD_3V0", "/VBUS_5V", "/VBUSOUT"]
+    pwr_nets_dsn = ["/VBAT", "/VSYS", "/VDD_3V0", "/VBUS_5V", "/VBUSOUT", "/SW1_BUCK1", "/SW2_BUCK2"]
     v18_nets_dsn = ["/VDD_1V8"]
+    usb_nets_dsn = ["/USB_D_P", "/USB_D_N"]
     cls_idx = dsn_text.find("(class kicad_default")
     wire_idx = dsn_text.find("  (wiring", cls_idx)
     if cls_idx >= 0 and wire_idx > cls_idx:
         cls_block = dsn_text[cls_idx:wire_idx]
-        for pn in pwr_nets_dsn + v18_nets_dsn:
+        for pn in pwr_nets_dsn + v18_nets_dsn + usb_nets_dsn:
             cls_block = re.sub(rf"(?<=\s){re.escape(pn)}(?=\s|$|\))", "", cls_block)
         pwr_class_block = (
-            "    (class Power_1V8_3V0_VBAT /VBAT /VSYS /VDD_3V0 /VBUS_5V /VBUSOUT\n"
+            "    (class Power_1V8_3V0_VBAT /VBAT /VSYS /VDD_3V0 /VBUS_5V /VBUSOUT /SW1_BUCK1 /SW2_BUCK2\n"
             "      (circuit\n"
             '        (use_via "Via[0-3]_500:300_um")\n'
             "      )\n"
@@ -49,6 +50,15 @@ def export_dsn(pcb_path: Path, dsn_path: Path) -> None:
             "      )\n"
             "    )\n"
             "    (class Power_VDD_1V8 /VDD_1V8\n"
+            "      (circuit\n"
+            '        (use_via "Via[0-3]_500:300_um")\n'
+            "      )\n"
+            "      (rule\n"
+            "        (width 150)\n"
+            "        (clearance 90)\n"
+            "      )\n"
+            "    )\n"
+            "    (class USB_90R_Diff /USB_D_P /USB_D_N\n"
             "      (circuit\n"
             '        (use_via "Via[0-3]_500:300_um")\n'
             "      )\n"
@@ -209,7 +219,10 @@ def _place_post_route_gnd_vias(board: "pcbnew.BOARD") -> int:
                 continue
             dx_g = max(0.0, abs(vx - opx) - opw / 2.0)
             dy_g = max(0.0, abs(vy - opy) - oph / 2.0)
-            min_p_gap = 0.05 if opnet == net_code else 0.355
+            if oref.startswith("FID"):
+                min_p_gap = 1.25
+            else:
+                min_p_gap = 0.05 if opnet == net_code else 0.355
             if math.hypot(dx_g, dy_g) < min_p_gap:
                 return False
         for x1, y1, x2, y2, tr, tnet, _tlayer in tracks_info:
@@ -1113,6 +1126,41 @@ def _fix_drc_residuals(board: "pcbnew.BOARD") -> None:
             board.Remove(item)
 
 
+def _remove_dangling_vias(board: "pcbnew.BOARD") -> None:
+    """Remove dangling non-power vias connected on <= 1 copper layer."""
+    gnd_net = board.FindNet("/GND") or board.FindNet("GND")
+    v18_net = board.FindNet("/VDD_1V8") or board.FindNet("VDD_1V8")
+    pwr_codes = {
+        gnd_net.GetNetCode() if gnd_net else -1,
+        v18_net.GetNetCode() if v18_net else -1,
+    }
+    pad_pts = [
+        (pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y), p.GetNetCode())
+        for fp in board.GetFootprints()
+        for p in fp.Pads()
+        if p.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH
+    ]
+    all_trks = list(board.GetTracks())
+    for item in all_trks:
+        if item.GetClass() != "PCB_VIA" or item.GetNetCode() in pwr_codes:
+            continue
+        vp = item.GetPosition()
+        vx, vy = pcbnew.ToMM(vp.x), pcbnew.ToMM(vp.y)
+        vn = item.GetNetCode()
+        layers = set()
+        if any(pn == vn and math.hypot(vx - px, vy - py) < 0.18 for px, py, pn in pad_pts):
+            layers.add(pcbnew.F_Cu)
+        for trk in all_trks:
+            if trk.GetClass() == "PCB_VIA" or trk.GetNetCode() != vn:
+                continue
+            s, e = trk.GetStart(), trk.GetEnd()
+            if (math.hypot(vx - pcbnew.ToMM(s.x), vy - pcbnew.ToMM(s.y)) < 0.08 or
+                    math.hypot(vx - pcbnew.ToMM(e.x), vy - pcbnew.ToMM(e.y)) < 0.08):
+                layers.add(trk.GetLayer())
+        if len(layers) <= 1:
+            board.Remove(item)
+
+
 def import_ses(pcb_path: Path, ses_path: Path) -> None:
     # Normalize FreeRouting 0.75x neckdown widths (e.g. path <layer> 674 -> 900) so all imported tracks >= 0.090 mm
     # and move In2.Cu routed signal segments to In1.Cu during import (we swap In1.Cu/In2.Cu roles or move In2.Cu to B.Cu/In1.Cu? Wait: S-M4 requires In1.Cu to be the solid GND plane under F.Cu!)
@@ -1146,7 +1194,7 @@ def import_ses(pcb_path: Path, ses_path: Path) -> None:
     pcbnew.SaveBoard(str(pcb_path), board)
     board = pcbnew.LoadBoard(str(pcb_path))
     added_vias = _place_post_route_gnd_vias(board)
-    _fix_drc_residuals(board)
+    _remove_dangling_vias(board)
     pcbnew.SaveBoard(str(pcb_path), board)
     # Add and fill the solid F.Cu (GND), In1.Cu (GND), B.Cu (GND), and In2.Cu (VDD_1V8) copper pours
     _add_copper_pour_zones(pcb_path)

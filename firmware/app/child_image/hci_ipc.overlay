@@ -1,0 +1,6 @@
+/* nRF5340 Network Core (cpunet) overlay for hci_ipc child image.
+ * Disables cpunet uart0 so P0.10 (SPIM4 MISO) and P0.11 (CS_IMU_N) are free for App Core SPIM4. */
+
+&uart0 {
+    status = "disabled";
+};

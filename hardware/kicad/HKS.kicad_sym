@@ -154,16 +154,16 @@
       (pin bidirectional line (at -7.62 0.00 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "EP" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "U3_LSM6DS3TR-C"
+  (symbol "U3_LSM6DSOXTR"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "LSM6DS3TR-C" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "LSM6DSOXTR" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:LGA-14_2.5x3.0mm_P0.5mm" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "U3_LSM6DS3TR-C_0_1"
+    (symbol "U3_LSM6DSOXTR_0_1"
       (rectangle (start -5.08 20.32) (end 5.08 -20.32) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "U3_LSM6DS3TR-C_1_1"
+    (symbol "U3_LSM6DSOXTR_1_1"
       (pin bidirectional line (at -7.62 17.78 0) (length 2.54) (name "SPI4_MISO_P0.10" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 17.78 180) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 15.24 0) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
@@ -252,9 +252,9 @@
       (pin bidirectional line (at 7.62 10.16 180) (length 2.54) (name "I2C0_SDA_1V8_P1.02" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 7.62 0) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 7.62 180) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "BARO_INT_P1.04" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 5.08 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "BARO_INT_P1.04" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
     )
   )
@@ -374,16 +374,19 @@
     (property "Value" "TC2050-IDC-NL" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (symbol "J2_TC2050-IDC-NL_0_1"
-      (rectangle (start -5.08 10.16) (end 5.08 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))
+      (rectangle (start -5.08 15.24) (end 5.08 -15.24) (stroke (width 0.254) (type default)) (fill (type background)))
     )
     (symbol "J2_TC2050-IDC-NL_1_1"
-      (pin bidirectional line (at -7.62 7.62 0) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 7.62 180) (length 2.54) (name "SWDIO" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 5.08 180) (length 2.54) (name "SWDCLK" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0)))))
-      (pin bidirectional line (at -7.62 0.00 0) (length 2.54) (name "NRESET" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 12.70 0) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 12.70 180) (length 2.54) (name "SWDIO" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 10.16 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 10.16 180) (length 2.54) (name "SWDCLK" (effects (font (size 1.0 1.0)))) (number "4" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 7.62 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "5" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 7.62 180) (length 2.54) (name "P6" (effects (font (size 1.0 1.0)))) (number "6" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "P7" (effects (font (size 1.0 1.0)))) (number "7" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 5.08 180) (length 2.54) (name "P8" (effects (font (size 1.0 1.0)))) (number "8" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "9" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "NRESET" (effects (font (size 1.0 1.0)))) (number "10" (effects (font (size 1.0 1.0)))))
     )
   )
   (symbol "A1_RFANT3216120A5T"
@@ -475,16 +478,16 @@
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "BTN_USER_N_P1.06" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "Q1_NTZD3154NT1G"
+  (symbol "Q1_DMG1024UV-7"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "NTZD3154NT1G" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "DMG1024UV-7" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:SOT-563" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "Q1_NTZD3154NT1G_0_1"
+    (symbol "Q1_DMG1024UV-7_0_1"
       (rectangle (start -5.08 10.16) (end 5.08 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "Q1_NTZD3154NT1G_1_1"
+    (symbol "Q1_DMG1024UV-7_1_1"
       (pin bidirectional line (at -7.62 7.62 0) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 7.62 180) (length 2.54) (name "LED_G_GATE_P1.07" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at -7.62 5.08 0) (length 2.54) (name "LED_R_CATHODE" (effects (font (size 1.0 1.0)))) (number "3" (effects (font (size 1.0 1.0)))))
@@ -942,101 +945,143 @@
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "C20_10uF_6.3V_BUCK1"
+  (symbol "C20_10uF_10V_BUCK1"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "10uF_6.3V_BUCK1" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10uF_10V_BUCK1" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:C_0603_1608Metric" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "C20_10uF_6.3V_BUCK1_0_1"
+    (symbol "C20_10uF_10V_BUCK1_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "C20_10uF_6.3V_BUCK1_1_1"
+    (symbol "C20_10uF_10V_BUCK1_1_1"
       (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "C21_10uF_6.3V_BUCK2"
+  (symbol "C21_10uF_10V_BUCK2"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "10uF_6.3V_BUCK2" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10uF_10V_BUCK2" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:C_0603_1608Metric" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "C21_10uF_6.3V_BUCK2_0_1"
+    (symbol "C21_10uF_10V_BUCK2_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "C21_10uF_6.3V_BUCK2_1_1"
+    (symbol "C21_10uF_10V_BUCK2_1_1"
       (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "VDD_3V0" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "C22_4.7uF_10V_DECUSB"
+  (symbol "C22_4.7uF_25V_DECUSB"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "4.7uF_10V_DECUSB" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "4.7uF_25V_DECUSB" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:C_0603_1608Metric" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "C22_4.7uF_10V_DECUSB_0_1"
+    (symbol "C22_4.7uF_25V_DECUSB_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "C22_4.7uF_10V_DECUSB_1_1"
+    (symbol "C22_4.7uF_25V_DECUSB_1_1"
       (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "DECUSB" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "C23_4.7uF_10V_VDD"
+  (symbol "C23_4.7uF_25V_VDD"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "4.7uF_10V_VDD" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "4.7uF_25V_VDD" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:C_0603_1608Metric" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "C23_4.7uF_10V_VDD_0_1"
+    (symbol "C23_4.7uF_25V_VDD_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "C23_4.7uF_10V_VDD_1_1"
+    (symbol "C23_4.7uF_25V_VDD_1_1"
       (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "VDD_1V8" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "C24_4.7uF_10V_DECD"
+  (symbol "C24_4.7uF_25V_DECD"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "4.7uF_10V_DECD" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "4.7uF_25V_DECD" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:C_0603_1608Metric" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "C24_4.7uF_10V_DECD_0_1"
+    (symbol "C24_4.7uF_25V_DECD_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "C24_4.7uF_10V_DECD_1_1"
+    (symbol "C24_4.7uF_25V_DECD_1_1"
       (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "DECD" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "C25_4.7uF_10V_DECR"
+  (symbol "C25_4.7uF_25V_DECR"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "4.7uF_10V_DECR" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "4.7uF_25V_DECR" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:C_0603_1608Metric" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "C25_4.7uF_10V_DECR_0_1"
+    (symbol "C25_4.7uF_25V_DECR_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "C25_4.7uF_10V_DECR_1_1"
+    (symbol "C25_4.7uF_25V_DECR_1_1"
       (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "DECR" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
     )
   )
-  (symbol "C26_4.7uF_10V_DECA"
+  (symbol "C26_4.7uF_25V_DECA"
     (in_bom yes)
     (on_board yes)
     (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "4.7uF_10V_DECA" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "4.7uF_25V_DECA" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "HKS:C_0603_1608Metric" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (symbol "C26_4.7uF_10V_DECA_0_1"
+    (symbol "C26_4.7uF_25V_DECA_0_1"
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )
-    (symbol "C26_4.7uF_10V_DECA_1_1"
+    (symbol "C26_4.7uF_25V_DECA_1_1"
       (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "DECA" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+    )
+  )
+  (symbol "C29_10uF_10V_VSYS"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10uF_10V_VSYS" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "HKS:C_0603_1608Metric" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "C29_10uF_10V_VSYS_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "C29_10uF_10V_VSYS_1_1"
+      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "VSYS" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+    )
+  )
+  (symbol "C30_4.7uF_25V_VBAT"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "4.7uF_25V_VBAT" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "HKS:C_0603_1608Metric" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "C30_4.7uF_25V_VBAT_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "C30_4.7uF_25V_VBAT_1_1"
+      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "VBAT" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
+      (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
+    )
+  )
+  (symbol "C31_1uF_25V_VBUSOUT"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1uF_25V_VBUSOUT" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "HKS:C_0402_1005Metric" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "C31_1uF_25V_VBUSOUT_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "C31_1uF_25V_VBUSOUT_1_1"
+      (pin bidirectional line (at -7.62 2.54 0) (length 2.54) (name "VBUSOUT" (effects (font (size 1.0 1.0)))) (number "1" (effects (font (size 1.0 1.0)))))
       (pin bidirectional line (at 7.62 2.54 180) (length 2.54) (name "GND" (effects (font (size 1.0 1.0)))) (number "2" (effects (font (size 1.0 1.0)))))
     )
   )
@@ -1338,6 +1383,42 @@
       (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
     )
     (symbol "MH4_M1.4_Boss_1_1"
+    )
+  )
+  (symbol "FID1_Fiducial_1mm"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Fiducial_1mm" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "HKS:Fiducial_1mm_Mask2mm" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "FID1_Fiducial_1mm_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "FID1_Fiducial_1mm_1_1"
+    )
+  )
+  (symbol "FID2_Fiducial_1mm"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Fiducial_1mm" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "HKS:Fiducial_1mm_Mask2mm" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "FID2_Fiducial_1mm_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "FID2_Fiducial_1mm_1_1"
+    )
+  )
+  (symbol "FID3_Fiducial_1mm"
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "Fiducial_1mm" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "HKS:Fiducial_1mm_Mask2mm" (at 0 -5.08 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "FID3_Fiducial_1mm_0_1"
+      (rectangle (start -5.08 5.08) (end 5.08 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+    )
+    (symbol "FID3_Fiducial_1mm_1_1"
     )
   )
 )

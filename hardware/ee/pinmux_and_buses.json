@@ -50,13 +50,13 @@
       "efficiency": 0.9,
       "loads": [
         "nRF5340-QKAA",
-        "ICM-42688-P",
-        "ADXL372BCCZ-RL7",
-        "BMP581",
-        "W25N01JWZEIG",
+        "LSM6DSOXTR",
+        "ADXL372BCCZ-RL7 (DNP)",
+        "LPS22DFTR",
+        "MX35UF1G24AD-Z4I",
         "PCA9306DCUR_VREF1",
         "SN74AXC1T45DRLR_VCCA",
-        "Q1_NTZD3154NT1G_GATES"
+        "Q1_DMG1024UV-7_GATES"
       ]
     },
     "BUCK2_3V0": {
@@ -79,7 +79,7 @@
     "SPIM4": {
       "protocol": "SPI",
       "mode": "0/3",
-      "clock_hz": 16000000,
+      "clock_hz": 10000000,
       "voltage_v": 1.8,
       "silicon_instance": "SPIM4",
       "peripheral_id": 10,
@@ -92,13 +92,14 @@
       },
       "devices": [
         {
-          "part_number": "ICM-42688-P",
-          "odr_hz": 200,
+          "part_number": "LSM6DSOXTR",
+          "who_am_i_hex": "0x6C",
+          "odr_hz": 833,
           "accel_fs_g": 16.0,
           "gyro_fs_dps": 2000.0
         }
       ],
-      "notes": "Dedicated high-speed SPIM4; cpunet default uart0 disabled in DTS so P0.10/P0.11 are free."
+      "notes": "Dedicated high-speed SPIM4 (10 MHz max for LSM6DSOXTR); cpunet default uart0 disabled in DTS so P0.10/P0.11 are free."
     },
     "SPIM1": {
       "protocol": "SPI",
@@ -151,12 +152,12 @@
           "strapping": "SPI_CS tied to VDD_3V0"
         },
         {
-          "part_number": "BMP581",
-          "i2c_addr_hex": "0x47",
-          "alt_i2c_addr_hex": "0x46",
+          "part_number": "LPS22DFTR",
+          "i2c_addr_hex": "0x5D",
+          "alt_i2c_addr_hex": "0x5C",
           "odr_hz": 25,
           "rail_v": 1.8,
-          "strapping": "SDO tied to VDD_1V8"
+          "strapping": "SDO/SA0 (Pin 5) and CS (Pin 6) tied to VDD_1V8; INT_DRDY (Pin 7) -> P1.04; GND (Pin 9) -> GND"
         }
       ]
     },
@@ -203,8 +204,8 @@
       },
       "devices": [
         {
-          "part_number": "W25N01JW",
-          "full_part_number": "W25N01JWZEIG",
+          "part_number": "MX35UF1G24AD-Z4I",
+          "full_part_number": "MX35UF1G24AD-Z4I",
           "capacity_mb": 128,
           "page_bytes": 2048,
           "block_bytes": 131072,
@@ -215,7 +216,7 @@
     "USBD": {
       "protocol": "USB 2.0 Full-Speed CDC-ACM",
       "bitrate_bps": 12000000,
-      "connector_part": "GCT USB4720-03-A",
+      "connector_part": "GCT USB4105-GF-A",
       "cc_pulldown_ohms": 5100,
       "esd_ic": "TPD4E05U06DQAR",
       "vbus_tvs": "ESD5Z5.0T1G",
@@ -229,7 +230,7 @@
     "BLE": {
       "protocol": "BLE 5.3 2M PHY",
       "freq_ghz": 2.4,
-      "antenna_part": "2450AT18B0100001E",
+      "antenna_part": "RFANT3216120A5T",
       "matching_topology": "Tee (1.2 pF series, 2.7 nH shunt, 3.3 nH series)",
       "keepout_mm": [8.0, 8.0],
       "pins": {

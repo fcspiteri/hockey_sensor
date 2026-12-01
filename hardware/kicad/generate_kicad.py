@@ -590,7 +590,7 @@ def build_placements() -> list[ComponentPlacement]:
     }
     # U6: LPS22DFTR HLGA-10L (ST DS13992 Table 2 Pinout)
     #   1=VDD_IO, 2=SCL/SPC, 3=RES(GND), 4=SDA/SDI/SDO, 5=SDO/SA0(VDD_1V8 -> 0x5D),
-    #   6=CS(VDD_1V8 -> I2C), 7=GND, 8=GND, 9=INT_DRDY, 10=VDD
+    #   6=CS(VDD_1V8 -> I2C), 7=INT_DRDY, 8=GND, 9=GND, 10=VDD
     u6_nets = {
         "1": "VDD_1V8",
         "2": "I2C0_SCL_1V8_P1.03",
@@ -598,9 +598,9 @@ def build_placements() -> list[ComponentPlacement]:
         "4": "I2C0_SDA_1V8_P1.02",
         "5": "VDD_1V8",
         "6": "VDD_1V8",
-        "7": "GND",
+        "7": "BARO_INT_P1.04",
         "8": "GND",
-        "9": "BARO_INT_P1.04",
+        "9": "GND",
         "10": "VDD_1V8",
     }
     u7_nets = {
@@ -696,8 +696,8 @@ def build_placements() -> list[ComponentPlacement]:
         # Sensor Frame S Aligned Triad (Centered away from M1.4 corner screws and inductors!)
         ComponentPlacement(
             refdes="U3",
-            value="LSM6DS3TR-C",
-            mpn="LSM6DS3TR-C",
+            value="LSM6DSOXTR",
+            mpn="LSM6DSOXTR",
             manufacturer="STMicroelectronics",
             footprint="HKS:LGA-14_2.5x3.0mm_P0.5mm",
             pkg_w_mm=2.5,
@@ -710,7 +710,7 @@ def build_placements() -> list[ComponentPlacement]:
             category="Sensor",
             rail="1.8V",
             pads=_ic_lga_4sided_pads(4, 3, 2.2, 2.7, 0.50, 0.50, 0.28, u3_nets),
-            notes="Primary 6-DOF IMU at exact PCB geometric center (0,0), aligned to Sensor Frame S",
+            notes="Primary 6-DOF IMU (ST LSM6DSOXTR, WHO_AM_I=0x6C, 10 MHz SPI max) at PCB center (0,0), aligned to Frame S",
         ),
         ComponentPlacement(
             refdes="U4",
@@ -772,8 +772,8 @@ def build_placements() -> list[ComponentPlacement]:
             mpn="MX35UF1G24AD-Z4I",
             manufacturer="Macronix",
             footprint="HKS:WSON-8-1EP_8x6mm_P1.27mm",
-            pkg_w_mm=6.0,
-            pkg_l_mm=8.0,
+            pkg_w_mm=8.0,
+            pkg_l_mm=6.0,
             xs_mm=0.2,
             ys_mm=-7.2,
             rot_deg=0.0,
@@ -781,8 +781,8 @@ def build_placements() -> list[ComponentPlacement]:
             dnp=False,
             category="Memory",
             rail="1.8V",
-            pads=_ic_dual_row_pads(8, 5.8, 1.27, 0.8, 0.5, u7_nets, ep_net="GND", ep_w=3.4, ep_h=4.3),
-            notes="1 Gbit (128 MiB) SLC NAND flash on P0.13..P0.18",
+            pads=_ic_dual_row_pads(8, 7.50, 1.27, 0.65, 0.50, u7_nets, ep_net="GND", ep_w=3.4, ep_h=4.3),
+            notes="1 Gbit (128 MiB) SLC NAND flash on P0.13..P0.18 (Macronix 8x6mm WSON-8, 7.50mm pad span)",
         ),
         ComponentPlacement(
             refdes="U8",
@@ -826,17 +826,17 @@ def build_placements() -> list[ComponentPlacement]:
             mpn="TPD4E05U06DQAR",
             manufacturer="Texas Instruments",
             footprint="HKS:USON-10_2.5x1.0mm_P0.5mm",
-            pkg_w_mm=2.5,
-            pkg_l_mm=1.0,
-            xs_mm=-11.6,
+            pkg_w_mm=1.0,
+            pkg_l_mm=2.5,
+            xs_mm=-10.8,
             ys_mm=0.0,
             rot_deg=0.0,
             layer="F.Cu",
             dnp=False,
             category="Protection",
             rail="USB",
-            pads=_ic_dual_row_pads(10, 2.3, 0.4, 0.45, 0.22, u10_nets),
-            notes="0.42 pF flow-through ESD protection on USB D+/D- and CC1/CC2",
+            pads=_ic_dual_row_pads(10, 0.77, 0.50, 0.55, 0.30, u10_nets),
+            notes="0.42 pF flow-through ESD protection on USB D+/D- and CC1/CC2 (TI DQA 2.50x1.00mm, 0.50mm pitch)",
         ),
         # Connectors, Antenna, Crystals, Switch, LEDs
         ComponentPlacement(
@@ -880,25 +880,28 @@ def build_placements() -> list[ComponentPlacement]:
             mpn="TC2050-IDC-NL",
             manufacturer="Tag-Connect",
             footprint="HKS:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical",
-            pkg_w_mm=5.9,
-            pkg_l_mm=2.1,
-            xs_mm=16.8,
-            ys_mm=-0.5,
+            pkg_w_mm=8.8,
+            pkg_l_mm=3.2,
+            xs_mm=16.9,
+            ys_mm=-4.8,
             rot_deg=0.0,
             layer="F.Cu",
             dnp=True,
             category="Debug",
             rail="1.8V",
             pads=(
-                ("1", -2.54, -0.635, 0.78, 0.78, "VDD_1V8"),
-                ("2", -1.27, -0.635, 0.78, 0.78, "SWDIO"),
-                ("3", 0.0, -0.635, 0.78, 0.78, "GND"),
-                ("4", 1.27, -0.635, 0.78, 0.78, "SWDCLK"),
-                ("5", 2.54, -0.635, 0.78, 0.78, "GND"),
-                ("9", 1.27, 0.635, 0.78, 0.78, "GND"),
-                ("10", 2.54, 0.635, 0.78, 0.78, "NRESET"),
+                ("1", -2.54, 0.635, 0.787, 0.787, "VDD_1V8"),
+                ("2", -1.27, 0.635, 0.787, 0.787, "SWDIO"),
+                ("3", 0.0, 0.635, 0.787, 0.787, "GND"),
+                ("4", 1.27, 0.635, 0.787, 0.787, "SWDCLK"),
+                ("5", 2.54, 0.635, 0.787, 0.787, "GND"),
+                ("6", 2.54, -0.635, 0.787, 0.787, ""),
+                ("7", 1.27, -0.635, 0.787, 0.787, ""),
+                ("8", 0.0, -0.635, 0.787, 0.787, ""),
+                ("9", -1.27, -0.635, 0.787, 0.787, "GND"),
+                ("10", -2.54, -0.635, 0.787, 0.787, "NRESET"),
             ),
-            notes="Zero-profile SWD factory programming & debug footprint (pins 3, 5, 9 tied to GND)",
+            notes="Zero-profile SWD Tag-Connect TC2050-IDC-NL footprint (10 pogo pads no paste, 3x 0.991mm NPTH alignment holes, CCW pinout)",
         ),
         ComponentPlacement(
             refdes="A1",
@@ -1013,7 +1016,7 @@ def build_placements() -> list[ComponentPlacement]:
             pkg_w_mm=2.5,
             pkg_l_mm=1.3,
             xs_mm=-10.0,
-            ys_mm=3.8,
+            ys_mm=4.6,
             rot_deg=0.0,
             layer="F.Cu",
             dnp=False,
@@ -1024,9 +1027,9 @@ def build_placements() -> list[ComponentPlacement]:
         ),
         ComponentPlacement(
             refdes="Q1",
-            value="NTZD3154NT1G",
-            mpn="NTZD3154NT1G",
-            manufacturer="onsemi",
+            value="DMG1024UV-7",
+            mpn="DMG1024UV-7",
+            manufacturer="Diodes Incorporated",
             footprint="HKS:SOT-563",
             pkg_w_mm=1.6,
             pkg_l_mm=1.6,
@@ -1038,7 +1041,7 @@ def build_placements() -> list[ComponentPlacement]:
             category="MOSFET",
             rail="1.8V/3.0V",
             pads=_ic_dual_row_pads(6, 1.5, 0.5, 0.45, 0.25, q1_nets),
-            notes="Dual logic-level N-MOSFET switching LD1/LD2 low-side from 1.8V gates",
+            notes="Active dual logic-level N-MOSFET (SOT-563, VGS(th)<=1.0V) switching LD1/LD2 low-side from 1.8V gates",
         ),
         ComponentPlacement(
             refdes="LD1",
@@ -1230,7 +1233,7 @@ def build_placements() -> list[ComponentPlacement]:
         ComponentPlacement(
             refdes="RT1",
             value="10k_NTC_DNI",
-            mpn="NCP15XH103F03RC",
+            mpn="NCU15XH103F60RC",
             manufacturer="Murata",
             footprint="HKS:R_0402_1005Metric",
             pkg_w_mm=1.0,
@@ -1243,7 +1246,7 @@ def build_placements() -> list[ComponentPlacement]:
             category="Thermistor",
             rail="PMIC_NTC",
             pads=_two_pad("PMIC_NTC", "GND", pitch=0.9, pw=0.5, ph=0.5),
-            notes="DNP (BT1 3-wire LiPo pack has integrated 10k B=3380K NTC on /PMIC_NTC)",
+            notes="DNP (BT1 3-wire LiPo pack has integrated 10k B=3380K NTC on /PMIC_NTC; active Murata NCU15XH103F60RC)",
         ),
         ComponentPlacement(
             refdes="BT1",
@@ -1273,8 +1276,8 @@ def build_placements() -> list[ComponentPlacement]:
     res_specs = [
         ("R1", "47k_1%_VSET1", "ERJ-2RKF4702X", -6.5, -10.5, "PMIC_VSET1", "GND", "0V", "R_VSET1: BUCK1=1.8V VSET"),
         ("R2", "150k_1%_VSET2", "ERJ-2RKF1503X", -10.2, -10.5, "PMIC_VSET2", "GND", "0V", "R_VSET2: BUCK2=3.0V VSET"),
-        ("R3", "5.1k_1%_CC1", "ERJ-2RKF5101X", -10.0, -1.6, "USB_CC1", "GND", "0V", "R_CC1: USB-C CC1 Rd"),
-        ("R4", "5.1k_1%_CC2", "ERJ-2RKF5101X", -10.0, 1.6, "USB_CC2", "GND", "0V", "R_CC2: USB-C CC2 Rd"),
+        ("R3", "5.1k_1%_CC1", "ERJ-2RKF5101X", -10.0, -2.4, "USB_CC1", "GND", "0V", "R_CC1: USB-C CC1 Rd"),
+        ("R4", "5.1k_1%_CC2", "ERJ-2RKF5101X", -10.0, 2.4, "USB_CC2", "GND", "0V", "R_CC2: USB-C CC2 Rd"),
         ("R5", "4.7k_I2C0_SDA", "ERJ-2GEJ472X", 3.5, 2.5, "I2C0_SDA_1V8_P1.02", "VDD_1V8", "1.8V", "TWIM0 1.8V SDA PU"),
         ("R6", "4.7k_I2C0_SCL", "ERJ-2GEJ472X", 2.2, 2.5, "I2C0_SCL_1V8_P1.03", "VDD_1V8", "1.8V", "TWIM0 1.8V SCL PU"),
         ("R7", "4.7k_I2C2_SDA", "ERJ-2GEJ472X", -3.8, -2.2, "I2C2_PMIC_SDA_P0.23", "VDD_1V8", "1.8V", "TWIM2 PMIC SDA PU"),
@@ -1313,16 +1316,18 @@ def build_placements() -> list[ComponentPlacement]:
             )
         )
 
-    # Bulk, Buck & VBUS 0603 Capacitors (C19..C26: 1x 25V VBUS, 2x 10uF BUCK, 5x 4.7uF 10V DEC/VDD matching bom.csv!)
+    # Bulk, Buck, VBUS, VSYS & VBAT 0603 Capacitors (C19..C26, C29..C30)
     cap_0603_specs = [
         ("C19", "4.7uF_25V_VBUS", "GRM188R61E475KE11D", -12.8, -6.2, "VBUS_5V", "GND", "VBUS_5V", "C_VBUS: 25V X5R VBUSIN cap"),
-        ("C20", "10uF_6.3V_BUCK1", "GRM188R60J106ME47D", -3.0, -11.5, "VDD_1V8", "GND", "1.8V", "C_BUCK1: BUCK1 1.8V output cap"),
-        ("C21", "10uF_6.3V_BUCK2", "GRM188R60J106ME47D", -13.6, -10.5, "VDD_3V0", "GND", "3.0V", "C_BUCK2: BUCK2 3.0V output cap"),
-        ("C22", "4.7uF_10V_DECUSB", "GRM188R61A475KE15D", 13.0, -8.5, "DECUSB", "GND", "DECUSB", "nRF5340 DECUSB 4.7uF beside Ball B6"),
-        ("C23", "4.7uF_10V_VDD", "GRM188R61A475KE15D", 7.0, 2.2, "VDD_1V8", "GND", "1.8V", "nRF5340 VDD bulk"),
-        ("C24", "4.7uF_10V_DECD", "GRM188R61A475KE15D", 14.5, -5.0, "DECD", "GND", "1.8V", "nRF5340 DECD output cap right at L3/Ball A15"),
-        ("C25", "4.7uF_10V_DECR", "GRM188R61A475KE15D", 14.5, -0.5, "DECR", "GND", "1.8V", "nRF5340 DECR output cap right at L4/Ball A27"),
-        ("C26", "4.7uF_10V_DECA", "GRM188R61A475KE15D", 11.2, -9.0, "DECA", "GND", "1.8V", "nRF5340 DECA regulator decoupling cap beside Ball A13"),
+        ("C20", "10uF_10V_BUCK1", "CL10A106KP8NNNC", -4.4, -4.0, "VDD_1V8", "GND", "1.8V", "C_BUCK1: BUCK1 1.8V output cap"),
+        ("C21", "10uF_10V_BUCK2", "CL10A106KP8NNNC", -13.6, -10.5, "VDD_3V0", "GND", "3.0V", "C_BUCK2: BUCK2 3.0V output cap"),
+        ("C22", "4.7uF_25V_DECUSB", "GRM188R61E475KE11D", 13.0, -8.5, "DECUSB", "GND", "DECUSB", "nRF5340 DECUSB 4.7uF beside Ball B6"),
+        ("C23", "4.7uF_25V_VDD", "GRM188R61E475KE11D", 7.0, 2.2, "VDD_1V8", "GND", "1.8V", "nRF5340 VDD bulk"),
+        ("C24", "4.7uF_25V_DECD", "GRM188R61E475KE11D", 14.5, -5.0, "DECD", "GND", "1.8V", "nRF5340 DECD output cap right at L3/Ball A15"),
+        ("C25", "4.7uF_25V_DECR", "GRM188R61E475KE11D", 14.5, -0.5, "DECR", "GND", "1.8V", "nRF5340 DECR output cap right at L4/Ball A27"),
+        ("C26", "4.7uF_25V_DECA", "GRM188R61E475KE11D", 11.2, -9.0, "DECA", "GND", "1.8V", "nRF5340 DECA regulator decoupling cap beside Ball A13"),
+        ("C29", "10uF_10V_VSYS", "CL10A106KP8NNNC", -4.4, -6.5, "VSYS", "GND", "VSYS", "nPM1300 mandatory VSYS/PVDD 10uF bulk cap"),
+        ("C30", "4.7uF_25V_VBAT", "GRM188R61E475KE11D", -8.35, -10.5, "VBAT", "GND", "VBAT", "nPM1300 mandatory VBAT charger output bulk cap (>=2.2uF eff)"),
     ]
     for c_ref, c_val, c_mpn, cx, cy, n1, n2, rail, note in cap_0603_specs:
         comps.append(
@@ -1330,7 +1335,7 @@ def build_placements() -> list[ComponentPlacement]:
                 refdes=c_ref,
                 value=c_val,
                 mpn=c_mpn,
-                manufacturer="Murata",
+                manufacturer="Samsung" if c_mpn.startswith("CL") else "Murata",
                 footprint="HKS:C_0603_1608Metric",
                 pkg_w_mm=1.6,
                 pkg_l_mm=0.8,
@@ -1346,20 +1351,45 @@ def build_placements() -> list[ComponentPlacement]:
             )
         )
 
+    # C31: nPM1300 mandatory 1.0 uF VBUSOUT capacitor (0402, 25V X5R)
+    comps.append(
+        ComponentPlacement(
+            refdes="C31",
+            value="1uF_25V_VBUSOUT",
+            mpn="CL05A105KA5NQNC",
+            manufacturer="Samsung",
+            footprint="HKS:C_0402_1005Metric",
+            pkg_w_mm=1.0,
+            pkg_l_mm=0.5,
+            xs_mm=-13.8,
+            ys_mm=-8.4,
+            rot_deg=0.0,
+            layer="F.Cu",
+            dnp=False,
+            category="Capacitor",
+            rail="VBUSOUT",
+            pads=_two_pad("VBUSOUT", "GND", pitch=0.9, pw=0.5, ph=0.5),
+            notes="nPM1300 mandatory 1.0 uF VBUSOUT stability capacitor",
+        )
+    )
+
     # 18x 100nF 0402 Decoupling Capacitors (C1..C18, including dedicated DECN, DECRF, ADXL_BYP, MMC_CAP, PCA9306_EN)
     c100n_nets = {
         0: "DECN",       # C1: nRF5340 Ball A23 DECN 100nF to GND
         1: "DECRF",      # C2: nRF5340 Ball G31 DECRF 100nF to GND
         13: "ADXL_BYP",  # C14: ADXL372 Pin 2 BYP 100nF to GND (M3)
-        14: "VDD_3V0",   # C15: 3.0V local decoupling
-        15: "VDD_3V0",   # C16: 3.0V local decoupling
+        14: "VDD_3V0",   # C15: 3.0V local decoupling (U5)
+        15: "VDD_3V0",   # C16: 3.0V local decoupling (U8/U9)
         16: "MMC_CAP",   # C17: MMC5983MA Pin 10 CAP 100nF to GND (M4)
         17: "PCA9306_EN",# C18: PCA9306 VREF2/EN 100nF filter cap to GND
     }
     c100n_coords = {
         0: (14.5, -7.2),  # C1: DECN 100nF near U1 top-left
         1: (12.5, 2.2),   # C2: beside U1 Ball G31 DECRF
+        2: (6.8, -8.5),   # C3: VDD_1V8 local decoupling beside U1 left edge
+        3: (-3.5, 8.5),   # C4: VDD_1V8 local decoupling directly above U6 barometer
         13: (-0.5, 2.5),  # C14: beside U4 ADXL372 Pin 2 BYP
+        14: (7.8, 11.2),  # C15: VDD_3V0 local decoupling beside U5 magnetometer
         16: (5.2, 11.2),  # C17: beside U5 MMC5983MA Pin 10 CAP
         17: (1.6, 11.2),  # C18: beside U8 PCA9306 Pin 7/8 EN
     }
@@ -1418,6 +1448,34 @@ def build_placements() -> list[ComponentPlacement]:
                 rail="NPTH",
                 pads=(),
                 notes="1.5 mm NPTH corner boss mounting hole for M1.4 thread-forming screw",
+            )
+        )
+
+    # 3x Optical Fiducial Marks (FID1..FID3, 1.0 mm bare Cu pad / 2.0 mm mask opening, asymmetric triangle)
+    fid_specs = [
+        ("FID1", 13.5, -12.0),
+        ("FID2", -4.0, 12.0),
+        ("FID3", -16.8, 9.0),
+    ]
+    for fid_ref, fx_s, fy_s in fid_specs:
+        comps.append(
+            ComponentPlacement(
+                refdes=fid_ref,
+                value="Fiducial_1mm",
+                mpn="FIDUCIAL_1MM",
+                manufacturer="HKS",
+                footprint="HKS:Fiducial_1mm_Mask2mm",
+                pkg_w_mm=2.0,
+                pkg_l_mm=2.0,
+                xs_mm=fx_s,
+                ys_mm=fy_s,
+                rot_deg=0.0,
+                layer="F.Cu",
+                dnp=True,
+                category="Fiducial",
+                rail="FID",
+                pads=(),
+                notes="1.0 mm ENIG copper optical fiducial with 2.0 mm solder mask clearance for fine-pitch aQFN-94 SMT alignment",
             )
         )
 
@@ -1537,7 +1595,21 @@ def write_kicad_pro(path: Path) -> None:
             ],
             "meta": {"version": 3},
             "net_colors": None,
-            "netclass_assignments": {},
+            "netclass_assignments": {
+                "/VBAT": ["Power_1V8_3V0_VBAT"],
+                "/VSYS": ["Power_1V8_3V0_VBAT"],
+                "/VDD_1V8": ["Power_1V8_3V0_VBAT"],
+                "/VDD_3V0": ["Power_1V8_3V0_VBAT"],
+                "/VBUS_5V": ["Power_1V8_3V0_VBAT"],
+                "/VBUSOUT": ["Power_1V8_3V0_VBAT"],
+                "/SW1_BUCK1": ["Power_1V8_3V0_VBAT"],
+                "/SW2_BUCK2": ["Power_1V8_3V0_VBAT"],
+                "/USB_D_P": ["USB_90R_Diff"],
+                "/USB_D_N": ["USB_90R_Diff"],
+                "/RF_ANT_OUT": ["RF_50R_GCPW"],
+                "/RF_MATCH_MID": ["RF_50R_GCPW"],
+                "/RF_ANT_FEED": ["RF_50R_GCPW"],
+            },
             "netclass_patterns": [],
         },
         "pcbnew": {"last_paths": {"gencad": "", "idf": "", "netlist": "", "plot": "", "pos_files": "", "specctra_dsn": "", "step": "", "svg": "", "vrml": ""}, "page_layout_descr_file": ""},
@@ -1644,6 +1716,7 @@ def write_kicad_libraries(kicad_dir: Path, comps: list[ComponentPlacement]) -> N
         hw = c.pkg_w_mm / 2.0
         hl = c.pkg_l_mm / 2.0
         is_npth = c.category == "Mechanical"
+        is_fid = c.category == "Fiducial"
         fp_lines = [
             f'(footprint "{fp_short}"',
             "  (version 20240108)",
@@ -1651,24 +1724,40 @@ def write_kicad_libraries(kicad_dir: Path, comps: list[ComponentPlacement]) -> N
             '  (generator_version "8.0")',
             '  (layer "F.Cu")',
             f'  (descr "{c.mpn} - {c.notes}")',
-            f'  (property "Reference" "REF**" (at 0 {-hl - 0.6:.3f} 0) (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11))))',
+            f'  (property "Reference" "REF**" (at 0 {-hl - 0.6:.3f} 0) (layer "{"F.Fab" if (is_npth or is_fid) else "F.SilkS"}") (effects (font (size 0.65 0.65) (thickness 0.11))))',
             f'  (property "Value" "{fp_short}" (at 0 {hl + 0.6:.3f} 0) (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11))))',
-            "  (attr exclude_from_pos_files exclude_from_bom dnp)" if is_npth else "  (attr smd)",
+            "  (attr exclude_from_pos_files exclude_from_bom dnp)" if is_npth else ("  (attr smd exclude_from_pos_files exclude_from_bom dnp)" if is_fid else "  (attr smd)"),
             f'  (fp_rect (start {-hw:.3f} {-hl:.3f}) (end {hw:.3f} {hl:.3f}) (stroke (width 0.1) (type default)) (fill none) (layer "F.Fab"))',
             f'  (fp_rect (start {-hw - 0.15:.3f} {-hl - 0.15:.3f}) (end {hw + 0.15:.3f} {hl + 0.15:.3f}) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))',
         ]
+        if c.category in ("MCU", "PMIC", "Sensor", "Memory", "Interface", "Protection", "MOSFET", "Diode", "LED"):
+            fp_lines.append(
+                f'  (fp_circle (center {-hw - 0.25:.3f} {-hl - 0.25:.3f}) (end {-hw - 0.15:.3f} {-hl - 0.25:.3f}) (stroke (width 0.12) (type solid)) (fill solid) (layer "F.Fab"))'
+            )
         if is_npth:
             fp_lines.append('  (pad "" np_thru_hole circle (at 0 0) (size 1.5 1.5) (drill 1.5) (layers "*.Cu" "*.Mask"))')
+        elif is_fid:
+            fp_lines.append('  (pad "" smd circle (at 0 0) (size 1.000 1.000) (property pad_prop_fiducial_glob) (layers "F.Cu" "F.Mask") (solder_mask_margin 0.500) (clearance 0.600))')
         else:
             if fp_short == "USB_C_Receptacle_GCT_USB4105-GF-A":
                 fp_lines.append('  (pad "" np_thru_hole circle (at -2.890 -2.605) (size 0.650 0.650) (drill 0.650) (layers "*.Cu" "*.Mask"))')
                 fp_lines.append('  (pad "" np_thru_hole circle (at 2.890 -2.605) (size 0.650 0.650) (drill 0.650) (layers "*.Cu" "*.Mask"))')
+            elif fp_short == "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical":
+                fp_lines.append('  (pad "" np_thru_hole circle (at -3.810 0.000) (size 0.991 0.991) (drill 0.991) (layers "*.Cu" "*.Mask"))')
+                fp_lines.append('  (pad "" np_thru_hole circle (at 3.810 -1.016) (size 0.991 0.991) (drill 0.991) (layers "*.Cu" "*.Mask"))')
+                fp_lines.append('  (pad "" np_thru_hole circle (at 3.810 1.016) (size 0.991 0.991) (drill 0.991) (layers "*.Cu" "*.Mask"))')
             for pnum, dx, dy, pw, ph, _pnet in c.pads:
                 if fp_short == "USB_C_Receptacle_GCT_USB4105-GF-A" and pnum.startswith("S"):
                     dh = round(ph - 0.40, 3)
                     fp_lines.append(
                         f'  (pad "{pnum}" thru_hole oval (at {dx:.3f} {dy:.3f}) (size {pw:.3f} {ph:.3f})'
                         f' (drill oval 0.600 {dh:.3f}) (layers "*.Cu" "*.Mask" "F.Paste"))'
+                    )
+                    continue
+                if fp_short == "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical":
+                    fp_lines.append(
+                        f'  (pad "{pnum}" smd circle (at {dx:.3f} {dy:.3f}) (size {pw:.3f} {ph:.3f})'
+                        f' (layers "F.Cu" "F.Mask"))'
                     )
                     continue
                 pshape = "circle" if (fp_short == "Nordic_AQFN-94-1EP_7x7mm_P0.4mm" and pnum != "EP") else "roundrect"
@@ -1909,28 +1998,16 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
         '  )',
     ])
 
-    # 2. Sensor Frame S Triad & Barometer ePTFE Gasket Ring on F.SilkS / Dwgs.User
+    # 2. Sensor Frame S Triad & Barometer ePTFE Gasket Ring on F.SilkS / Eco1.User
     baro_x = BOARD_CX_MM + 8.5
     baro_y = BOARD_CY_MM - (-5.5)
     lines.extend([
-        f'  (gr_text "HKS-PCB-4L-080 REV 1.0 (38x28x0.8mm)" (at {BOARD_CX_MM - 2.0:.3f} {y0 + 1.5:.3f} 0)',
-        '    (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12)))',
+        f'  (gr_text "HKS REV1.1" (at {x1 - 4.0:.3f} {y0 + 5.2:.3f} 0)',
+        '    (layer "F.SilkS") (effects (font (size 0.65 0.65) (thickness 0.11)))',
         f'    (uuid "{_det_uuid("silk_title")}")',
         '  )',
-        f'  (gr_text "+X_S (TOP / HEAD)" (at {BOARD_CX_MM:.3f} {BOARD_CY_MM - 2.2:.3f} 0)',
-        '    (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11)))',
-        f'    (uuid "{_det_uuid("silk_xs")}")',
-        '  )',
-        f'  (gr_text "+Y_S (RIGHT) ->" (at {BOARD_CX_MM + 2.4:.3f} {BOARD_CY_MM:.3f} 0)',
-        '    (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11)))',
-        f'    (uuid "{_det_uuid("silk_ys")}")',
-        '  )',
-        f'  (gr_text "+Z_S (OUT)" (at {BOARD_CX_MM:.3f} {BOARD_CY_MM + 2.2:.3f} 0)',
-        '    (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11)))',
-        f'    (uuid "{_det_uuid("silk_zs")}")',
-        '  )',
-        f'  (gr_text "HKS +X_S ^ | +Y_S -> | +Z_S (OUT)" (at {BOARD_CX_MM + 4.5:.3f} {y0 + 18.0:.3f} 0)',
-        '    (layer "F.Fab") (effects (font (size 0.6 0.6) (thickness 0.10)))',
+        f'  (gr_text "+X^ +Y> +Z." (at {x1 - 4.0:.3f} {y0 + 6.6:.3f} 0)',
+        '    (layer "F.SilkS") (effects (font (size 0.65 0.65) (thickness 0.11)))',
         f'    (uuid "{_det_uuid("silk_triad_top")}")',
         '  )',
         f'  (gr_circle (center {baro_x:.3f} {baro_y:.3f}) (end {baro_x + 1.5:.3f} {baro_y:.3f})',
@@ -1939,25 +2016,31 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
         '  )',
     ])
 
-    # 3. Component Footprints on F.Cu (including MH1..MH4 M1.4 corner boss NPTH mounting holes)
+    # 3. Component Footprints on F.Cu (including MH1..MH4 M1.4 NPTH holes and FID1..FID3 optical fiducials)
     for c in comps:
         fx = c.kicad_x_mm
         fy = c.kicad_y_mm
         hw = c.pkg_w_mm / 2.0
         hl = c.pkg_l_mm / 2.0
         is_npth = c.category == "Mechanical"
+        is_fid = c.category == "Fiducial"
         attr_str = (
             "exclude_from_pos_files exclude_from_bom dnp"
             if is_npth
-            else ("smd exclude_from_pos_files exclude_from_bom dnp" if c.dnp else "smd")
+            else ("smd exclude_from_pos_files exclude_from_bom dnp" if (c.dnp or is_fid) else "smd")
         )
-        fp_name = f"HKS:{c.footprint.split(':')[-1]}"
+        fp_short = c.footprint.split(":")[-1]
+        fp_name = f"HKS:{fp_short}"
+        # Place RefDes on F.SilkS for major components with clear silkscreen space (rest on F.Fab to prevent silk_over_copper)
+        silk_refs_clear = {"U2", "U5", "U9", "U10", "J1", "A1", "Y2", "D2", "LD1"}
+        ref_layer = "F.SilkS" if (not is_npth and not is_fid and c.refdes in silk_refs_clear) else "F.Fab"
+        ref_dy = (hl + 0.7) if c.refdes in ("J2", "A1", "J1") else (-hl - 0.7)
         lines.extend([
             f'  (footprint "{fp_name}" (layer "{c.layer}")',
             f'    (uuid "{_det_uuid(f"fp:{c.refdes}")}")',
             f'    (at {fx:.3f} {fy:.3f} {c.rot_deg:.1f})',
             f'    (descr "{c.mpn} - {c.notes}")',
-            f'    (property "Reference" "{c.refdes}" (at 0 {-hl - 0.6:.3f} 0) (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11))))',
+            f'    (property "Reference" "{c.refdes}" (at 0 {ref_dy:.3f} 0) (layer "{ref_layer}") (effects (font (size 0.65 0.65) (thickness 0.11))))',
             f'    (property "Value" "{c.value}" (at 0 {hl + 0.6:.3f} 0) (layer "F.Fab") (effects (font (size 0.65 0.65) (thickness 0.11))))',
             f'    (property "MPN" "{c.mpn}" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.5 0.5) (thickness 0.1))))',
             f'    (property "Manufacturer" "{c.manufacturer}" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.5 0.5) (thickness 0.1))))',
@@ -1965,11 +2048,36 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
             f'    (fp_rect (start {-hw:.3f} {-hl:.3f}) (end {hw:.3f} {hl:.3f}) (stroke (width 0.1) (type default)) (fill none) (layer "F.Fab") (uuid "{_det_uuid(f"fab_rect:{c.refdes}")}"))',
             f'    (fp_rect (start {-hw - 0.15:.3f} {-hl - 0.15:.3f}) (end {hw + 0.15:.3f} {hl + 0.15:.3f}) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd") (uuid "{_det_uuid(f"crtyd:{c.refdes}")}"))',
         ])
+        if c.category in ("MCU", "PMIC", "Sensor", "Memory", "Interface", "Protection", "MOSFET", "Diode", "LED"):
+            lines.append(
+                f'    (fp_circle (center {-hw - 0.25:.3f} {-hl - 0.25:.3f}) (end {-hw - 0.15:.3f} {-hl - 0.25:.3f}) (stroke (width 0.12) (type solid)) (fill solid) (layer "F.Fab") (uuid "{_det_uuid(f"pin1_dot:{c.refdes}")}"))'
+            )
         if is_npth:
             lines.append(
                 f'    (pad "" np_thru_hole circle (at 0 0) (size 1.5 1.5) (drill 1.5) (layers "*.Cu" "*.Mask") (uuid "{_det_uuid(f"pad:{c.refdes}:1")}"))'
             )
+        elif is_fid:
+            lines.append(
+                f'    (pad "" smd circle (at 0 0) (size 1.000 1.000) (property pad_prop_fiducial_glob) (layers "F.Cu" "F.Mask") (solder_mask_margin 0.500) (clearance 0.600) (uuid "{_det_uuid(f"pad:{c.refdes}:1")}"))'
+            )
         else:
+            if fp_short == "USB_C_Receptacle_GCT_USB4105-GF-A":
+                lines.append(
+                    f'    (pad "" np_thru_hole circle (at -2.890 -2.605) (size 0.650 0.650) (drill 0.650) (layers "*.Cu" "*.Mask") (uuid "{_det_uuid(f"pad:{c.refdes}:npth1")}"))'
+                )
+                lines.append(
+                    f'    (pad "" np_thru_hole circle (at 2.890 -2.605) (size 0.650 0.650) (drill 0.650) (layers "*.Cu" "*.Mask") (uuid "{_det_uuid(f"pad:{c.refdes}:npth2")}"))'
+                )
+            elif fp_short == "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical":
+                lines.append(
+                    f'    (pad "" np_thru_hole circle (at -3.810 0.000) (size 0.991 0.991) (drill 0.991) (layers "*.Cu" "*.Mask") (uuid "{_det_uuid(f"pad:{c.refdes}:npth1")}"))'
+                )
+                lines.append(
+                    f'    (pad "" np_thru_hole circle (at 3.810 -1.016) (size 0.991 0.991) (drill 0.991) (layers "*.Cu" "*.Mask") (uuid "{_det_uuid(f"pad:{c.refdes}:npth2")}"))'
+                )
+                lines.append(
+                    f'    (pad "" np_thru_hole circle (at 3.810 1.016) (size 0.991 0.991) (drill 0.991) (layers "*.Cu" "*.Mask") (uuid "{_det_uuid(f"pad:{c.refdes}:npth3")}"))'
+                )
             for pnum, dx, dy, pw, ph, pnet in c.pads:
                 if pnet:
                     net_id = full_net_to_id[pnet]
@@ -1978,6 +2086,21 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
                     nc_key = f"unconnected-({c.refdes}-P{pnum}-Pad{pnum})"
                     net_id = full_net_to_id[nc_key]
                     pcb_net = nc_key
+                if fp_short == "USB_C_Receptacle_GCT_USB4105-GF-A" and pnum.startswith("S"):
+                    dh = round(ph - 0.40, 3)
+                    lines.append(
+                        f'    (pad "{pnum}" thru_hole oval (at {dx:.3f} {dy:.3f} {c.rot_deg:.1f}) (size {pw:.3f} {ph:.3f})'
+                        f' (drill oval 0.600 {dh:.3f}) (layers "*.Cu" "*.Mask" "F.Paste")'
+                        f' (net {net_id} "{pcb_net}") (uuid "{_det_uuid(f"pad:{c.refdes}:{pnum}")}"))'
+                    )
+                    continue
+                if fp_short == "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical":
+                    lines.append(
+                        f'    (pad "{pnum}" smd circle (at {dx:.3f} {dy:.3f} {c.rot_deg:.1f}) (size {pw:.3f} {ph:.3f})'
+                        f' (layers "F.Cu" "F.Mask")'
+                        f' (net {net_id} "{pcb_net}") (uuid "{_det_uuid(f"pad:{c.refdes}:{pnum}")}"))'
+                    )
+                    continue
                 pshape = "circle" if (c.refdes == "U1" and pnum != "EP") else "roundrect"
                 rr_str = "" if pshape == "circle" else " (roundrect_rratio 0.25)"
                 lines.append(
@@ -1985,7 +2108,6 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
                     f' (layers "F.Cu" "F.Paste" "F.Mask"){rr_str}'
                     f' (net {net_id} "{pcb_net}") (uuid "{_det_uuid(f"pad:{c.refdes}:{pnum}")}"))'
                 )
-        fp_short = c.footprint.split(":")[-1]
         is_dnp_model = c.dnp or c.refdes in ("U4", "J2", "C28", "BT1") and c.refdes != "RT1"
         model_block = _footprint_3d_model_sexpr(fp_short, indent="    ", hide=is_dnp_model)
         if model_block:
@@ -2046,7 +2168,7 @@ def write_kicad_pcb(path: Path, comps: list[ComponentPlacement]) -> None:
         "V2": [(round(u1x - 2.35, 3), round(u1y + 0.02, 3)), (round(u1x - 1.30, 3), round(u1y - 0.15, 3))],
         "Y2": [(round(u1x - 1.85, 3), round(u1y + 0.42, 3))],
         "AB2": [(round(u1x - 2.35, 3), round(u1y + 0.90, 3)), (round(u1x - 1.35, 3), round(u1y + 0.78, 3))],
-        "AH2": [(round(u1x - 2.45, 3), round(u1y + 2.35, 3))],
+        "AH2": [(round(u1x - 2.52, 3), round(u1y + 2.35, 3))],
         # Bottom inner row (dy = +2.80): AK2 escapes outward-left; AK4..AK24 escape onto 2 staggered rows!
         "AK2": [(round(u1x - 3.20, 3), round(u1y + 3.25, 3))],
         "AK4": [(round(u1x - 2.07, 3), round(u1y + 2.53, 3)), (round(u1x - 1.92, 3), round(u1y + 1.50, 3))],
@@ -2182,7 +2304,7 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
     PROD_OVERRIDES: dict[str, tuple[str, str, str, str, str, str, bool]] = {
         "U1": ("NRF5340-QKAA-R7", "AQFN-94(7x7)", "NRF5340-QKAA-R7", "Nordic Semicon", "C3606967", "nRF5340-QKAA", False),
         "U2": ("nPM1300-QEAA-R7", "QFN-32(5x5)", "nPM1300-QEAA-R7", "Nordic Semicon", "C7501206", "nPM1300-QEAAC0 (C9900192425), nPM1300-QEAA-R (C7466043)", False),
-        "U3": ("LSM6DS3TR-C", "LGA-14(2.5x3)", "LSM6DS3TR-C", "STMicroelectronics", "C967633", "", False),
+        "U3": ("LSM6DSOXTR", "LGA-14(2.5x3)", "LSM6DSOXTR", "STMicroelectronics", "C481766", "LSM6DSOTR (C2655100)", False),
         "U4": ("ADXL372BCCZ-RL7", "LGA-16(3x3.3)", "ADXL372BCCZ-RL7", "Analog Devices", "C579465", "DNP (0-15g baseline build; FW runs single-IMU mode on U3)", True),
         "U5": ("MMC5983MA", "LGA-16(3x3)", "MMC5983MA", "MEMSIC", "C404329", "MMC5983MA-B", False),
         "U6": ("LPS22DFTR", "HLGA-10(2x2)", "LPS22DFTR", "STMicroelectronics", "C3253714", "", False),
@@ -2190,15 +2312,15 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
         "U8": ("PCA9306DCUR", "VSSOP-8", "PCA9306DCUR", "Texas Instruments", "C33196", "PCA9306DCT", False),
         "U9": ("SN74AXC1T45DRLR", "SOT-563", "SN74AXC1T45DRLR", "Texas Instruments", "C191003", "74AXC1T45", False),
         "U10": ("TPD4E05U06DQAR", "DFN2510-10L", "TPD4E05U06DQAR", "DOWO / TI", "C22390021", "TPD4E05U06DQAR (C136675 USON-10(1x2.5))", False),
-        "J1": ("USB4105-GF-A", "SMD", "USB4105-GF-A", "GCT", "C2765186", "TYPE-C-31-M-12 (C165948 Basic), USB4720-03-A (C22468847)", False),
+        "J1": ("USB4105-GF-A", "USB-C-16P-TopMnt", "USB4105-GF-A", "GCT", "", "DigiKey: 2073-USB4105-GF-ACT-ND (300k+ in stock); LCSC GCT USB4105-GF-A-120: C5184243 (OOS)", False),
         "J2": ("TC2050-IDC-NL", "Tag-Connect-10P", "TC2050-IDC-NL", "Tag-Connect", "", "DNP Bare PCB Footprint Only", True),
         "A1": ("RFANT3216120A5T", "1206", "RFANT3216120A5T", "Walsin", "C72009", "AN3216-245 (C19198), 2450AT18B100E (C89416), ANT3216LL00R2400A (C165031), 2450AT18B0100001E (C6055600)", False),
         "Y1": ("NX2016SA-32MHZ-STD-CZS-5", "SMD2016-4P", "NX2016SA-32MHZ-STD-CZS-5", "NDK", "C843260", "X201632MSB4SI (C404041), ECS-320-8-36B-CKM", False),
         "Y2": ("X201232768KLD2SI", "SMD2012-2P", "X201232768KLD2SI", "YXC", "C383842", "CM8V-T1A-32.768kHz-9pF-20PPM-TB-QC (C5280691), FC-12M 32.7680KA-A3", False),
-        "SW1": ("SKRPABE010", "SMD,3x2mm", "SKRPABE010", "Alps Alpine", "C115357", "EVPAAC02A (C241517), EVPAWCD4A (C2845001)", False),
+        "SW1": ("SKRPABE010", "SMD,4.2x3.2mm", "SKRPABE010", "Alps Alpine", "C115360", "SKRPACE010 (C139797)", False),
         "D1": ("ESD5Z5.0T1G", "SOD-523", "ESD5Z5.0T1G", "onsemi", "C82044", "LESD5Z5.0T1G (C383214)", False),
         "D2": ("BAT54WS", "SOD-323", "BAT54WS", "CJ / Diodes Inc", "C2128", "BAT54WS (C7502694)", False),
-        "Q1": ("NTZD3154NT1G", "SOT-563", "NTZD3154NT1G", "TECH PUBLIC / onsemi", "C2940619", "NTZD3154NT1G (C142317)", False),
+        "Q1": ("DMG1024UV-7", "SOT-563", "DMG1024UV-7", "Diodes Incorporated", "C2759893", "DigiKey: DMG1024UV-7DICT-ND", False),
         "LD1": ("LTST-C191KGKT", "0603", "LTST-C191KGKT", "Lite-On", "C125098", "19-217/GHC-YR1S2/3T (C72043 Basic)", False),
         "LD2": ("LTST-C191KRKT", "0603", "LTST-C191KRKT", "Lite-On", "C125099", "KT-0603R (C2286 Basic)", False),
         "L1": ("MWTC201608S2R2MT", "0806", "MWTC201608S2R2MT", "Sunlord", "C2840987", "WPN201610S2R2MT (C19713817), XRNR201610-2.2uH/M (C5289254), DFE201612E-2R2M=P2", False),
@@ -2210,14 +2332,17 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
         "C19": ("GRM188R61E475KE11D", "0603", "GRM188R61E475KE11D", "Murata Electronics", "C90057", "CL10A475KA8NNNC (C96446)", False),
         "C20": ("CL10A106KP8NNNC", "0603", "CL10A106KP8NNNC", "Samsung", "C19702", "GRM188R61A106KE69D (C86197), GRM188R60J106ME47D", False),
         "C21": ("CL10A106KP8NNNC", "0603", "CL10A106KP8NNNC", "Samsung", "C19702", "GRM188R61A106KE69D (C86197), GRM188R60J106ME47D", False),
-        "C22": ("CL10A475KO8NNNC", "0603", "CL10A475KO8NNNC", "Samsung", "C19666", "GRM188R61C475KAAJD (C29823), GRM188R61A475KE15D", False),
-        "C23": ("CL10A475KO8NNNC", "0603", "CL10A475KO8NNNC", "Samsung", "C19666", "GRM188R61C475KAAJD (C29823), GRM188R61A475KE15D", False),
-        "C24": ("CL10A475KO8NNNC", "0603", "CL10A475KO8NNNC", "Samsung", "C19666", "GRM188R61C475KAAJD (C29823), GRM188R61A475KE15D", False),
-        "C25": ("CL10A475KO8NNNC", "0603", "CL10A475KO8NNNC", "Samsung", "C19666", "GRM188R61C475KAAJD (C29823), GRM188R61A475KE15D", False),
-        "C26": ("CL10A475KO8NNNC", "0603", "CL10A475KO8NNNC", "Samsung", "C19666", "GRM188R61C475KAAJD (C29823), GRM188R61A475KE15D", False),
+        "C22": ("GRM188R61E475KE11D", "0603", "GRM188R61E475KE11D", "Murata Electronics", "C90057", "CL10A475KA8NNNC (C96446)", False),
+        "C23": ("GRM188R61E475KE11D", "0603", "GRM188R61E475KE11D", "Murata Electronics", "C90057", "CL10A475KA8NNNC (C96446)", False),
+        "C24": ("GRM188R61E475KE11D", "0603", "GRM188R61E475KE11D", "Murata Electronics", "C90057", "CL10A475KA8NNNC (C96446)", False),
+        "C25": ("GRM188R61E475KE11D", "0603", "GRM188R61E475KE11D", "Murata Electronics", "C90057", "CL10A475KA8NNNC (C96446)", False),
+        "C26": ("GRM188R61E475KE11D", "0603", "GRM188R61E475KE11D", "Murata Electronics", "C90057", "CL10A475KA8NNNC (C96446)", False),
         "C27": ("TCC0402COG1R2C500AT", "0402", "TCC0402COG1R2C500AT", "CCTC", "C880658", "0402N1R2C500CT (C3890089), GJM1555C1H1R2WB01D", False),
         "C28": ("GRM1555C1HR80WA01D", "0402", "GRM1555C1HR80WA01D", "Murata", "C85589", "GJM1555C1HR80BB01D (C192055), GJM1555C1HR80WB01D", True),
-        "RT1": ("NCP15XH103F03RC", "0402", "NCP15XH103F03RC", "Murata", "C13564", "DNP (BT1 3-wire LiPo pack has integrated 10k B=3380K NTC on /PMIC_NTC)", True),
+        "C29": ("CL10A106KP8NNNC", "0603", "CL10A106KP8NNNC", "Samsung", "C19702", "GRM188R61A106KE69D (C86197), GRM188R60J106ME47D", False),
+        "C30": ("GRM188R61E475KE11D", "0603", "GRM188R61E475KE11D", "Murata Electronics", "C90057", "CL10A475KA8NNNC (C96446)", False),
+        "C31": ("CL05A105KA5NQNC", "0402", "CL05A105KA5NQNC", "Samsung", "C52923", "GRM155R61E105KA12D", False),
+        "RT1": ("NCU15XH103F60RC", "0402", "NCU15XH103F60RC", "Murata", "C237326", "DNP (BT1 3-wire LiPo pack has integrated 10k B=3380K NTC on /PMIC_NTC)", True),
         "BT1": ("502535-450mAh-LiPo-Pads", "Battery_Pads_3Pin", "502535-450mAh-LiPo", "Generic-LiPo", "", "DNP Bare PCB Wire-Solder Pads for Off-Board LiPo Cell", True),
         "R1": ("0402WGF4702TCE", "0402", "0402WGF4702TCE", "UNI-ROYAL", "C25792", "RC0402FR-0747KL, ERJ-2RKF4702X", False),
         "R2": ("0402WGF1503TCE", "0402", "0402WGF1503TCE", "UNI-ROYAL", "C25756", "RC0402FR-07150KL, ERJ-2RKF1503X", False),
@@ -2253,7 +2378,7 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
     # 1. Turnkey PCBA BOM CSV (grouped strictly by unique MPN so zero duplicate-part warnings occur in JLCPCB/PCBWay)
     bom_groups: dict[tuple[str, str, str, str, str, str, bool], list[str]] = {}
     for c in comps:
-        if c.category == "Mechanical":
+        if c.category in ("Mechanical", "Fiducial"):
             continue
         ov = PROD_OVERRIDES.get(
             c.refdes,
@@ -2286,7 +2411,7 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
         w = csv.writer(f)
         w.writerow(["Designator", "Val", "Package", "Mid X", "Mid Y", "Rotation", "Layer"])
         for c in comps:
-            if c.category == "Mechanical":
+            if c.category in ("Mechanical", "Fiducial"):
                 continue
             ov = PROD_OVERRIDES.get(
                 c.refdes,
@@ -2313,7 +2438,7 @@ def write_pcba_production_files(prod_dir: Path, comps: list[ComponentPlacement])
         w = csv.writer(f)
         w.writerow(["Designator", "Val", "Package", "Mid X", "Mid Y", "Rotation", "Layer"])
         for c in comps:
-            if c.category == "Mechanical":
+            if c.category in ("Mechanical", "Fiducial"):
                 continue
             ov = PROD_OVERRIDES.get(
                 c.refdes,
@@ -2448,7 +2573,7 @@ def render_pcba_preview(comps: list[ComponentPlacement], out_paths: list[Path]) 
 
     seen_cats: set[str] = set()
     for c in comps:
-        if c.category == "Mechanical":
+        if c.category in ("Mechanical", "Fiducial"):
             continue
         col = cat_colors.get(c.category, "#999999")
         lbl = f"{c.category}" if c.category not in seen_cats else None

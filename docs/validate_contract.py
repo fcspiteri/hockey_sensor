@@ -349,6 +349,8 @@ def verify_semantic_invariants(contract: dict[str, Any]) -> None:
         raise ContractInvariantError("ADXL372 (10 MHz max SPI) must be isolated from ICM-42688-P SPI bus")
     if sensors["barometer"]["part_number"] == "BMP581" and sensors["barometer"]["i2c_addr_hex"] not in ("0x47", "0x46"):
         raise ContractInvariantError("BMP581 7-bit I2C address must be 0x47 (SDO=1V8) or 0x46 (SDO=GND)")
+    if sensors["barometer"]["part_number"] == "LPS22DFTR" and sensors["barometer"]["i2c_addr_hex"] not in ("0x5D", "0x5C"):
+        raise ContractInvariantError("LPS22DFTR 7-bit I2C address must be 0x5D (SDO/SA0=1V8) or 0x5C (SDO/SA0=GND)")
     if hw["flash"]["usable_ring_blocks"] * hw["flash"]["block_bytes"] < 130_000_000:
         raise ContractInvariantError("Flash TELEMETRY_RING usable capacity unexpectedly low")
 

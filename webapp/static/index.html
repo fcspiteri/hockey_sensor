@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hockey Sensor — Skating Analytics &amp; BLE Sync</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+            <rect x="2" y="5" width="24" height="18" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+            <line x1="14" y1="5" x2="14" y2="23" stroke="#ef4444" stroke-width="1.8"/>
+            <circle cx="14" cy="14" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M7 18 C10 11, 18 17, 21 10" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <a href="#/" class="brand-name">HKS Telemetry</a>
+      </div>
+
+      <nav aria-label="Primary" class="topbar-nav">
+        <a href="#/" id="nav-dashboard" class="nav-link" aria-current="page">Dashboard</a>
+        <a href="#/guide" id="nav-guide" class="nav-link">Device Guide</a>
+        <div class="unit-toggle" role="group" aria-label="Display units">
+          <button type="button" id="unit-metric-btn" class="unit-btn is-active" aria-pressed="true">Metric</button>
+          <button type="button" id="unit-imperial-btn" class="unit-btn" aria-pressed="false">Imperial</button>
+        </div>
+        <button type="button" id="open-sync-btn" class="btn btn-primary">
+          <span id="ble-status-dot" class="status-dot is-disconnected" aria-hidden="true"></span>
+          <span id="ble-status-label">Connect Sensor</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell" tabindex="-1">
+    <!-- ==================== DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" aria-labelledby="dashboard-heading">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Chest-Worn IMU Telemetry &bull; Anchor-Free Fusion</p>
+          <h1 id="dashboard-heading">Season Skating Dashboard</h1>
+        </div>
+        <div class="page-actions">
+          <button type="button" id="hero-sync-btn" class="btn btn-primary">Sync via Bluetooth</button>
+        </div>
+      </div>
+
+      <div id="dashboard-kpis" class="kpi-grid" aria-label="Overall skating metrics">
+        <article class="kpi-card">
+          <p class="kpi-label">Avg Shifts / Game</p>
+          <p class="kpi-value" id="kpi-avg-shifts">&mdash;</p>
+          <p class="kpi-sub" id="kpi-total-games">0 games stored</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Avg Time on Ice / Game</p>
+          <p class="kpi-value" id="kpi-avg-toi">&mdash;</p>
+          <p class="kpi-sub" id="kpi-total-shifts-sub">Across 0 total shifts</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Avg Shift Length</p>
+          <p class="kpi-value" id="kpi-avg-shift-len">&mdash;</p>
+          <p class="kpi-sub" id="kpi-avg-moving-sub">Avg moving speed &mdash;</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Avg Distance / Game</p>
+          <p class="kpi-value" id="kpi-avg-dist">&mdash;</p>
+          <p class="kpi-sub" id="kpi-peak-ever-sub">Peak speed &mdash;</p>
+        </article>
+        <article class="kpi-card kpi-card-accent">
+          <p class="kpi-label">Total Distance Skated</p>
+          <p class="kpi-value" id="kpi-total-dist">&mdash;</p>
+          <p class="kpi-sub">Cumulative logged ice mileage</p>
+        </article>
+      </div>
+
+      <div class="dashboard-panels">
+        <section class="panel-card" aria-labelledby="trend-heading">
+          <div class="panel-head">
+            <h2 id="trend-heading">Game-by-Game Workload</h2>
+            <span class="panel-meta">Distance &amp; Time on Ice</span>
+          </div>
+          <figure class="chart-figure">
+            <div id="dashboard-trend-chart" class="chart-host"></div>
+            <figcaption id="dashboard-trend-caption" class="chart-caption">
+              Comparison of total distance skated and time on ice across stored games.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="panel-card" aria-labelledby="sessions-heading">
+          <div class="panel-head">
+            <h2 id="sessions-heading">Past Sessions</h2>
+            <span class="panel-meta" id="sessions-count-badge">0 sessions</span>
+          </div>
+
+          <div id="sessions-empty" class="empty-state" hidden>
+            <p>No sessions stored yet. Connect your hockey sensor over Bluetooth or import a <code>.hks</code> file to get started.</p>
+            <button type="button" id="empty-sync-btn" class="btn btn-primary">Connect &amp; Upload Session</button>
+          </div>
+
+          <div id="sessions-table-region" tabindex="0" role="region" aria-labelledby="sessions-table-caption" class="table-wrapper">
+            <table id="sessions-table" class="data-table sessions-table">
+              <caption id="sessions-table-caption" class="visually-hidden">Stored hockey sensor sessions</caption>
+              <thead>
+                <tr>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="title">Session</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="recorded_at_ms">Date</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="shift_count">Shifts</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="total_ice_time_s">Time on Ice</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="avg_shift_length_s">Avg Shift</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="total_distance_m">Distance</button></th>
+                  <th scope="col"><button type="button" class="sort-btn" data-sort="max_speed_mps">Max Speed</button></th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="sessions-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== SESSION DETAIL VIEW ==================== -->
+    <section id="view-session" aria-labelledby="session-title-heading" hidden>
+      <div class="detail-topbar">
+        <a href="#/" class="btn btn-ghost">&larr; Back to Dashboard</a>
+        <div class="detail-actions">
+          <button type="button" id="edit-session-btn" class="btn btn-secondary">Edit Details</button>
+          <button type="button" id="delete-session-btn" class="btn btn-danger">Delete Session</button>
+        </div>
+      </div>
+
+      <div class="page-header">
+        <div>
+          <div class="meta-pills" id="session-meta-pills"></div>
+          <h1 id="session-title-heading">Session Details</h1>
+          <p class="session-notes" id="session-notes-text"></p>
+        </div>
+      </div>
+
+      <div class="kpi-grid kpi-grid-session" aria-label="Session performance metrics">
+        <article class="kpi-card">
+          <p class="kpi-label">Time on Ice</p>
+          <p class="kpi-value" id="det-toi">&mdash;</p>
+          <p class="kpi-sub" id="det-toi-sub">Session duration &mdash;</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Shift Count</p>
+          <p class="kpi-value" id="det-shift-count">&mdash;</p>
+          <p class="kpi-sub" id="det-shift-len-sub">Avg shift &mdash;</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Avg Shift Length</p>
+          <p class="kpi-value" id="det-avg-shift">&mdash;</p>
+          <p class="kpi-sub" id="det-shift-range-sub">Min &ndash; Max &mdash;</p>
+        </article>
+        <article class="kpi-card kpi-card-warm">
+          <p class="kpi-label">Max Speed</p>
+          <p class="kpi-value" id="det-max-speed">&mdash;</p>
+          <p class="kpi-sub" id="det-peak-accel-sub">Peak impact &mdash;</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Avg Speed (Moving)</p>
+          <p class="kpi-value" id="det-avg-moving">&mdash;</p>
+          <p class="kpi-sub">On-ice speed &ge; 0.5 m/s</p>
+        </article>
+        <article class="kpi-card kpi-card-accent">
+          <p class="kpi-label">Distance Skated</p>
+          <p class="kpi-value" id="det-distance">&mdash;</p>
+          <p class="kpi-sub" id="det-battery-sub">Battery used &mdash;</p>
+        </article>
+      </div>
+
+      <section class="panel-card rink-panel" aria-labelledby="rink-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="rink-heading">Skating Tracks on Ice Rink</h2>
+            <p class="panel-sub" id="rink-subtitle">Reconstructed 2D trajectory overlaid on scaled rink geometry</p>
+          </div>
+          <div class="rink-controls">
+            <div class="control-group" role="group" aria-label="Track color mode">
+              <button type="button" class="seg-btn is-active" data-color-mode="speed" aria-pressed="true">Speed</button>
+              <button type="button" class="seg-btn" data-color-mode="state" aria-pressed="false">Motion State</button>
+              <button type="button" class="seg-btn" data-color-mode="shift" aria-pressed="false">By Shift</button>
+            </div>
+            <label class="toggle-chip">
+              <input type="checkbox" id="toggle-impacts" checked>
+              <span>Impacts (&gt;12g)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="shift-filter-bar" id="shift-filter-bar" role="group" aria-label="Filter tracks by shift"></div>
+
+        <figure class="rink-figure">
+          <div class="rink-canvas-wrap">
+            <canvas id="rink-canvas" width="1100" height="490" aria-label="Skating tracks overlaid on hockey rink"></canvas>
+          </div>
+
+          <div class="playback-bar">
+            <button type="button" id="play-pause-btn" class="btn btn-secondary btn-sm">Play Track</button>
+            <label for="track-scrubber" class="visually-hidden">Track playback time</label>
+            <input type="range" id="track-scrubber" min="0" max="100" value="100" step="1">
+            <span id="playback-time-label" class="playback-time">00:00 / 00:00</span>
+            <select id="playback-speed-select" aria-label="Playback speed" class="select-sm">
+              <option value="1">1&times;</option>
+              <option value="2" selected>2&times;</option>
+              <option value="5">5&times;</option>
+              <option value="10">10&times;</option>
+            </select>
+          </div>
+
+          <div class="rink-footer">
+            <div id="rink-legend" class="rink-legend" aria-live="off"></div>
+            <div id="rink-hover-readout" class="hover-readout">Hover or scrub along the track to inspect speed and position.</div>
+          </div>
+          <figcaption id="rink-figcaption" class="chart-caption">
+            2D skating tracks projected into the rink coordinate frame with bench gate marker.
+          </figcaption>
+        </figure>
+      </section>
+
+      <div class="detail-bottom-grid">
+        <section class="panel-card" aria-labelledby="shift-chart-heading">
+          <div class="panel-head">
+            <h2 id="shift-chart-heading">Shift Lengths</h2>
+            <span class="panel-meta">Click a bar to isolate shift on rink</span>
+          </div>
+          <figure class="chart-figure">
+            <div id="shift-lengths-chart" class="chart-host"></div>
+            <figcaption class="chart-caption">Duration in seconds for each detected on-ice shift.</figcaption>
+          </figure>
+        </section>
+
+        <section class="panel-card" aria-labelledby="shifts-table-heading">
+          <div class="panel-head">
+            <h2 id="shifts-table-heading">Shift Breakdown</h2>
+            <span class="panel-meta" id="shifts-table-meta">0 shifts</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="shifts-table-caption" class="table-wrapper">
+            <table id="shifts-table" class="data-table shifts-table">
+              <caption id="shifts-table-caption" class="visually-hidden">Per-shift skating metrics</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Shift</th>
+                  <th scope="col">Window</th>
+                  <th scope="col">Length</th>
+                  <th scope="col">Distance</th>
+                  <th scope="col">Max Speed</th>
+                  <th scope="col">Avg Moving</th>
+                  <th scope="col">Peak Impact</th>
+                </tr>
+              </thead>
+              <tbody id="shifts-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ==================== DEVICE OPERATING GUIDE VIEW ==================== -->
+    <section id="view-guide" aria-labelledby="guide-heading" hidden>
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">nRF5340-QKAA Chest Pod &bull; IP67 Hardware &amp; Lifecycle</p>
+          <h1 id="guide-heading">Operating Your Hockey Sensor</h1>
+        </div>
+        <div class="page-actions">
+          <button type="button" id="guide-open-sync-btn" class="btn btn-primary">Connect &amp; Sync Sensor</button>
+        </div>
+      </div>
+
+      <div class="guide-hero-grid">
+        <section class="panel-card" aria-labelledby="guide-orientation-heading">
+          <div class="panel-head">
+            <h2 id="guide-orientation-heading">Pod Orientation &amp; Wearing Guide</h2>
+            <span class="badge badge-ble">52 &times; 36 &times; 10.5 mm &bull; 24 g &bull; IP67</span>
+          </div>
+          <div class="pod-diagram-wrap">
+            <figure class="chart-figure">
+              <svg viewBox="0 0 490 220" role="img" aria-label="Hockey sensor front diagram showing TOP arrow, status LED, dome button, ePTFE barometer vent, and USB-C port" class="pod-diagram-svg">
+                <rect x="24" y="18" width="150" height="184" rx="22" fill="#1b2740" stroke="#38bdf8" stroke-width="2.2"/>
+                <rect x="36" y="30" width="126" height="160" rx="14" fill="#0f172a" stroke="rgba(148,163,184,0.3)" stroke-width="1.2"/>
+                <!-- TOP arrow -->
+                <path d="M99 42 L99 66 M91 50 L99 42 L107 50" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="99" y="80" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700">TOP (+X_S ↑)</text>
+                <!-- Status LED -->
+                <circle cx="99" cy="100" r="6" fill="#22c55e" stroke="#f8fafc" stroke-width="1.5"/>
+                <text x="198" y="104" fill="#e2e8f0" font-size="11.5" font-weight="600">Status LED (Green / Amber / Red)</text>
+                <line x1="108" y1="100" x2="192" y2="100" stroke="rgba(148,163,184,0.5)" stroke-dasharray="3 3"/>
+                <!-- Dome button -->
+                <circle cx="99" cy="132" r="11" fill="#1e293b" stroke="#f97316" stroke-width="2"/>
+                <text x="198" y="136" fill="#e2e8f0" font-size="11.5" font-weight="600">Tactile Dome Button (Power / Session)</text>
+                <line x1="113" y1="132" x2="192" y2="132" stroke="rgba(148,163,184,0.5)" stroke-dasharray="3 3"/>
+                <!-- ePTFE barometer vent -->
+                <circle cx="99" cy="164" r="5" fill="#334155" stroke="#94a3b8" stroke-width="1.3"/>
+                <text x="198" y="168" fill="#e2e8f0" font-size="11.5" font-weight="600">ePTFE Barometer Vent (Keep Clear)</text>
+                <line x1="107" y1="164" x2="192" y2="164" stroke="rgba(148,163,184,0.5)" stroke-dasharray="3 3"/>
+                <!-- USB-C bottom port -->
+                <rect x="81" y="195" width="36" height="9" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.4"/>
+                <text x="198" y="203" fill="#e2e8f0" font-size="11.5" font-weight="600">Waterproof USB-C + Captive TPU Plug</text>
+                <line x1="120" y1="199" x2="192" y2="199" stroke="rgba(148,163,184,0.5)" stroke-dasharray="3 3"/>
+                <!-- Front face badge -->
+                <text x="198" y="54" fill="#94a3b8" font-size="11">FRONT (+Z_S) Faces Outward Away from Chest</text>
+                <text x="198" y="70" fill="#94a3b8" font-size="11">Beveled Back (-Z_S) Rests Flat on Sternum</text>
+              </svg>
+              <figcaption class="chart-caption">
+                Insert vertically in a compression shirt sternum pocket (recommended) or 25 mm chest strap with the <strong>TOP ↑</strong> arrow pointing toward your chin and the <strong>FRONT</strong> face pointing outward under your shoulder pads.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="guide-led-heading">
+          <div class="panel-head">
+            <h2 id="guide-led-heading">LED &amp; Button Quick Reference</h2>
+            <span class="panel-meta">Single dome switch (SHPHLD)</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="led-table-caption" class="table-wrapper">
+            <table class="data-table led-table">
+              <caption id="led-table-caption" class="visually-hidden">Hockey sensor status LED states and button actions</caption>
+              <thead>
+                <tr>
+                  <th scope="col">LED State</th>
+                  <th scope="col">Device Mode</th>
+                  <th scope="col">Button Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span class="led-indicator is-off" aria-hidden="true"></span>Off</th>
+                  <td>Ship Mode (~370 nA) or battery depleted</td>
+                  <td>Short press wakes pod to Amber Idle</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="led-indicator is-amber" aria-hidden="true"></span>Solid Amber</th>
+                  <td>Idle &amp; Ready (BLE advertising as <code>hockey_sensor</code>)</td>
+                  <td>Short press starts recording; long press powers off</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="led-indicator is-green" aria-hidden="true"></span>Solid Green</th>
+                  <td>Recording Session (200 Hz IMU + 3200 Hz impact)</td>
+                  <td>Short press ends &amp; saves session to flash</td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="led-indicator is-red" aria-hidden="true"></span>Red</th>
+                  <td>Low Battery (&lt; 3.45 V) or charge attention</td>
+                  <td>End play &amp; recharge via USB-C at room temp</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="guide-grid">
+        <article class="panel-card guide-card">
+          <div class="guide-card-head">
+            <span class="step-num">1</span>
+            <h2>Charging &amp; Cold-Rink Safety</h2>
+          </div>
+          <ul class="guide-list">
+            <li>Unseat the captive TPU dust plug and connect a standard <strong>5 V USB-C</strong> cable (~2–2.5 h full charge at 225 mA / 0.5 C; 450 mAh LiPo delivers <strong>90+ hours</strong> of logging).</li>
+            <li><strong>Cold-Rink Protection:</strong> The onboard <code>nPM1300</code> JEITA charger automatically inhibits charging below <strong>0 &deg;C (32 &deg;F)</strong>. After skating, let the pod warm to locker-room temperature before plugging in.</li>
+            <li>Re-seat the captive USB-C TPU plug firmly before stepping onto the ice to maintain the <strong>IP67</strong> sweat and ice-melt seal.</li>
+          </ul>
+        </article>
+
+        <article class="panel-card guide-card">
+          <div class="guide-card-head">
+            <span class="step-num">2</span>
+            <h2>Power On (Wake from Ship Mode)</h2>
+          </div>
+          <ul class="guide-list">
+            <li>When stored off-ice, the pod rests in ultra-low-power <strong>Ship Mode</strong> (LED off, &gt; 2-year shelf life).</li>
+            <li>Press the tactile dome button once to wake the sensor. The status LED illuminates <strong>Solid Amber</strong>.</li>
+            <li>Once Amber, the <code>nRF5340</code> begins advertising over <strong>BLE 5.3</strong> as <code>hockey_sensor</code>. You can optionally connect here and click <strong>Sync UTC Clock</strong> so timestamps match your local game time.</li>
+          </ul>
+        </article>
+
+        <article class="panel-card guide-card">
+          <div class="guide-card-head">
+            <span class="step-num">3</span>
+            <h2>Start a Session</h2>
+          </div>
+          <ul class="guide-list">
+            <li>Place the pod upright in your sternum pocket or chest strap (<code>TOP ↑</code> toward head, <code>FRONT</code> outward) before pulling on your shoulder pads.</li>
+            <li>From <strong>Solid Amber</strong>, press the button once to start logging. The LED turns <strong>Solid Green</strong>.</li>
+            <li>Stand or sit still for ~5 seconds right after starting so the 6-layer ES-EKF pipeline locks initial gravity leveling and gyro bias cleanly.</li>
+          </ul>
+        </article>
+
+        <article class="panel-card guide-card">
+          <div class="guide-card-head">
+            <span class="step-num">4</span>
+            <h2>During Play (On Ice &amp; Bench)</h2>
+          </div>
+          <ul class="guide-list">
+            <li>No button presses are needed between shifts—the fusion pipeline automatically detects bench sits vs. striding, gliding, hockey stops, and &gt;12 g body/board impacts using IMU + <code>BMP581</code> barometric elevation cues.</li>
+            <li>Keep tape or adhesives off the recessed <strong>ePTFE barometer vent</strong> so pressure readings track bench step-overs accurately.</li>
+            <li>The 128 MiB SLC NAND flash holds up to <strong>6.76 hours</strong> of continuous telemetry.</li>
+          </ul>
+        </article>
+
+        <article class="panel-card guide-card">
+          <div class="guide-card-head">
+            <span class="step-num">5</span>
+            <h2>End a Session</h2>
+          </div>
+          <ul class="guide-list">
+            <li>After leaving the ice, press the dome button once while the LED is <strong>Solid Green</strong>.</li>
+            <li>The firmware writes the cryptographically verified <code>SESSION_FOOTER</code> (with <code>SHA-256</code> integrity digest) to flash and returns the LED to <strong>Solid Amber</strong>.</li>
+            <li>Plugging in USB-C or reaching low-battery cutoff (&lt; 3.0 V) also safely closes and saves the active session.</li>
+          </ul>
+        </article>
+
+        <article class="panel-card guide-card">
+          <div class="guide-card-head">
+            <span class="step-num">6</span>
+            <h2>Sync Over Bluetooth &amp; Upload</h2>
+          </div>
+          <ul class="guide-list">
+            <li>Ensure the LED is <strong>Amber (Idle)</strong>—recording must be stopped before downloading sessions (the pod returns <code>ERR_BUSY_RECORDING</code> while active).</li>
+            <li>Click <strong>Connect Sensor</strong> in the top bar. The picker lists all visible Bluetooth devices and automatically proposes your <strong>nRF5340 / hockey_sensor</strong> pod.</li>
+            <li>Click <strong>Upload</strong> (or <strong>Upload All New</strong>) to transfer chunks, verify CRC32 + SHA-256, and generate your rink track overlay. You can also import <code>.hks</code> files offloaded over USB-C.</li>
+          </ul>
+        </article>
+
+        <article class="panel-card guide-card">
+          <div class="guide-card-head">
+            <span class="step-num">7</span>
+            <h2>Power Off (Ship Mode) &amp; Care</h2>
+          </div>
+          <ul class="guide-list">
+            <li>From <strong>Solid Amber (Idle)</strong>, <strong>press and hold</strong> the tactile dome button until the LED turns completely <strong>Off</strong> to re-enter <code>370 nA</code> Ship Mode between skates.</li>
+            <li>Wipe the TPU shell with a damp cloth after play and dry the USB-C port before opening the plug.</li>
+            <li><strong>Never</strong> machine-wash, tumble-dry, or expose the pod above <strong>45 &deg;C</strong>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Hockey Sensor Local Suite &bull; Nordic UART Service (BLE 5.3) &amp; 6-Layer ES-EKF + RTS Fusion</p>
+  </footer>
+
+  <!-- ==================== BLUETOOTH & UPLOAD DIALOG ==================== -->
+  <dialog id="device-sync-dialog" closedby="any" aria-labelledby="sync-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h1 id="sync-dialog-title">Connect Sensor &amp; Upload Sessions</h1>
+        <button type="button" id="close-sync-dialog-btn" class="btn btn-ghost btn-sm" aria-label="Close dialog">Close</button>
+      </div>
+
+      <div class="dialog-tabs" role="tablist" aria-label="Upload method">
+        <button type="button" role="tab" id="tab-ble" aria-selected="true" aria-controls="panel-ble" class="tab-btn is-active">Bluetooth Device</button>
+        <button type="button" role="tab" id="tab-file" aria-selected="false" aria-controls="panel-file" class="tab-btn">Import .hks File</button>
+      </div>
+
+      <div id="panel-ble" role="tabpanel" aria-labelledby="tab-ble" class="dialog-panel">
+        <div id="ble-proposed-banner" class="proposed-banner">
+          <span class="badge badge-recommended">Proposed nRF5340</span>
+          <span id="ble-proposed-text">Checking available sensors...</span>
+        </div>
+
+        <fieldset class="sensor-picker">
+          <legend>Available Sensors</legend>
+          <div id="sensor-picker-list" class="sensor-picker-list"></div>
+        </fieldset>
+
+        <div class="connect-actions">
+          <button type="button" id="connect-selected-sensor-btn" class="btn btn-primary">Connect Selected Sensor</button>
+          <button type="button" id="scan-all-ble-btn" class="btn btn-secondary">Scan All Bluetooth Devices&hellip;</button>
+          <button type="button" id="scan-nrf-ble-btn" class="btn btn-ghost">Quick-Find nRF5340&hellip;</button>
+          <button type="button" id="disconnect-ble-btn" class="btn btn-ghost" hidden>Disconnect</button>
+        </div>
+        <p id="ble-support-note" class="helper-note"></p>
+
+        <div id="ble-picker-alert" class="ble-alert-box" role="alert" hidden>
+          <p id="ble-picker-alert-text"></p>
+          <div class="ble-alert-actions">
+            <button type="button" id="copy-app-url-btn" class="btn btn-secondary btn-sm">Copy http://localhost:8000</button>
+          </div>
+        </div>
+
+        <div id="device-connected-box" class="device-box" hidden>
+          <div class="device-telemetry-strip" id="device-telemetry-strip">
+            <div><span class="meta-label">Device</span><strong id="dev-name">&mdash;</strong></div>
+            <div><span class="meta-label">Battery</span><strong id="dev-batt">&mdash;</strong></div>
+            <div><span class="meta-label">Flash Free</span><strong id="dev-flash">&mdash;</strong></div>
+            <div><span class="meta-label">Firmware</span><strong id="dev-fw">&mdash;</strong></div>
+            <div>
+              <button type="button" id="sync-clock-btn" class="btn btn-secondary btn-sm">Sync UTC Clock</button>
+            </div>
+          </div>
+
+          <div class="device-toolbar">
+            <h2>Sessions on Device Flash</h2>
+            <div class="device-toolbar-actions">
+              <button type="button" id="sim-record-btn" class="btn btn-secondary btn-sm" hidden>Simulate New Game</button>
+              <button type="button" id="refresh-device-btn" class="btn btn-ghost btn-sm">Refresh List</button>
+              <button type="button" id="upload-all-ble-btn" class="btn btn-primary btn-sm">Upload All New</button>
+            </div>
+          </div>
+
+          <div id="ble-progress-wrap" class="progress-wrap" hidden>
+            <div class="progress-meta">
+              <span id="ble-progress-label">Transferring...</span>
+              <span id="ble-progress-pct">0%</span>
+            </div>
+            <progress id="ble-progress-bar" max="100" value="0"></progress>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="device-sessions-caption" class="table-wrapper table-wrapper-compact">
+            <table id="device-sessions-table" class="data-table device-table">
+              <caption id="device-sessions-caption" class="visually-hidden">Sessions stored on connected device</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Session ID</th>
+                  <th scope="col">Recorded</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Size</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="device-sessions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <details class="protocol-log-details">
+          <summary>BLE Protocol Frame Log</summary>
+          <pre id="ble-log-output" class="protocol-log">Not connected yet.</pre>
+        </details>
+      </div>
+
+      <div id="panel-file" role="tabpanel" aria-labelledby="tab-file" class="dialog-panel" hidden>
+        <form id="file-upload-form" class="upload-form">
+          <div class="field-group">
+            <label for="hks-file-input">Select <code>.hks</code> binary session file</label>
+            <input type="file" id="hks-file-input" accept=".hks,application/octet-stream" required>
+          </div>
+          <div class="field-group">
+            <label for="file-title-input">Session Title (optional)</label>
+            <input type="text" id="file-title-input" placeholder="e.g., Sunday Night League Game">
+          </div>
+          <div class="field-group">
+            <label for="file-notes-input">Notes (optional)</label>
+            <textarea id="file-notes-input" rows="2" placeholder="Line mates, drills, or rink notes..."></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="file-upload-submit" class="btn btn-primary">Process &amp; Store Session</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== EDIT SESSION DIALOG ==================== -->
+  <dialog id="edit-session-dialog" closedby="any" aria-labelledby="edit-dialog-title">
+    <div class="dialog-shell dialog-shell-sm">
+      <div class="dialog-head">
+        <h1 id="edit-dialog-title">Edit Session Details</h1>
+        <button type="button" id="close-edit-dialog-btn" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <form id="edit-session-form" method="dialog" class="upload-form">
+        <div class="field-group">
+          <label for="edit-title-input">Session Title</label>
+          <input type="text" id="edit-title-input" required>
+        </div>
+        <div class="field-group">
+          <label for="edit-notes-input">Notes</label>
+          <textarea id="edit-notes-input" rows="3"></textarea>
+        </div>
+        <div class="dialog-footer-actions">
+          <button type="submit" value="cancel" class="btn btn-ghost" formnovalidate>Cancel</button>
+          <button type="submit" value="save" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ==================== DESTRUCTIVE CONFIRMATION DIALOG ==================== -->
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-shell dialog-shell-sm">
+      <h1 id="confirm-title">Confirm Action</h1>
+      <p id="confirm-message" class="confirm-msg"></p>
+      <form method="dialog" class="dialog-footer-actions">
+        <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+        <button type="submit" value="confirm" id="confirm-ok-btn" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Centralized Live Region Announcer (never inside inert dialog) -->
+  <div id="live-polite" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-assertive" class="visually-hidden" aria-live="assertive" aria-atomic="true"></div>
+
+  <div id="toast-container" class="toast-stack" aria-hidden="true"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

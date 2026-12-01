@@ -39,16 +39,18 @@
 #define NRF_PIN_CNF_PULLDOWN_DIS 0x00000006u /* DIR=Input(0), INPUT=Disconnect(1<<1), PULL=Pulldown(1<<2) for DNP U4 pins */
 #define NRF_PIN_CNF_STD_OUT     0x00000003u  /* DIR=Output(1), INPUT=Disconnect(1<<1), DRIVE=S0S1(0) */
 
-/* U3 Primary 6-DOF IMU (auto-detects LSM6DS3TR-C, BMI270, QMI8658C, or ICM-42688-P on SPIM4) */
+/* U3 Primary 6-DOF IMU (LSM6DSOXTR 0x6C on SPIM4; legacy fallback for LSM6DS3TR-C/BMI270/ICM-42688-P) */
 #define ICM42688_REG_INT_CONFIG 0x14u
 #define ICM42688_INT_CFG_PP_AH  0x1Bu /* INT1 & INT2 push-pull (bit1/4=1), active-high (bit0/3=1), pulsed (bit2/5=0) */
 #define ICM42688_REG_WHO_AM_I   0x75u
 #define ICM42688_WHO_AM_I_VAL   0x47u
-#define LSM6DS3_REG_WHO_AM_I    0x0Fu
-#define LSM6DS3_WHO_AM_I_VAL    0x6Au /* LSM6DS3TR-C (0x6A) / LSM6DS3 (0x69) */
-#define LSM6DS3_REG_CTRL1_XL    0x10u
-#define LSM6DS3_REG_CTRL2_G     0x11u
-#define LSM6DS3_REG_CTRL3_C     0x12u
+#define LSM6DSOX_REG_WHO_AM_I   0x0Fu
+#define LSM6DSOX_WHO_AM_I_VAL   0x6Cu /* LSM6DSOXTR (0x6C) */
+#define LSM6DS3_WHO_AM_I_VAL    0x6Au /* Legacy LSM6DS3TR-C (0x6A) */
+#define LSM6DSOX_REG_CTRL1_XL   0x10u
+#define LSM6DSOX_REG_CTRL2_G    0x11u
+#define LSM6DSOX_REG_CTRL3_C    0x12u
+#define LSM6DSOX_REG_CTRL9_XL   0x18u
 #define BMI270_REG_CHIP_ID      0x00u
 #define BMI270_CHIP_ID_VAL      0x24u
 
@@ -195,15 +197,17 @@ int hks_hal_imu_read_fifo(hks_imu_sample_t *out, size_t max_samples,
     (void)max_samples;
     (void)HKS_PIN_SPIM4_SCK;
     if (!g_imu_int_configured) {
-        /* Probe U3 on SPIM4: supports LSM6DS3TR-C (0x6A), BMI270 (0x24), and ICM-42688-P (0x47) */
-        const uint8_t probe_lsm[2] = { (uint8_t)(LSM6DS3_REG_WHO_AM_I | 0x80u), 0x00u };
+        /* Probe U3 on SPIM4: supports LSM6DSOXTR (0x6C), legacy LSM6DS3TR-C (0x6A), and ICM-42688-P (0x47) */
+        const uint8_t probe_lsm[2] = { (uint8_t)(LSM6DSOX_REG_WHO_AM_I | 0x80u), 0x00u };
         uint8_t rx_id[2] = { 0u, 0u };
         (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, probe_lsm, rx_id, sizeof(probe_lsm));
-        if (rx_id[1] == LSM6DS3_WHO_AM_I_VAL || rx_id[1] == 0x69u) {
-            /* Configure LSM6DS3TR-C: 208 Hz +-16g accel, 208 Hz +-2000dps gyro, BDU=1, push-pull active-high INT */
-            const uint8_t cfg_xl[2]  = { LSM6DS3_REG_CTRL1_XL, 0x54u };
-            const uint8_t cfg_g[2]   = { LSM6DS3_REG_CTRL2_G,  0x5Cu };
-            const uint8_t cfg_c3[2]  = { LSM6DS3_REG_CTRL3_C,  0x44u };
+        if (rx_id[1] == LSM6DSOX_WHO_AM_I_VAL || rx_id[1] == LSM6DS3_WHO_AM_I_VAL || rx_id[1] == 0x69u) {
+            /* Configure LSM6DSOXTR: disable I3C, 208 Hz +-16g accel, 208 Hz +-2000dps gyro, BDU=1, IF_INC=1 */
+            const uint8_t cfg_c9[2]  = { LSM6DSOX_REG_CTRL9_XL, 0x02u };
+            const uint8_t cfg_xl[2]  = { LSM6DSOX_REG_CTRL1_XL, 0x54u };
+            const uint8_t cfg_g[2]   = { LSM6DSOX_REG_CTRL2_G,  0x5Cu };
+            const uint8_t cfg_c3[2]  = { LSM6DSOX_REG_CTRL3_C,  0x44u };
+            (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_c9, rx_id, sizeof(cfg_c9));
             (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_xl, rx_id, sizeof(cfg_xl));
             (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_g,  rx_id, sizeof(cfg_g));
             (void)hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_c3, rx_id, sizeof(cfg_c3));
