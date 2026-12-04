@@ -127,7 +127,7 @@ On `nRF5340-QKAA`, serial peripherals share hardware resource IDs and base addre
 ## 5. USB-C FS, ESD Protection, 2.4 GHz RF & SWD Debug
 
 ### 5.1 USB-C Full-Speed (`12 Mbps` CDC-ACM) & ESD
-- **Receptacle (`J1`)**: `GCT USB4105-GF-A` 16-pin top-mount USB-C receptacle with 4 THT oval shield slots (`S1`–`S4`) and 2 `0.65 mm` NPTH alignment holes (mechanical enclosure updated for top-mount sealing).
+- **Receptacle (`J1`)**: `Korean Hroparts TYPE-C-31-M-12` (`LCSC C165948`) 16-pin top-mount USB-C receptacle with 4 THT oval shield slots (`S1`–`S4`) and 2 `0.65 mm` NPTH alignment holes (mechanical enclosure updated for top-mount sealing).
 - **USB-C Configuration Channel (`CC1`, `CC2`)**: Dedicated `5.1 kΩ` (±1%, 0402) `Rd` pulldown resistors on both `CC1` and `CC2` to `GND` (ensuring compliant USB-C host/cable `5 V` VBUS presentation).
 - **ESD / Surge Protection**:
   - `U10` (`TI TPD4E05U06DQAR`, USON-10 `2.50×1.00 mm`, `0.50 mm` pitch): Ultra-low capacitance (`0.42–0.5 pF`) flow-through ESD clamp placed `< 8 mm` from `J1` on `D+`/`D-` (`90 Ω` differential impedance pair).

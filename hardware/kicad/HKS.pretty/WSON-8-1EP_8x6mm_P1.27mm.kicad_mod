@@ -18,7 +18,11 @@
   (pad "6" smd roundrect (at 3.750 0.635) (size 0.650 0.500) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "7" smd roundrect (at 3.750 -0.635) (size 0.650 0.500) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "8" smd roundrect (at 3.750 -1.905) (size 0.650 0.500) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
-  (pad "9" smd roundrect (at 0.000 0.000) (size 3.400 4.300) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
+  (pad "9" smd roundrect (at 0.000 0.000) (size 3.400 4.300) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.25))
+  (pad "" smd rect (at -0.820 -1.020) (size 1.300 1.650) (layers "F.Paste"))
+  (pad "" smd rect (at 0.820 -1.020) (size 1.300 1.650) (layers "F.Paste"))
+  (pad "" smd rect (at -0.820 1.020) (size 1.300 1.650) (layers "F.Paste"))
+  (pad "" smd rect (at 0.820 1.020) (size 1.300 1.650) (layers "F.Paste"))
   (model "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Package_SON.3dshapes/WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm.step"
     (offset (xyz 0 0.000 0))
     (scale (xyz 1.000 1.600 1.000))

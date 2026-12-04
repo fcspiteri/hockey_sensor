@@ -42,7 +42,11 @@
   (pad "30" smd roundrect (at -0.750 -2.400) (size 0.250 0.550) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "31" smd roundrect (at -1.250 -2.400) (size 0.250 0.550) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
   (pad "32" smd roundrect (at -1.750 -2.400) (size 0.250 0.550) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
-  (pad "EP" smd roundrect (at 0.000 0.000) (size 3.000 3.000) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25))
+  (pad "EP" smd roundrect (at 0.000 0.000) (size 3.000 3.000) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.25))
+  (pad "" smd rect (at -0.720 -0.720) (size 1.150 1.150) (layers "F.Paste"))
+  (pad "" smd rect (at 0.720 -0.720) (size 1.150 1.150) (layers "F.Paste"))
+  (pad "" smd rect (at -0.720 0.720) (size 1.150 1.150) (layers "F.Paste"))
+  (pad "" smd rect (at 0.720 0.720) (size 1.150 1.150) (layers "F.Paste"))
   (model "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Package_DFN_QFN.3dshapes/QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm.step"
     (offset (xyz 0 0.000 0))
     (scale (xyz 1.000 1.000 1.000))

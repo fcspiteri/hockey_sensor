@@ -1,6 +1,6 @@
 (version 1)
 
-(rule "Pre-existing adjacent passive pad-to-pad spacing (footprints unmoved)"
-  (constraint clearance (min 0.09mm))
-  (condition "A.Type == 'Pad' && B.Type == 'Pad' && (A.MemberOfFootprint('R7') || A.MemberOfFootprint('C20') || A.MemberOfFootprint('C5') || A.MemberOfFootprint('C6') || A.MemberOfFootprint('C7') || A.MemberOfFootprint('C8') || A.MemberOfFootprint('C9') || A.MemberOfFootprint('C10') || A.MemberOfFootprint('C11') || A.MemberOfFootprint('C12')) && (B.MemberOfFootprint('R7') || B.MemberOfFootprint('C20') || B.MemberOfFootprint('C5') || B.MemberOfFootprint('C6') || B.MemberOfFootprint('C7') || B.MemberOfFootprint('C8') || B.MemberOfFootprint('C9') || B.MemberOfFootprint('C10') || B.MemberOfFootprint('C11') || B.MemberOfFootprint('C12'))")
+(rule "U1 nRF5340 aQFN-94 0.4mm-pitch POFV fanout clearance"
+  (constraint clearance (min 0.095mm))
+  (condition "(A.MemberOfFootprint('U1') || B.MemberOfFootprint('U1')) || (A.Type == 'Via' && B.Type == 'Via' && A.Position_X >= 123.4mm && A.Position_X <= 129.9mm && A.Position_Y >= 88.4mm && A.Position_Y <= 94.6mm && B.Position_X >= 123.4mm && B.Position_X <= 129.9mm && B.Position_Y >= 88.4mm && B.Position_Y <= 94.6mm)")
 )

@@ -216,7 +216,7 @@
     "USBD": {
       "protocol": "USB 2.0 Full-Speed CDC-ACM",
       "bitrate_bps": 12000000,
-      "connector_part": "GCT USB4105-GF-A",
+      "connector_part": "Korean Hroparts TYPE-C-31-M-12 (C165948)",
       "cc_pulldown_ohms": 5100,
       "esd_ic": "TPD4E05U06DQAR",
       "vbus_tvs": "ESD5Z5.0T1G",

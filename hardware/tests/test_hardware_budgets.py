@@ -219,7 +219,7 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
             "PCA9306DCUR",
             "SN74AXC1T45DRLR",
             "TPD4E05U06DQAR",
-            "USB4105-GF-A",
+            "TYPE-C-31-M-12",
             "RFANT3216120A5T",
             "502535-450mAh-LiPo",
             "SKRPABE010",

@@ -264,7 +264,7 @@ class TestF4HardwareEEDesign(unittest.TestCase):
             "502535",
             "TPD4E05U06",
             "RFANT3216120A5T",
-            "USB4105-GF-A",
+            "TYPE-C-31-M-12",
         ):
             self.assertIn(part, bom_txt, msg=f"Missing required COTS part '{part}' in hardware/ee/bom.csv")
 
