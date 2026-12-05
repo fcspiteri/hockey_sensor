@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/frankspiteri/Documents/hockey_sensor/hardware/kicad/hockey_sensor.kicad_sch")
-		(date "2026-12-03T21:39:01")
+		(date "2026-12-05T13:18:18")
 		(tool "Eeschema 10.0.8")
 		(textvar
 			(name "BOARD_DIMS") "38.0 x 28.0 x 0.80 mm (4-Layer FR4 ENIG)")
@@ -248,13 +248,13 @@
 		)
 		(comp
 			(ref "C2")
-			(value "100nF_10V")
+			(value "2.2nF_50V")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "GRM155R61A104KA01D")
+					(name "MPN") "0402B222K500NT")
 				(field
-					(name "Manufacturer") "Murata")
+					(name "Manufacturer") "FH")
 				(field
 					(name "Footprint") "HKS:C_0402_1005Metric")
 				(field
@@ -266,16 +266,16 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C2_100nF_10V")
+				(part "C2_2.2nF_50V")
 				(description "")
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A104KA01D")
+				(value "0402B222K500NT")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Murata")
+				(value "FH")
 			)
 			(property
 				(name "Sheetname")
@@ -1118,15 +1118,15 @@
 		)
 		(comp
 			(ref "C17")
-			(value "100nF_10V")
-			(footprint "HKS:C_0402_1005Metric")
+			(value "10uF_10V")
+			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "GRM155R61A104KA01D")
+					(name "MPN") "CL10A106KP8NNNC")
 				(field
-					(name "Manufacturer") "Murata")
+					(name "Manufacturer") "Samsung")
 				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
+					(name "Footprint") "HKS:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -1136,16 +1136,16 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C17_100nF_10V")
+				(part "C17_10uF_10V")
 				(description "")
 			)
 			(property
 				(name "MPN")
-				(value "GRM155R61A104KA01D")
+				(value "CL10A106KP8NNNC")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Murata")
+				(value "Samsung")
 			)
 			(property
 				(name "Sheetname")
@@ -1524,15 +1524,15 @@
 		)
 		(comp
 			(ref "C24")
-			(value "4.7uF_25V_DECD")
-			(footprint "HKS:C_0603_1608Metric")
+			(value "1uF_25V_DECD")
+			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "GRM188R61E475KE11D")
+					(name "MPN") "CL05A105KA5NQNC")
 				(field
-					(name "Manufacturer") "Murata")
+					(name "Manufacturer") "Samsung")
 				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
+					(name "Footprint") "HKS:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -1542,16 +1542,16 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C24_4.7uF_25V_DECD")
+				(part "C24_1uF_25V_DECD")
 				(description "")
 			)
 			(property
 				(name "MPN")
-				(value "GRM188R61E475KE11D")
+				(value "CL05A105KA5NQNC")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Murata")
+				(value "Samsung")
 			)
 			(property
 				(name "Sheetname")
@@ -1582,15 +1582,15 @@
 		)
 		(comp
 			(ref "C25")
-			(value "4.7uF_25V_DECR")
-			(footprint "HKS:C_0603_1608Metric")
+			(value "1uF_25V_DECR")
+			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "GRM188R61E475KE11D")
+					(name "MPN") "CL05A105KA5NQNC")
 				(field
-					(name "Manufacturer") "Murata")
+					(name "Manufacturer") "Samsung")
 				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
+					(name "Footprint") "HKS:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -1600,16 +1600,16 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C25_4.7uF_25V_DECR")
+				(part "C25_1uF_25V_DECR")
 				(description "")
 			)
 			(property
 				(name "MPN")
-				(value "GRM188R61E475KE11D")
+				(value "CL05A105KA5NQNC")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Murata")
+				(value "Samsung")
 			)
 			(property
 				(name "Sheetname")
@@ -1640,15 +1640,15 @@
 		)
 		(comp
 			(ref "C26")
-			(value "4.7uF_25V_DECA")
-			(footprint "HKS:C_0603_1608Metric")
+			(value "1uF_25V_DECA")
+			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "GRM188R61E475KE11D")
+					(name "MPN") "CL05A105KA5NQNC")
 				(field
-					(name "Manufacturer") "Murata")
+					(name "Manufacturer") "Samsung")
 				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
+					(name "Footprint") "HKS:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -1658,16 +1658,16 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C26_4.7uF_25V_DECA")
+				(part "C26_1uF_25V_DECA")
 				(description "")
 			)
 			(property
 				(name "MPN")
-				(value "GRM188R61E475KE11D")
+				(value "CL05A105KA5NQNC")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Murata")
+				(value "Samsung")
 			)
 			(property
 				(name "Sheetname")
@@ -1978,6 +1978,180 @@
 				(tstamps "/")
 			)
 			(tstamps "30d6a0ad-28b5-5073-addb-2f8e50d69d7d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C32")
+			(value "1uF_25V_VDD_A19")
+			(footprint "HKS:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "CL05A105KA5NQNC")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "Footprint") "HKS:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "HKS")
+				(part "C32_1uF_25V_VDD_A19")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL05A105KA5NQNC")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "Sheetname")
+				(value "hockey_sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hockey_sensor.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "92d115fb-6e92-4e41-8b6a-d83700192244")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C33")
+			(value "1uF_25V_VDD_B8")
+			(footprint "HKS:C_0402_1005Metric")
+			(fields
+				(field
+					(name "MPN") "CL05A105KA5NQNC")
+				(field
+					(name "Manufacturer") "Samsung")
+				(field
+					(name "Footprint") "HKS:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "HKS")
+				(part "C33_1uF_25V_VDD_B8")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "CL05A105KA5NQNC")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Samsung")
+			)
+			(property
+				(name "Sheetname")
+				(value "hockey_sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hockey_sensor.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9efa5661-64b5-4cde-beab-bbef3db23017")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C34")
+			(value "4.7uF_25V_VBUSOUT")
+			(footprint "HKS:C_0603_1608Metric")
+			(fields
+				(field
+					(name "MPN") "GRM188R61E475KE11D")
+				(field
+					(name "Manufacturer") "Murata")
+				(field
+					(name "Footprint") "HKS:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "HKS")
+				(part "C34_4.7uF_25V_VBUSOUT")
+				(description "")
+			)
+			(property
+				(name "MPN")
+				(value "GRM188R61E475KE11D")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Murata")
+			)
+			(property
+				(name "Sheetname")
+				(value "hockey_sensor")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hockey_sensor.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e7e959ec-8cfb-40d9-896a-c7dffe302edb")
 			(units
 				(unit
 					(name "A")
@@ -6044,14 +6218,14 @@
 		)
 		(libpart
 			(lib "HKS")
-			(part "C17_100nF_10V")
+			(part "C17_10uF_10V")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "100nF_10V")
+					(name "Value") "10uF_10V")
 				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
+					(name "Footprint") "HKS:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -6284,14 +6458,14 @@
 		)
 		(libpart
 			(lib "HKS")
-			(part "C24_4.7uF_25V_DECD")
+			(part "C24_1uF_25V_DECD")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "4.7uF_25V_DECD")
+					(name "Value") "1uF_25V_DECD")
 				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
+					(name "Footprint") "HKS:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -6314,14 +6488,14 @@
 		)
 		(libpart
 			(lib "HKS")
-			(part "C25_4.7uF_25V_DECR")
+			(part "C25_1uF_25V_DECR")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "4.7uF_25V_DECR")
+					(name "Value") "1uF_25V_DECR")
 				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
+					(name "Footprint") "HKS:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -6344,14 +6518,14 @@
 		)
 		(libpart
 			(lib "HKS")
-			(part "C26_4.7uF_25V_DECA")
+			(part "C26_1uF_25V_DECA")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "4.7uF_25V_DECA")
+					(name "Value") "1uF_25V_DECA")
 				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
+					(name "Footprint") "HKS:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -6464,12 +6638,12 @@
 		)
 		(libpart
 			(lib "HKS")
-			(part "C2_100nF_10V")
+			(part "C2_2.2nF_50V")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "100nF_10V")
+					(name "Value") "2.2nF_50V")
 				(field
 					(name "Footprint") "HKS:C_0402_1005Metric")
 				(field
@@ -6532,6 +6706,96 @@
 					(name "Value") "1uF_25V_VBUSOUT")
 				(field
 					(name "Footprint") "HKS:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VBUSOUT")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "bidirectional")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "C32_1uF_25V_VDD_A19")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "1uF_25V_VDD_A19")
+				(field
+					(name "Footprint") "HKS:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD_1V8")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "bidirectional")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "C33_1uF_25V_VDD_B8")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "1uF_25V_VDD_B8")
+				(field
+					(name "Footprint") "HKS:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD_1V8")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "bidirectional")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "C34_4.7uF_25V_VBUSOUT")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "4.7uF_25V_VBUSOUT")
+				(field
+					(name "Footprint") "HKS:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -7246,12 +7510,12 @@
 			(pins
 				(pin
 					(num "1")
-					(name "LED_G_ANODE")
+					(name "LED_G_CATHODE")
 					(type "bidirectional")
 				)
 				(pin
 					(num "2")
-					(name "LED_G_CATHODE")
+					(name "LED_G_ANODE")
 					(type "bidirectional")
 				)
 			)
@@ -7276,12 +7540,12 @@
 			(pins
 				(pin
 					(num "1")
-					(name "LED_R_ANODE")
+					(name "LED_R_CATHODE")
 					(type "bidirectional")
 				)
 				(pin
 					(num "2")
-					(name "LED_R_CATHODE")
+					(name "LED_R_ANODE")
 					(type "bidirectional")
 				)
 			)
@@ -8523,7 +8787,7 @@
 				)
 				(pin
 					(num "J1")
-					(name "PJ1")
+					(name "VDD_1V8")
 					(type "bidirectional")
 				)
 				(pin
@@ -9028,12 +9292,12 @@
 				)
 				(pin
 					(num "5")
-					(name "I2C0_SDA_3V0")
+					(name "P5")
 					(type "bidirectional")
 				)
 				(pin
 					(num "6")
-					(name "GND")
+					(name "P6")
 					(type "bidirectional")
 				)
 				(pin
@@ -9083,7 +9347,7 @@
 				)
 				(pin
 					(num "16")
-					(name "P16")
+					(name "I2C0_SDA_3V0")
 					(type "bidirectional")
 				)
 			)
@@ -9771,6 +10035,24 @@
 				(pintype "bidirectional")
 			)
 			(node
+				(ref "C32")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "C33")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "C34")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "bidirectional")
+			)
+			(node
 				(ref "C4")
 				(pin "2")
 				(pinfunction "GND_2")
@@ -10084,12 +10366,6 @@
 			)
 			(node
 				(ref "U5")
-				(pin "6")
-				(pinfunction "GND_6")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U5")
 				(pin "9")
 				(pinfunction "GND_9")
 				(pintype "bidirectional")
@@ -10282,8 +10558,8 @@
 			)
 			(node
 				(ref "U5")
-				(pin "5")
-				(pinfunction "I2C0_SDA_3V0_5")
+				(pin "16")
+				(pinfunction "I2C0_SDA_3V0_16")
 				(pintype "bidirectional")
 			)
 			(node
@@ -10379,8 +10655,8 @@
 			(class "Default")
 			(node
 				(ref "LD1")
-				(pin "1")
-				(pinfunction "LED_G_ANODE_1")
+				(pin "2")
+				(pinfunction "LED_G_ANODE_2")
 				(pintype "bidirectional")
 			)
 			(node
@@ -10396,8 +10672,8 @@
 			(class "Default")
 			(node
 				(ref "LD1")
-				(pin "2")
-				(pinfunction "LED_G_CATHODE_2")
+				(pin "1")
+				(pinfunction "LED_G_CATHODE_1")
 				(pintype "bidirectional")
 			)
 			(node
@@ -10436,8 +10712,8 @@
 			(class "Default")
 			(node
 				(ref "LD2")
-				(pin "1")
-				(pinfunction "LED_R_ANODE_1")
+				(pin "2")
+				(pinfunction "LED_R_ANODE_2")
 				(pintype "bidirectional")
 			)
 			(node
@@ -10453,8 +10729,8 @@
 			(class "Default")
 			(node
 				(ref "LD2")
-				(pin "2")
-				(pinfunction "LED_R_CATHODE_2")
+				(pin "1")
+				(pinfunction "LED_R_CATHODE_1")
 				(pintype "bidirectional")
 			)
 			(node
@@ -11304,6 +11580,12 @@
 				(pintype "bidirectional")
 			)
 			(node
+				(ref "C34")
+				(pin "1")
+				(pinfunction "VBUSOUT_1")
+				(pintype "bidirectional")
+			)
+			(node
 				(ref "U1")
 				(pin "A5")
 				(pinfunction "VBUSOUT_A5")
@@ -11393,6 +11675,18 @@
 			)
 			(node
 				(ref "C3")
+				(pin "1")
+				(pinfunction "VDD_1V8_1")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "C32")
+				(pin "1")
+				(pinfunction "VDD_1V8_1")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "C33")
 				(pin "1")
 				(pinfunction "VDD_1V8_1")
 				(pintype "bidirectional")
@@ -11575,6 +11869,12 @@
 				(ref "U1")
 				(pin "E31")
 				(pinfunction "VDD_1V8_E31")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "J1")
+				(pinfunction "VDD_1V8_J1")
 				(pintype "bidirectional")
 			)
 			(node
@@ -12037,17 +12337,6 @@
 		)
 		(net
 			(code "95")
-			(name "unconnected-(U1-PJ1-PadJ1)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "J1")
-				(pinfunction "PJ1_J1")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "96")
 			(name "unconnected-(U1-PM2-PadM2)")
 			(class "Default")
 			(node
@@ -12058,7 +12347,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "96")
 			(name "unconnected-(U1-PR31-PadR31)")
 			(class "Default")
 			(node
@@ -12069,7 +12358,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "97")
 			(name "unconnected-(U1-PU31-PadU31)")
 			(class "Default")
 			(node
@@ -12080,7 +12369,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "98")
 			(name "unconnected-(U1-PW1-PadW1)")
 			(class "Default")
 			(node
@@ -12091,7 +12380,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "99")
 			(name "unconnected-(U2-P8-Pad8)")
 			(class "Default")
 			(node
@@ -12102,7 +12391,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "100")
 			(name "unconnected-(U2-P9-Pad9)")
 			(class "Default")
 			(node
@@ -12113,7 +12402,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "101")
 			(name "unconnected-(U2-P10-Pad10)")
 			(class "Default")
 			(node
@@ -12124,7 +12413,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "102")
 			(name "unconnected-(U2-P11-Pad11)")
 			(class "Default")
 			(node
@@ -12135,7 +12424,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "103")
 			(name "unconnected-(U2-P23-Pad23)")
 			(class "Default")
 			(node
@@ -12146,7 +12435,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "104")
 			(name "unconnected-(U2-P24-Pad24)")
 			(class "Default")
 			(node
@@ -12157,7 +12446,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "105")
 			(name "unconnected-(U2-P25-Pad25)")
 			(class "Default")
 			(node
@@ -12168,7 +12457,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "106")
 			(name "unconnected-(U2-P26-Pad26)")
 			(class "Default")
 			(node
@@ -12179,7 +12468,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "107")
 			(name "unconnected-(U2-P27-Pad27)")
 			(class "Default")
 			(node
@@ -12190,7 +12479,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "108")
 			(name "unconnected-(U2-P28-Pad28)")
 			(class "Default")
 			(node
@@ -12201,7 +12490,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "109")
 			(name "unconnected-(U2-P29-Pad29)")
 			(class "Default")
 			(node
@@ -12212,7 +12501,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "110")
 			(name "unconnected-(U2-P30-Pad30)")
 			(class "Default")
 			(node
@@ -12223,7 +12512,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "111")
 			(name "unconnected-(U2-P31-Pad31)")
 			(class "Default")
 			(node
@@ -12234,7 +12523,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "112")
 			(name "unconnected-(U3-P10-Pad10)")
 			(class "Default")
 			(node
@@ -12245,7 +12534,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "113")
 			(name "unconnected-(U3-P11-Pad11)")
 			(class "Default")
 			(node
@@ -12256,7 +12545,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "114")
 			(name "unconnected-(U4-P3-Pad3)")
 			(class "Default")
 			(node
@@ -12267,7 +12556,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "115")
 			(name "unconnected-(U4-P10-Pad10)")
 			(class "Default")
 			(node
@@ -12278,7 +12567,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "116")
 			(name "unconnected-(U5-P3-Pad3)")
 			(class "Default")
 			(node
@@ -12289,7 +12578,29 @@
 			)
 		)
 		(net
+			(code "117")
+			(name "unconnected-(U5-P5-Pad5)")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "P5_5")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
 			(code "118")
+			(name "unconnected-(U5-P6-Pad6)")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "P6_6")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "119")
 			(name "unconnected-(U5-P7-Pad7)")
 			(class "Default")
 			(node
@@ -12300,7 +12611,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "120")
 			(name "unconnected-(U5-P8-Pad8)")
 			(class "Default")
 			(node
@@ -12311,7 +12622,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "121")
 			(name "unconnected-(U5-P12-Pad12)")
 			(class "Default")
 			(node
@@ -12322,24 +12633,13 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "122")
 			(name "unconnected-(U5-P14-Pad14)")
 			(class "Default")
 			(node
 				(ref "U5")
 				(pin "14")
 				(pinfunction "P14_14")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "122")
-			(name "unconnected-(U5-P16-Pad16)")
-			(class "Default")
-			(node
-				(ref "U5")
-				(pin "16")
-				(pinfunction "P16_16")
 				(pintype "bidirectional+no_connect")
 			)
 		)

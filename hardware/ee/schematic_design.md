@@ -54,8 +54,9 @@ To satisfy all IC datasheets without violating `1.8 V` SoC domain limits, the de
   - Programmed at hardware reset via `R_VSET2 = 150 kΩ` (±1%, 0402) from `VSET2` to `GND`.
   - Inductor `L2 = 2.2 µH` (identical to `L1`), output cap `C_BUCK_10U` (`10 µF` `6.3 V` X5R 0603, `GRM188R60J106ME47D`).
   - Supplies `MMC5983MA` `VDD` & `VDDIO` (`0.350 mA` nom / `0.450 mA` max @ 50 Hz), the `3.0 V` side of `PCA9306DCUR` and `SN74AXC1T45DRLR`, and the anodes of status LEDs `LD1` (`LTST-C191KGKT`, green, $V_F \approx 2.0\text{ V}$ typ / $2.4\text{ V}$ max) and `LD2` (`LTST-C191KRKT`, red/amber) via `1 kΩ` current-limiting resistors. Can be software-disabled via PMIC I2C during deep standby (`Mode 5a/5b`).
-- **Status LED Low-Side Driver (`Q1` `DMG1024UV-7`)**:
-  - Because `LTST-C191KGKT` has $V_F = 2.0\text{ V}$ typ ($2.4\text{ V}$ max), it cannot illuminate reliably on a `1.8 V` rail at `0 °C`. Therefore `LD1`/`LD2` anodes connect to **`BUCK2 = 3.0 V`** through `1 kΩ` resistors, and their cathodes are switched on the low side by **`Q1`** (`Diodes Incorporated DMG1024UV-7`, active dual logic-level N-MOSFET, $V_{GS(\text{th})} \le 1.0\text{ V}$, `SOT-563`). `nRF5340` `1.8 V` GPIOs `P1.07` (`LED_STATUS_G`) and `P1.08` (`LED_STATUS_R`) drive the `Q1A`/`Q1B` gates (with `100 kΩ` gate pulldowns), keeping `nRF5340` GPIOs strictly `<= 1.8 V` (`<< 2.1 V` AbsMax).
+- **Status LED Low-Side Driver (`Q1` `DMG1024UV-7`) & Polarity Standardization**:
+  - Because `LTST-C191KGKT` has $V_F = 2.0\text{ V}$ typ ($2.4\text{ V}$ max), it cannot illuminate reliably on a `1.8 V` rail at `0 °C`. Therefore `LD1`/`LD2` anodes connect to **`BUCK2 = 3.0 V`** through `1 kΩ` resistors (`R18`/`R19`), and their cathodes are switched on the low side by **`Q1`** (`Diodes Incorporated DMG1024UV-7`, active dual logic-level N-MOSFET, $V_{GS(\text{th})} \le 1.0\text{ V}$, `SOT-563`). `nRF5340` `1.8 V` GPIOs `P1.07` (`LED_STATUS_G`) and `P1.08` (`LED_STATUS_R`) drive the `Q1A`/`Q1B` gates (with `100 kΩ` gate pulldowns), keeping `nRF5340` GPIOs strictly `<= 1.8 V` (`<< 2.1 V` AbsMax).
+  - `LD1` and `LD2` follow KiCad/IPC-7351 standard diode polarity (**Pin 1 = Cathode `K`**, **Pin 2 = Anode `A`**) placed at **`0°` rotation** on the PCB (Cathode on Left facing `Q1` with `F.SilkS` cathode bar on Left; Anode on Right facing `R18`/`R19`) for clean, uncrossed `F.Cu` routing.
 - **Level Translation (`TWIM0` & `MAG_INT`)**:
   - **`U8` (`TI PCA9306DCUR`, VSSOP-8)**: Bidirectional passive FET I2C translator on the `MMC5983MA` branch of `TWIM0`. `VREF1` connects to `1.8 V`, `VREF2` connects to `3.0 V` via `200 kΩ` pull-up tied to `EN` (with `100 nF` filter cap to GND). `4.7 kΩ` pull-ups on `1.8 V` `SCL/SDA` (`TWIM0` shared with `LPS22DFTR` at `0x5D`) and `4.7 kΩ` pull-ups on `3.0 V` `SCL_3V0/SDA_3V0` to `MMC5983MA` (`0x30`, `SPI_CS` tied to `3.0 V`).
   - **`U9` (`TI SN74AXC1T45DRLR`, SOT-563)**: Dual-supply unidirectional level translator for `MAG_INT` (`DIR = GND` so `B -> A`: `3.0 V` `MMC5983MA INT` -> `1.8 V` `nRF5340 P1.01`).
@@ -72,11 +73,16 @@ To satisfy all IC datasheets without violating `1.8 V` SoC domain limits, the de
 
 ## 3. `nRF5340-QKAA` Core, Decoupling & Clocks
 
-### 3.1 `1.8 V` Normal Voltage Mode & Decoupling
-- **Supply Mode**: `VDD` and `VDDH` are shorted together to **`BUCK1` (`1.8 V`)**, placing `nRF5340-QKAA` in Normal Voltage Mode (`VREGH` bypassed).
-- **USB `VBUS` Connection**: Even in `1.8 V` Normal Voltage Mode, `nRF5340 VBUS` (`A5`) connects to USB-C `5 V` (`VBUS`) to power the internal `USBREG` LDO (`3.3 V` USB transceiver signaling) with a **`4.7 µF` ceramic capacitor on `DECUSB` (`B6`)**.
+### 3.1 `1.8 V` Normal Voltage Mode & Decoupling (Nordic Config. 2)
+- **Supply Mode**: `VDD`, `VDDH`, and **`DCCH` (`U1.J1`)** are tied together to **`BUCK1` (`1.8 V`)**, placing `nRF5340-QKAA` in Normal Voltage Mode (`VREGH` bypassed, per `nRF5340` Product Specification Configuration 2, Fig. 258, pp. 803–804).
+- **USB `VBUS` Connection**: Even in `1.8 V` Normal Voltage Mode, `nRF5340 VBUS` (`U1.A5`) connects to regulated `/VBUSOUT` from `nPM1300` with a dedicated local **`4.7 µF` `25 V` X5R `0603` decoupling capacitor (`C34`, `Murata GRM188R61E475KE11D`, LCSC `C90057`)** directly at `U1.A5`. This powers the internal `USBREG` LDO (`3.3 V` USB transceiver signaling) with a **`4.7 µF` `25 V` `0603` ceramic capacitor (`C22`) on `DECUSB` (`U1.B6`)**. (Because `/VBUSOUT` is regulated by `nPM1300` pin 22 rather than raw USB hot-plug, no series `2.2 Ω` resistor is required.)
 - **DC/DC Inductors**: On `nRF5340-QKAA`, **`DCCD` (Ball `B10`, decoupled at `DECD` `A15`)** is `VREGMAIN` and **`DCC` (Ball `A21`, decoupled at `DECR` `A27`)** is `VREGRADIO`. These independent DC/DC buck stages each require a **`10 µH`** `0603` power inductor (`L3 = 10 µH` Murata `LQM18DN100M70L` on `VREGMAIN`/`DCCD` [Ball `B10`], and `L4 = 10 µH` Murata `LQM18DN100M70L` on `VREGRADIO`/`DCC` [Ball `A21`]) per Nordic's `nRF5340` Product Specification reference circuitry.
-- **Decoupling**: One `100 nF` X5R 0402 capacitor within `< 2 mm` of every `VDD` ball, plus `4.7 µF` bulk MLCCs on `VDD`, `DECA`, `DECD`, `DECN`, `DECR`.
+- **Nordic Config. 2 Decoupling Network**:
+  - **`DECRF` (`U1.G31`)**: `C2 = 2.2 nF` `50 V` X7R `0402` (`FH 0402B222K500NT`, LCSC `C1531`) placed tight at `G31`.
+  - **`DECN` (`U1.A23`)**: `C1 = 100 nF` `10 V` X5R `0402` (`Samsung CL05B104KO5NNNC`, LCSC `C1525`).
+  - **`DECD` (`U1.A15`), `DECR` (`U1.A27`), `DECA` (`U1.A13`)**: `C24`, `C25`, `C26 = 1.0 µF` `25 V` X5R `0402` (`Samsung CL05A105KA5NQNC`, LCSC `C52923`).
+  - **Local Buck-Input `VDD_1V8` Decoupling**: `C32 = 1.0 µF` `25 V` `0402` local to `U1.A19` (`VDD`) and `C33 = 1.0 µF` `25 V` `0402` local to `U1.B8` (`VDD`).
+  - **Redistributed `VDD_1V8` Decoupling**: `100 nF` `0402` MLCCs (`C3`, `C5`–`C12`) distributed locally around `U1`'s North, South, East, and West `VDD` banks and adjacent sensors (`U2`, `U3`, `U4`, `U6`, `U7`), paired with `C23` (`4.7 µF` `0603`) `VDD` bulk capacitance.
 
 ### 3.2 Clocks (`+/- 50 ppm` Timestamp Compliance)
 `INTERFACE_CONTRACT.json §units_and_tolerances.timestamp` mandates `<= ±50 ppm` (`<= 0.36 s` drift over 2 hours). Internal `LFRC` (`~500 ppm`) cannot meet this requirement.
@@ -112,7 +118,7 @@ On `nRF5340-QKAA`, serial peripherals share hardware resource IDs and base addre
 3. **`TWIM0` (`400 kHz` Fast Mode, `1.8 V ↔ 3.0 V`, ID 8)**:
    - **Pins**: `P1.02` (`I2C0_SDA`, high-drive `S0D1/E0E1`), `P1.03` (`I2C0_SCL`, `S0D1/E0E1`), `4.7 kΩ` pull-ups to `1.8 V`.
    - **`U6` (`LPS22DFTR`)**: Direct on `1.8 V` side; **`SDO/SA0` (Pin 5) & `CS` (Pin 6) tied to `1.8 V`** -> 7-bit I2C address **`0x5D`** (`0x5C` if `GND`); **`INT_DRDY` (Pin 7) -> `P1.04`** (`BARO_INT`, 25 Hz); **Pin 8 & Pin 9 -> `GND`**.
-   - **`U5` (`MMC5983MA`)**: Behind `U8` (`PCA9306DCUR`) on `3.0 V` side (`4.7 kΩ` pull-ups to `3.0 V`); `SPI_CS` tied to `3.0 V` -> 7-bit I2C address **`0x30`**; `MAG_INT` (`50 Hz`) translated `3.0 V -> 1.8 V` via `U9` (`SN74AXC1T45DRLR`) to `P1.01`.
+   - **`U5` (`MMC5983MA`)**: Behind `U8` (`PCA9306DCUR`) on `3.0 V` side (`4.7 kΩ` pull-ups to `3.0 V`); `SCL` on Pin 1, `SDA` on Pin 16, Pins 5 & 6 `NC`, `SPI_CS` (Pin 4) tied to `3.0 V` -> 7-bit I2C address **`0x30`**; `C17` on Pin 10 (`CAP`) upgraded to `10 µF 10 V` `0603` (`CL10A106KP8NNNC`, LCSC `C19702`); `MAG_INT` (`50 Hz`) translated `3.0 V -> 1.8 V` via `U9` (`SN74AXC1T45DRLR`) to `P1.01`.
 4. **`TWIM1` (Contract) / `TWIM2` (Silicon ID 11, `400 kHz`, `1.8 V`)**:
    - **Pins**: `P0.23` (`I2C2_SDA`, `S0D1`), `P0.24` (`I2C2_SCL`, `S0D1`), `4.7 kΩ` pull-ups to `1.8 V`.
    - **Device**: `U2` (`nPM1300-QEAA-R`, 7-bit address **`0x6B`**, 16-bit register addressing).

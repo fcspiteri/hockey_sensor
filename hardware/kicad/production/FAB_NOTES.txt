@@ -40,8 +40,8 @@ HOCKEY SENSOR REV A — TURNKEY 4-LAYER PCBA FABRICATION & ASSEMBLY NOTES
 ----------------------------
 - Assembly Side:        Single-sided TOP (F.Cu) SMT assembly only. Bottom side (B.Cu) must remain completely flat for LiPo battery stackup.
 - BOM Files:            hockey_sensor_pcba_bom.csv (full) / hockey_sensor_pcba_bom_populated_only.csv (JLCPCB upload; 100% populated parts assigned in-stock LCSC Cxxxxxx PNs)
-- Centroid / CPL Files: hockey_sensor_cpl_pick_and_place.csv (full) / hockey_sensor_cpl_populated_only.csv (JLCPCB upload; units: mm, Top layer, L4=90 deg, L5=270 deg, LD1/LD2=180 deg)
-- Orientation Review:   Visually verify all polarized diodes/LEDs, QFN/BGA ICs (U1, U2, U3, U5, U6, U7, U8, U9, U10), J1, Y1/Y2, and inductors (L4=90 deg, L5=270 deg, LD1/LD2=180 deg) in JLCPCB's 3D PCBA preview before placing the order.
+- Centroid / CPL Files: hockey_sensor_cpl_pick_and_place.csv (full) / hockey_sensor_cpl_populated_only.csv (JLCPCB upload; units: mm, Top layer, L4=90 deg, L5=270 deg, LD1/LD2=0 deg)
+- Orientation Review:   Visually verify all polarized diodes/LEDs, QFN/BGA ICs (U1, U2, U3, U5 [F.SilkS Pin 1 dot at top-left], U6, U7, U8, U9, U10), J1, Y1/Y2, and inductors/LEDs (L4=90 deg, L5=270 deg, LD1/LD2 [0 deg, Pin 1=K, F.SilkS cathode bar on left]) in JLCPCB's 3D PCBA preview before placing the order.
 - Do Not Populate (DNP):
     * U4 (ADXL372BCCZ-RL7 high-g accelerometer — DNP on 0-15g baseline build)
     * C28 (0.8 pF 0402 RF shunt tuning pad — leave unpopulated for initial build)

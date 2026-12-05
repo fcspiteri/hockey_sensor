@@ -228,6 +228,7 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
             "GRM188R61E475KE11D",
             "CL10A106KP8NNNC",
             "CL05A105KA5NQNC",
+            "0402B222K500NT",
             "DMG1024UV-7",
             "LTST-C191KGKT",
             "LTST-C191KRKT",
@@ -255,7 +256,15 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         self.assertEqual(by_ref["D2"]["part_number"], "BAT54WS")
         self.assertEqual(by_ref["R_BTN_1V8_100K"]["qty"], 1)
         self.assertEqual(by_ref["R_BTN_1V8_100K"]["rail_v"], 1.8)
+        self.assertEqual(by_ref["C_DEC_100N"]["qty"], 16)
+        self.assertEqual(by_ref["C_DECRF_2N2"]["qty"], 1)
+        self.assertEqual(by_ref["C_DECRF_2N2"]["part_number"], "0402B222K500NT")
+        self.assertEqual(by_ref["C_DEC_1U0"]["qty"], 5)
+        self.assertEqual(by_ref["C_DEC_1U0"]["part_number"], "CL05A105KA5NQNC")
+        self.assertEqual(by_ref["C_BULK_4U7"]["qty"], 4)
         self.assertEqual(by_ref["C_BUCK_10U"]["qty"], 3)
+        self.assertEqual(by_ref["C_MMC_10U"]["qty"], 1)
+        self.assertEqual(by_ref["C_MMC_10U"]["part_number"], "CL10A106KP8NNNC")
         self.assertEqual(by_ref["C_VBUS"]["part_number"], "GRM188R61E475KE11D")
         self.assertEqual(by_ref["C_VBUS"]["qty"], 1)
         self.assertIn("25V", by_ref["C_VBUS"]["notes"])
@@ -278,7 +287,7 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
 
         ee_non_batt = sum(r["total_mass_g"] for r in self.ee_rows if r["subsystem_key"] != "battery")
         ee_batt = sum(r["total_mass_g"] for r in self.ee_rows if r["subsystem_key"] == "battery")
-        self.assertAlmostEqual(ee_non_batt, 3.825, places=3)
+        self.assertAlmostEqual(ee_non_batt, 3.840, places=3)
         self.assertAlmostEqual(ee_batt, 9.2, places=3)
 
         me_by_scope: dict[str, float] = {}
@@ -289,9 +298,9 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         self.assertAlmostEqual(me_by_scope["pod_battery"], ee_batt, places=3)
         self.assertAlmostEqual(me_by_scope["pod_me"], 11.0, places=3)
         pod_mass = me_by_scope["pod_ee"] + me_by_scope["pod_battery"] + me_by_scope["pod_me"]
-        self.assertAlmostEqual(pod_mass, 24.025, places=3)
+        self.assertAlmostEqual(pod_mass, 24.040, places=3)
         self.assertLessEqual(pod_mass, 28.0)
-        self.assertAlmostEqual(pod_mass + me_by_scope["accessory_strap"], 38.525, places=3)
+        self.assertAlmostEqual(pod_mass + me_by_scope["accessory_strap"], 38.540, places=3)
         self.assertLessEqual(pod_mass + me_by_scope["accessory_strap"], 40.0)
 
     def test_mechanical_envelope_stackup_environmental_and_frame_s(self) -> None:
