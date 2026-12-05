@@ -1061,6 +1061,157 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "HKS:R_0R_0402"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "0R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "HKS:R_0402_1005Metric"
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "0 Ω jumper, 0402, 1/16 W (UNI-ROYAL 0402WGF0000TCE, LCSC C17168)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "0402WGF0000TCE"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "UNI-ROYAL"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C17168"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0R_0402_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_0R_0402_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "HKS:SW_Push_4pad"
 			(pin_numbers
 				(hide yes)
@@ -3867,16 +4018,8 @@
 		(uuid "6e58960a-6c47-50e1-81e5-3ee5f2f7f47e")
 	)
 	(no_connect
-		(at 209.55 80.01)
-		(uuid "75b6da04-5112-51e3-b133-8c7c047063ff")
-	)
-	(no_connect
 		(at 209.55 113.03)
 		(uuid "86ac0936-b50f-5c75-ab8c-0c90e0bf8a3f")
-	)
-	(no_connect
-		(at 209.55 82.55)
-		(uuid "8751e119-edd8-53c3-ac37-f7942fcc1210")
 	)
 	(no_connect
 		(at 260.35 123.19)
@@ -3988,6 +4131,16 @@
 	)
 	(wire
 		(pts
+			(xy 191.77 80.01) (xy 196.85 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20322424-3099-4dc9-806c-b9122f041375")
+	)
+	(wire
+		(pts
 			(xy 35.56 237.49) (xy 35.56 229.87)
 		)
 		(stroke
@@ -4038,6 +4191,16 @@
 	)
 	(wire
 		(pts
+			(xy 181.61 77.47) (xy 209.55 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "371d421a-d4f9-4a2d-aabd-26d608a87cbc")
+	)
+	(wire
+		(pts
 			(xy 260.35 102.87) (xy 290.83 102.87)
 		)
 		(stroke
@@ -4048,6 +4211,16 @@
 	)
 	(wire
 		(pts
+			(xy 204.47 80.01) (xy 209.55 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "391648ae-b3f5-44fe-b62d-ed83b40a8baa")
+	)
+	(wire
+		(pts
 			(xy 195.58 261.62) (xy 195.58 264.16)
 		)
 		(stroke
@@ -4055,16 +4228,6 @@
 			(type default)
 		)
 		(uuid "3a9e9d6f-05a0-5045-bf1c-d13c296312a9")
-	)
-	(wire
-		(pts
-			(xy 209.55 77.47) (xy 204.47 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "442bd7be-cc65-582c-96b2-df4d65f24f12")
 	)
 	(wire
 		(pts
@@ -4248,6 +4411,16 @@
 	)
 	(wire
 		(pts
+			(xy 204.47 82.55) (xy 209.55 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7481159-4f51-4b38-b79d-0e36337c0b54")
+	)
+	(wire
+		(pts
 			(xy 283.21 82.55) (xy 290.83 82.55)
 		)
 		(stroke
@@ -4265,6 +4438,16 @@
 			(type default)
 		)
 		(uuid "be927584-f193-5f46-9c1b-7c9d10414ce5")
+	)
+	(wire
+		(pts
+			(xy 191.77 82.55) (xy 196.85 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c44a2e9c-368c-48c8-aee1-1f73365a1a58")
 	)
 	(wire
 		(pts
@@ -4466,6 +4649,16 @@
 		)
 		(uuid "6f8c738a-4d4d-5636-ba9d-feb451b9d55c")
 	)
+	(label "USB_CC1"
+		(at 191.77 80.01 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8ccce354-116b-4792-af2d-afb7d340b6c6")
+	)
 	(label "USB_CC2"
 		(at 119.38 87.63 0)
 		(effects
@@ -4485,6 +4678,16 @@
 			(justify left bottom)
 		)
 		(uuid "a7500b9a-cbc1-58fc-a06d-783422fb1271")
+	)
+	(label "USB_CC2"
+		(at 191.77 82.55 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b0c1c542-e0d1-4416-b806-20dea18e5e04")
 	)
 	(label "SW1_BUCK1"
 		(at 261.62 82.55 0)
@@ -4754,7 +4957,7 @@
 	)
 	(global_label "VBUSOUT"
 		(shape passive)
-		(at 204.47 77.47 180)
+		(at 181.61 77.47 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4764,7 +4967,7 @@
 		)
 		(uuid "de8ea9cc-acb5-5cf2-bbdd-581ef9af2ad4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 204.47 77.47 0)
+			(at 181.61 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5053,6 +5256,118 @@
 			(project "hockey_sensor"
 				(path "/fd290db6-0518-5217-864c-9fdcdeaec121/595be2c0-deeb-5af9-9f6e-93d70b1d7ade"
 					(reference "#FLG003")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HKS:R_0R_0402")
+		(at 200.66 82.55 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "06921100-1913-4154-992c-58a4f8109fdb")
+		(property "Reference" "R21"
+			(at 205.232 81.534 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 200.406 82.55 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "HKS:R_0402_1005Metric"
+			(at 200.66 84.328 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "0 Ω jumper, 0402, 1/16 W (UNI-ROYAL 0402WGF0000TCE, LCSC C17168)"
+			(at 200.66 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF0000TCE"
+			(at 200.66 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 200.66 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 200.66 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "98fe4f8f-3551-461c-8c45-068bf4578eab")
+		)
+		(pin "1"
+			(uuid "0d88d525-f258-4bcc-9e40-5cf532def293")
+		)
+		(instances
+			(project "hockey_sensor"
+				(path "/fd290db6-0518-5217-864c-9fdcdeaec121/595be2c0-deeb-5af9-9f6e-93d70b1d7ade"
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -8144,6 +8459,118 @@
 			(project "hockey_sensor"
 				(path "/fd290db6-0518-5217-864c-9fdcdeaec121/595be2c0-deeb-5af9-9f6e-93d70b1d7ade"
 					(reference "#PWR020")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "HKS:R_0R_0402")
+		(at 200.66 80.01 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "9a4e374d-658a-43c8-988d-875d25e4b84c")
+		(property "Reference" "R20"
+			(at 205.232 78.994 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 200.406 80.01 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "HKS:R_0402_1005Metric"
+			(at 200.66 81.788 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 200.66 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "0 Ω jumper, 0402, 1/16 W (UNI-ROYAL 0402WGF0000TCE, LCSC C17168)"
+			(at 200.66 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "0402WGF0000TCE"
+			(at 200.66 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 200.66 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 200.66 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3529f666-233e-4354-b42c-dc5a073cf20e")
+		)
+		(pin "1"
+			(uuid "ab297ebe-5fbc-4f28-b0f2-81a6aa25490f")
+		)
+		(instances
+			(project "hockey_sensor"
+				(path "/fd290db6-0518-5217-864c-9fdcdeaec121/595be2c0-deeb-5af9-9f6e-93d70b1d7ade"
+					(reference "R20")
 					(unit 1)
 				)
 			)

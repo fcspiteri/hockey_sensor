@@ -10,6 +10,7 @@ Conventions used on every sheet:
 
 from __future__ import annotations
 
+from .parts import catalog_parts
 from .engine import POWER_NETS, Placed, Sheet, snap
 from .symbols import G
 
@@ -162,6 +163,11 @@ def sheet_power(sh: Sheet, P):
     sh.box(160, 15, 405, 228, "Charger / PMIC  (nPM1300)",
            "BUCK1 = 1.8 V system rail.  BUCK2 = 3.0 V magnetometer + status-LED rail.")
     sh.place("U2", P["nPM1300"], 235, 105)
+    # CC links to the PMIC's own Rd + charger detection. Fitted as built: R3/R4 (fallback, original
+    # behaviour). Swap the DNP flags to R3/R4 to let the nPM1300 detect the charger type instead.
+    for i, r in enumerate(["R20", "R21"]):
+        sh.place(r, catalog_parts()["R_0R_0402"], 190.5, 38.1 + i * 10.16, 90)
+    tag(sh, "CC to PMIC (DNP, see DESIGN_CHANGES.md #5)", 172, 30)
 
     def buck(sw_pin, vout_pin, vset_pin, Lref, Cref, Rref, rail, title):
         sx, sy = sh.pin_xy("U2", sw_pin)

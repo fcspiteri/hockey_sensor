@@ -22,7 +22,7 @@ import tempfile
 from pathlib import Path
 
 from .engine import Design, Project
-from .parts import build_parts
+from .parts import build_parts, catalog_parts
 from .sexpr import Q, dumps, find, get, parse, val
 from .sheets import sheet_mcu, sheet_power, sheet_sensors, sheet_storage_ui
 
@@ -147,8 +147,9 @@ def draw_overview(root, subs):
 def write_library(proj: Project, path: Path):
     lib = ["kicad_symbol_lib", ["version", 20231120], ["generator", Q("kicad_symbol_editor")],
            ["generator_version", Q("8.0")]]
-    for name in sorted(proj.lib):
-        sym = proj.lib[name]
+    syms = {**catalog_parts(), **proj.lib}
+    for name in sorted(syms):
+        sym = syms[name]
         node = list(sym.node)
         node[1] = Q(name)
         lib.append(node)

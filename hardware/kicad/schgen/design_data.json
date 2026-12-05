@@ -109,14 +109,14 @@
   "dnp": false,
   "footprint": "HKS:C_0402_1005Metric",
   "in_bom": true,
-  "manufacturer": "Murata",
-  "mpn": "GRM155R61A104KA01D",
+  "manufacturer": "Samsung",
+  "mpn": "CL05A105KA5NQNC",
   "pins": {
    "1": "VDD_3V0",
    "2": "GND"
   },
-  "value": "100n 10V",
-  "value_legacy": "100nF_10V"
+  "value": "1u 25V",
+  "value_legacy": "1u 25V"
  },
  "C16": {
   "dnp": false,
@@ -133,29 +133,29 @@
  },
  "C17": {
   "dnp": false,
-  "footprint": "HKS:C_0402_1005Metric",
+  "footprint": "HKS:C_0805_2012Metric",
   "in_bom": true,
   "manufacturer": "Murata",
-  "mpn": "GRM155R61A104KA01D",
+  "mpn": "GRM21BR61C226ME44L",
   "pins": {
    "1": "MMC_CAP",
    "2": "GND"
   },
-  "value": "100n 10V",
-  "value_legacy": "100nF_10V"
+  "value": "22u 16V",
+  "value_legacy": "22u 16V"
  },
  "C18": {
   "dnp": false,
   "footprint": "HKS:C_0402_1005Metric",
   "in_bom": true,
-  "manufacturer": "Murata",
-  "mpn": "GRM155R61A104KA01D",
+  "manufacturer": "FH",
+  "mpn": "0402CG101J500NT",
   "pins": {
    "1": "PCA9306_EN",
    "2": "GND"
   },
-  "value": "100n 10V",
-  "value_legacy": "100nF_10V"
+  "value": "100p 50V C0G",
+  "value_legacy": "100p 50V C0G"
  },
  "C19": {
   "dnp": false,
@@ -851,6 +851,32 @@
   "value": "150k 1%",
   "value_legacy": "150k_1%_VSET2"
  },
+ "R20": {
+  "dnp": true,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "UNI-ROYAL",
+  "mpn": "0402WGF0000TCE",
+  "pins": {
+   "1": "USB_CC1",
+   "2": "PMIC_CC1"
+  },
+  "value": "0R",
+  "value_legacy": "0R"
+ },
+ "R21": {
+  "dnp": true,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "UNI-ROYAL",
+  "mpn": "0402WGF0000TCE",
+  "pins": {
+   "1": "USB_CC2",
+   "2": "PMIC_CC2"
+  },
+  "value": "0R",
+  "value_legacy": "0R"
+ },
  "R3": {
   "dnp": false,
   "footprint": "HKS:R_0402_1005Metric",
@@ -1119,8 +1145,8 @@
    "20": "VSYS",
    "21": "VBUS_5V",
    "22": "VBUSOUT",
-   "23": null,
-   "24": null,
+   "23": "PMIC_CC1",
+   "24": "PMIC_CC2",
    "25": null,
    "26": null,
    "27": null,
@@ -1207,12 +1233,12 @@
    "13": "VDD_3V0",
    "14": null,
    "15": "MAG_INT_3V0",
-   "16": null,
+   "16": "I2C0_SDA_3V0",
    "2": "VDD_3V0",
    "3": null,
    "4": "VDD_3V0",
-   "5": "I2C0_SDA_3V0",
-   "6": "GND",
+   "5": null,
+   "6": null,
    "7": null,
    "8": null,
    "9": "GND"

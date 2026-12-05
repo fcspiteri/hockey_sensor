@@ -20,6 +20,41 @@ def _stock(lib, name, new, ref, desc=None, renumber=None, stack=None) -> Symbol:
     return finalize(new, node, ref)
 
 
+def _orderable(base: Symbol, name: str, value: str, footprint: str, mpn: str, manufacturer: str,
+               lcsc: str, description: str) -> Symbol:
+    """A copy of a generic passive symbol with one real, orderable part's fields filled in."""
+    from .sexpr import Q, find
+    from .symbols import _prop
+
+    node = from_kicad("Device", str(base.node[1]), name, base.ref_prefix, description)
+    for p in find(node, "property"):
+        if p[1] == "Value":
+            p[2] = Q(value)
+        elif p[1] == "Footprint":
+            p[2] = Q(footprint)
+    at = len(node) - next(i for i, c in enumerate(reversed(node)) if isinstance(c, list) and c[0] == "property")
+    node[at:at] = [_prop(k, v, 0, 0, hide=True) for k, v in
+                   (("MPN", mpn), ("Manufacturer", manufacturer), ("LCSC", lcsc))]
+    return finalize(name, node, base.ref_prefix)
+
+
+def catalog_parts() -> dict[str, Symbol]:
+    """Orderable parts kept in HKS.kicad_sym even when no sheet uses them yet.
+
+    Place one with Add Symbol (A) and every field is already filled in.
+    """
+    S = build_parts()
+    parts = [
+        _orderable(S["R"], "R_0R_0402", "0R", "HKS:R_0402_1005Metric", "0402WGF0000TCE", "UNI-ROYAL",
+                   "C17168", "0 Ω jumper, 0402, 1/16 W (UNI-ROYAL 0402WGF0000TCE, LCSC C17168)"),
+        _orderable(S["C"], "C_1u_0402", "1u 25V", "HKS:C_0402_1005Metric", "CL05A105KA5NQNC", "Samsung",
+                   "C52923", "1 µF 25 V X5R ±10 %, 0402 (Samsung CL05A105KA5NQNC, LCSC C52923)"),
+        _orderable(S["C"], "C_100p_0402", "100p 50V C0G", "HKS:C_0402_1005Metric", "0402CG101J500NT", "FH",
+                   "C1546", "100 pF 50 V C0G ±5 %, 0402 (FH 0402CG101J500NT, LCSC C1546)"),
+    ]
+    return {p.name: p for p in parts}
+
+
 def build_parts() -> dict[str, Symbol]:
     S: dict[str, Symbol] = {}
 

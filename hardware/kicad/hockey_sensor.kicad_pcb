@@ -4440,7 +4440,7 @@
 		(layer "F.Cu")
 		(uuid "4bca2ac4-76ed-555d-aa76-d4bedae640ec")
 		(at 141.9 98.4)
-		(descr "GRM155R61A104KA01D - 100 nF 0402 local decoupling capacitor (PCA9306_EN)")
+		(descr "GRM1555C1H101JA01D - 100 pF C0G 0402 VREF2/EN filter (PCA9306)")
 		(property "Reference" "C18"
 			(at 0 2.6 0)
 			(layer "F.SilkS")
@@ -4452,7 +4452,7 @@
 				)
 			)
 		)
-		(property "Value" "100n 10V"
+		(property "Value" "100p 50V C0G"
 			(at 0 0.85 0)
 			(layer "F.Fab")
 			(uuid "c5c0ab91-882f-4a6a-ace0-de278a71a89a")
@@ -4485,7 +4485,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A104KA01D"
+		(property "MPN" "GRM1555C1H101JA01D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4694,7 +4694,7 @@
 		(at 141.2 92.2)
 		(descr "GRM155R61A104KA01D - 100 nF 0402 local decoupling capacitor (VDD_3V0)")
 		(property "Reference" "C15"
-			(at 0.3 1.157855 0)
+			(at 0 -0.95 0)
 			(layer "F.SilkS")
 			(uuid "fcc54449-191a-4090-a817-4df03228dcbc")
 			(effects
@@ -9684,13 +9684,13 @@
 			)
 		)
 	)
-	(footprint "HKS:C_0402_1005Metric"
+	(footprint "HKS:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "bec10eba-0736-5d61-9bfe-b8cd7df20c4a")
-		(at 141.9 94.8)
-		(descr "GRM155R61A104KA01D - 100 nF 0402 local decoupling capacitor (MMC_CAP)")
+		(at 142.95 93.85 90)
+		(descr "GRM21BR61C226ME44L - 22 uF 16V X5R 0805 MMC5983MA CAP reservoir (>=10 uF effective at 3 V)")
 		(property "Reference" "C17"
-			(at -1.3 -3.79337 0)
+			(at 0 -1.65 90)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "ef5e4d4a-cb0b-4d88-af8f-26b42a5967ec")
@@ -9701,8 +9701,8 @@
 				)
 			)
 		)
-		(property "Value" "100n 10V"
-			(at 0 0.85 0)
+		(property "Value" "22u 16V"
+			(at 0 1.65 90)
 			(layer "F.Fab")
 			(uuid "e820c9a5-447e-4803-90c8-438227675aac")
 			(effects
@@ -9734,7 +9734,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R61A104KA01D"
+		(property "MPN" "GRM21BR61C226ME44L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9761,8 +9761,8 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_rect
-			(start -0.65 -0.4)
-			(end 0.65 0.4)
+			(start -1.7 -0.98)
+			(end 1.7 0.98)
 			(stroke
 				(width 0.05)
 				(type default)
@@ -9772,8 +9772,8 @@
 			(uuid "b989f205-4399-5dd6-9442-7571a7b1eb59")
 		)
 		(fp_rect
-			(start -0.5 -0.25)
-			(end 0.5 0.25)
+			(start -1 -0.625)
+			(end 1 0.625)
 			(stroke
 				(width 0.1)
 				(type default)
@@ -9783,23 +9783,23 @@
 			(uuid "650c0a9c-a8d6-54e5-887c-8609817be3dd")
 		)
 		(pad "1" smd roundrect
-			(at -0.45 0)
-			(size 0.5 0.5)
+			(at -0.95 0 90)
+			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "/Sensors/MMC_CAP")
 			(uuid "50ecfd50-7c86-5116-a1ae-3e8d2fed51c0")
 		)
 		(pad "2" smd roundrect
-			(at 0.45 0)
-			(size 0.5 0.5)
+			(at 0.95 0 90)
+			(size 1 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
 			(net "GND")
 			(uuid "9b92396c-b775-5cc9-9ac0-1dedcd776fe3")
 		)
 		(embedded_fonts no)
-		(model "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+		(model "/Applications/KiCad/KiCad.app/Contents/SharedSupport/3dmodels/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13038,6 +13038,46 @@
 		(net "I2C0_SDA_1V8_P1.02")
 		(uuid "fb396e22-2535-4a04-a50d-849608d42db7")
 	)
+	(segment
+		(start 140.3 95.35)
+		(end 140.9 94.75)
+		(width 0.13)
+		(layer "B.Cu")
+		(net "/Sensors/MMC_CAP")
+		(uuid "faded5bb-6909-4385-b2e5-fe74288b319f")
+	)
+	(segment
+		(start 140.9 94.75)
+		(end 141.55 94.75)
+		(width 0.13)
+		(layer "B.Cu")
+		(net "/Sensors/MMC_CAP")
+		(uuid "5ac94b2e-5539-4554-a44e-599e24285732")
+	)
+	(via
+		(at 141.55 94.75)
+		(size 0.45)
+		(drill 0.3)
+		(layers "F.Cu" "B.Cu")
+		(net "/Sensors/MMC_CAP")
+		(uuid "d45e572a-5e94-45e0-ae74-20b8c5d000c3")
+	)
+	(segment
+		(start 141.55 94.75)
+		(end 142.95 94.75)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "/Sensors/MMC_CAP")
+		(uuid "14a786bc-05cd-46d2-8818-340cd2386dbc")
+	)
+	(segment
+		(start 141.79 92.73)
+		(end 142.95 92.73)
+		(width 0.2)
+		(layer "F.Cu")
+		(net "GND")
+		(uuid "ce4438b2-688d-4e65-a0ac-5a0170d45b5d")
+	)
 	(via
 		(at 131.25 94.6)
 		(size 0.45)
@@ -15631,14 +15671,6 @@
 		(uuid "70d36bf8-06eb-4fe6-90e6-ba65fdeaf0d9")
 	)
 	(segment
-		(start 142.35 94.8)
-		(end 142.95 94.8)
-		(width 0.15)
-		(layer "F.Cu")
-		(net "GND")
-		(uuid "71e73259-acf5-4f94-90d7-f089c58be94e")
-	)
-	(segment
 		(start 129.5 105.65)
 		(end 129.5 106.25)
 		(width 0.15)
@@ -16573,14 +16605,6 @@
 		(layers "F.Cu" "B.Cu")
 		(net "GND")
 		(uuid "b0aa08dc-1dfb-4df2-ba52-2f78828f0e89")
-	)
-	(via
-		(at 142.95 94.8)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "GND")
-		(uuid "b11f9560-256e-45e9-a3ac-65bc0b22777e")
 	)
 	(via
 		(at 122 99.8)
@@ -24535,28 +24559,12 @@
 		(uuid "c3b66409-0a52-4313-acf0-c379062f9c5f")
 	)
 	(segment
-		(start 140.95 94.45)
-		(end 141.3 94.8)
-		(width 0.13)
-		(layer "F.Cu")
-		(net "/Sensors/MMC_CAP")
-		(uuid "3a4b2c58-fb43-448c-b39c-26800f983b63")
-	)
-	(segment
 		(start 140.2 95.45)
 		(end 140.3 95.35)
 		(width 0.13)
 		(layer "F.Cu")
 		(net "/Sensors/MMC_CAP")
 		(uuid "49aa6b80-4413-4146-ab12-27136d9a9e5e")
-	)
-	(segment
-		(start 141.3 94.8)
-		(end 141.45 94.8)
-		(width 0.13)
-		(layer "F.Cu")
-		(net "/Sensors/MMC_CAP")
-		(uuid "545480f0-acaa-4f4c-9c66-283f23231daf")
 	)
 	(segment
 		(start 139.75 95.45)
@@ -24567,36 +24575,12 @@
 		(uuid "d9f1909c-a0bc-4b6a-a759-c4d701f8246c")
 	)
 	(via
-		(at 140.95 94.45)
-		(size 0.45)
-		(drill 0.3)
-		(layers "F.Cu" "B.Cu")
-		(net "/Sensors/MMC_CAP")
-		(uuid "5e48ef5d-160a-4b94-82fb-17d7c3718f56")
-	)
-	(via
 		(at 140.3 95.35)
 		(size 0.45)
 		(drill 0.3)
 		(layers "F.Cu" "B.Cu")
 		(net "/Sensors/MMC_CAP")
 		(uuid "60d01c0b-e772-4cf5-9567-49e51584ffe8")
-	)
-	(segment
-		(start 140.3 95.35)
-		(end 140.3 95.1)
-		(width 0.13)
-		(layer "B.Cu")
-		(net "/Sensors/MMC_CAP")
-		(uuid "47d87086-c874-4f26-b404-427c754f24f3")
-	)
-	(segment
-		(start 140.3 95.1)
-		(end 140.95 94.45)
-		(width 0.13)
-		(layer "B.Cu")
-		(net "/Sensors/MMC_CAP")
-		(uuid "a4800f4a-5331-41a4-85ec-148f5adce0de")
 	)
 	(segment
 		(start 135.64 95.7)
