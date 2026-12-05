@@ -19,6 +19,9 @@ firmware/build/
 *-backups/
 fp-info-cache
 .history/
+*-bak
+_autosave-*
+\#auto_saved_files\#
 
 # Large local third-party autorouter binary (62 MB)
 freerouting.jar

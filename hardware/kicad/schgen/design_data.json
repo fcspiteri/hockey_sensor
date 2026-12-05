@@ -1,0 +1,1328 @@
+{
+ "A1": {
+  "dnp": false,
+  "footprint": "HKS:Johanson_2450AT18B100",
+  "in_bom": true,
+  "manufacturer": "Walsin",
+  "mpn": "RFANT3216120A5T",
+  "pins": {
+   "1": "RF_ANT_FEED",
+   "2": null,
+   "3": null
+  },
+  "value": "RFANT3216120A5T",
+  "value_legacy": "RFANT3216120A5T"
+ },
+ "BT1": {
+  "dnp": true,
+  "footprint": "HKS:Battery_Pads_3Pin_VBAT_NTC_GND",
+  "in_bom": false,
+  "manufacturer": "Generic-LiPo",
+  "mpn": "502535-450mAh-LiPo",
+  "pins": {
+   "1": "VBAT",
+   "2": "PMIC_NTC",
+   "3": "GND"
+  },
+  "value": "LiPo 450mAh",
+  "value_legacy": "502535-450mAh-LiPo-Pads"
+ },
+ "C1": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "DECN",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C10": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C11": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C12": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C13": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C14": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "ADXL_BYP",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C15": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_3V0",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C16": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_3V0",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C17": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "MMC_CAP",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C18": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "PCA9306_EN",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C19": {
+  "dnp": false,
+  "footprint": "HKS:C_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM188R61E475KE11D",
+  "pins": {
+   "1": "VBUS_5V",
+   "2": "GND"
+  },
+  "value": "4.7u 25V",
+  "value_legacy": "4.7uF_25V_VBUS"
+ },
+ "C2": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "DECRF",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C20": {
+  "dnp": false,
+  "footprint": "HKS:C_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Samsung",
+  "mpn": "CL10A106KP8NNNC",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "10u 10V",
+  "value_legacy": "10uF_10V_BUCK1"
+ },
+ "C21": {
+  "dnp": false,
+  "footprint": "HKS:C_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Samsung",
+  "mpn": "CL10A106KP8NNNC",
+  "pins": {
+   "1": "VDD_3V0",
+   "2": "GND"
+  },
+  "value": "10u 10V",
+  "value_legacy": "10uF_10V_BUCK2"
+ },
+ "C22": {
+  "dnp": false,
+  "footprint": "HKS:C_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM188R61E475KE11D",
+  "pins": {
+   "1": "DECUSB",
+   "2": "GND"
+  },
+  "value": "4.7u 25V",
+  "value_legacy": "4.7uF_25V_DECUSB"
+ },
+ "C23": {
+  "dnp": false,
+  "footprint": "HKS:C_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM188R61E475KE11D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "4.7u 25V",
+  "value_legacy": "4.7uF_25V_VDD"
+ },
+ "C24": {
+  "dnp": false,
+  "footprint": "HKS:C_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM188R61E475KE11D",
+  "pins": {
+   "1": "DECD",
+   "2": "GND"
+  },
+  "value": "4.7u 25V",
+  "value_legacy": "4.7uF_25V_DECD"
+ },
+ "C25": {
+  "dnp": false,
+  "footprint": "HKS:C_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM188R61E475KE11D",
+  "pins": {
+   "1": "DECR",
+   "2": "GND"
+  },
+  "value": "4.7u 25V",
+  "value_legacy": "4.7uF_25V_DECR"
+ },
+ "C26": {
+  "dnp": false,
+  "footprint": "HKS:C_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM188R61E475KE11D",
+  "pins": {
+   "1": "DECA",
+   "2": "GND"
+  },
+  "value": "4.7u 25V",
+  "value_legacy": "4.7uF_25V_DECA"
+ },
+ "C27": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GJM1555C1H1R2WB01D",
+  "pins": {
+   "1": "RF_ANT_OUT",
+   "2": "RF_MATCH_MID"
+  },
+  "value": "1.2p",
+  "value_legacy": "1.2pF_C_RF1"
+ },
+ "C28": {
+  "dnp": true,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": false,
+  "manufacturer": "Murata",
+  "mpn": "GJM1555C1HR80WB01D",
+  "pins": {
+   "1": "GND",
+   "2": "RF_ANT_OUT"
+  },
+  "value": "0.8p",
+  "value_legacy": "0.8pF_C_RF_SHUNT_DNI"
+ },
+ "C29": {
+  "dnp": false,
+  "footprint": "HKS:C_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Samsung",
+  "mpn": "CL10A106KP8NNNC",
+  "pins": {
+   "1": "VSYS",
+   "2": "GND"
+  },
+  "value": "10u 10V",
+  "value_legacy": "10uF_10V_VSYS"
+ },
+ "C3": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C30": {
+  "dnp": false,
+  "footprint": "HKS:C_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM188R61E475KE11D",
+  "pins": {
+   "1": "VBAT",
+   "2": "GND"
+  },
+  "value": "4.7u 25V",
+  "value_legacy": "4.7uF_25V_VBAT"
+ },
+ "C31": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Samsung",
+  "mpn": "CL05A105KA5NQNC",
+  "pins": {
+   "1": "VBUSOUT",
+   "2": "GND"
+  },
+  "value": "1u 25V",
+  "value_legacy": "1uF_25V_VBUSOUT"
+ },
+ "C4": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C5": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C6": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C7": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C8": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "C9": {
+  "dnp": false,
+  "footprint": "HKS:C_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND"
+  },
+  "value": "100n 10V",
+  "value_legacy": "100nF_10V"
+ },
+ "D1": {
+  "dnp": false,
+  "footprint": "HKS:D_SOD-523",
+  "in_bom": true,
+  "manufacturer": "onsemi",
+  "mpn": "ESD5Z5.0T1G",
+  "pins": {
+   "1": "VBUS_5V",
+   "2": "GND"
+  },
+  "value": "ESD5Z5.0T1G",
+  "value_legacy": "ESD5Z5.0T1G"
+ },
+ "D2": {
+  "dnp": false,
+  "footprint": "HKS:D_SOD-323",
+  "in_bom": true,
+  "manufacturer": "Diodes Incorporated",
+  "mpn": "BAT54WS",
+  "pins": {
+   "1": "PMIC_SHPHLD",
+   "2": "BTN_USER_N_P1.06"
+  },
+  "value": "BAT54WS",
+  "value_legacy": "BAT54WS"
+ },
+ "FID1": {
+  "dnp": true,
+  "footprint": "HKS:Fiducial_1mm_Mask2mm",
+  "in_bom": false,
+  "manufacturer": "HKS",
+  "mpn": "FIDUCIAL_1MM",
+  "pins": {},
+  "value": "Fiducial",
+  "value_legacy": "Fiducial_1mm"
+ },
+ "FID2": {
+  "dnp": true,
+  "footprint": "HKS:Fiducial_1mm_Mask2mm",
+  "in_bom": false,
+  "manufacturer": "HKS",
+  "mpn": "FIDUCIAL_1MM",
+  "pins": {},
+  "value": "Fiducial",
+  "value_legacy": "Fiducial_1mm"
+ },
+ "FID3": {
+  "dnp": true,
+  "footprint": "HKS:Fiducial_1mm_Mask2mm",
+  "in_bom": false,
+  "manufacturer": "HKS",
+  "mpn": "FIDUCIAL_1MM",
+  "pins": {},
+  "value": "Fiducial",
+  "value_legacy": "Fiducial_1mm"
+ },
+ "J1": {
+  "dnp": false,
+  "footprint": "HKS:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+  "in_bom": true,
+  "manufacturer": "Korean Hroparts Elec",
+  "mpn": "TYPE-C-31-M-12",
+  "pins": {
+   "A1": "GND",
+   "A4": "VBUS_5V",
+   "A5": "USB_CC1",
+   "A6": "USB_D_P",
+   "A7": "USB_D_N",
+   "A8": null,
+   "B1": "GND",
+   "B4": "VBUS_5V",
+   "B5": "USB_CC2",
+   "B6": "USB_D_P",
+   "B7": "USB_D_N",
+   "B8": null,
+   "S1": "GND",
+   "S2": "GND",
+   "S3": "GND",
+   "S4": "GND"
+  },
+  "value": "TYPE-C-31-M-12",
+  "value_legacy": "TYPE-C-31-M-12"
+ },
+ "J2": {
+  "dnp": true,
+  "footprint": "HKS:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical",
+  "in_bom": false,
+  "manufacturer": "Tag-Connect",
+  "mpn": "TC2050-IDC-NL",
+  "pins": {
+   "1": "VDD_1V8",
+   "10": "NRESET",
+   "2": "SWDIO",
+   "3": "GND",
+   "4": "SWDCLK",
+   "5": "GND",
+   "6": null,
+   "7": null,
+   "8": null,
+   "9": "GND"
+  },
+  "value": "TC2050-IDC-NL",
+  "value_legacy": "TC2050-IDC-NL"
+ },
+ "L1": {
+  "dnp": false,
+  "footprint": "HKS:L_2016_2016Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "DFE201610E-2R2M",
+  "pins": {
+   "1": "SW1_BUCK1",
+   "2": "VDD_1V8"
+  },
+  "value": "2.2u",
+  "value_legacy": "2.2uH_DFE201610E-2R2M"
+ },
+ "L2": {
+  "dnp": false,
+  "footprint": "HKS:L_2016_2016Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "DFE201610E-2R2M",
+  "pins": {
+   "1": "SW2_BUCK2",
+   "2": "VDD_3V0"
+  },
+  "value": "2.2u",
+  "value_legacy": "2.2uH_DFE201610E-2R2M"
+ },
+ "L3": {
+  "dnp": false,
+  "footprint": "HKS:L_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "LQM18DN100M70L",
+  "pins": {
+   "1": "NRF_DCCD",
+   "2": "DECD"
+  },
+  "value": "10u",
+  "value_legacy": "10uH_LQM18DN100M70L"
+ },
+ "L4": {
+  "dnp": false,
+  "footprint": "HKS:L_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "LQM18DN100M70L",
+  "pins": {
+   "1": "NRF_DCC",
+   "2": "DECR"
+  },
+  "value": "10u",
+  "value_legacy": "10uH_LQM18DN100M70L"
+ },
+ "L5": {
+  "dnp": false,
+  "footprint": "HKS:L_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "LQW15AN2N7C00D",
+  "pins": {
+   "1": "RF_MATCH_MID",
+   "2": "GND"
+  },
+  "value": "2.7n",
+  "value_legacy": "2.7nH_LQW15AN2N7C00D"
+ },
+ "L6": {
+  "dnp": false,
+  "footprint": "HKS:L_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Murata",
+  "mpn": "LQW15AN3N3C00D",
+  "pins": {
+   "1": "RF_MATCH_MID",
+   "2": "RF_ANT_FEED"
+  },
+  "value": "3.3n",
+  "value_legacy": "3.3nH_LQW15AN3N3C00D"
+ },
+ "LD1": {
+  "dnp": false,
+  "footprint": "HKS:LED_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Lite-On",
+  "mpn": "LTST-C191KGKT",
+  "pins": {
+   "1": "LED_G_ANODE",
+   "2": "LED_G_CATHODE"
+  },
+  "value": "LTST-C191KGKT",
+  "value_legacy": "LTST-C191KGKT"
+ },
+ "LD2": {
+  "dnp": false,
+  "footprint": "HKS:LED_0603_1608Metric",
+  "in_bom": true,
+  "manufacturer": "Lite-On",
+  "mpn": "LTST-C191KRKT",
+  "pins": {
+   "1": "LED_R_ANODE",
+   "2": "LED_R_CATHODE"
+  },
+  "value": "LTST-C191KRKT",
+  "value_legacy": "LTST-C191KRKT"
+ },
+ "MH1": {
+  "dnp": true,
+  "footprint": "HKS:MountingHole_1.5mm_M1.4",
+  "in_bom": false,
+  "manufacturer": "HKS",
+  "mpn": "M1.4_Boss_NPTH",
+  "pins": {},
+  "value": "M1.4",
+  "value_legacy": "M1.4_Boss"
+ },
+ "MH2": {
+  "dnp": true,
+  "footprint": "HKS:MountingHole_1.5mm_M1.4",
+  "in_bom": false,
+  "manufacturer": "HKS",
+  "mpn": "M1.4_Boss_NPTH",
+  "pins": {},
+  "value": "M1.4",
+  "value_legacy": "M1.4_Boss"
+ },
+ "MH3": {
+  "dnp": true,
+  "footprint": "HKS:MountingHole_1.5mm_M1.4",
+  "in_bom": false,
+  "manufacturer": "HKS",
+  "mpn": "M1.4_Boss_NPTH",
+  "pins": {},
+  "value": "M1.4",
+  "value_legacy": "M1.4_Boss"
+ },
+ "MH4": {
+  "dnp": true,
+  "footprint": "HKS:MountingHole_1.5mm_M1.4",
+  "in_bom": false,
+  "manufacturer": "HKS",
+  "mpn": "M1.4_Boss_NPTH",
+  "pins": {},
+  "value": "M1.4",
+  "value_legacy": "M1.4_Boss"
+ },
+ "Q1": {
+  "dnp": false,
+  "footprint": "HKS:SOT-563",
+  "in_bom": true,
+  "manufacturer": "Diodes Incorporated",
+  "mpn": "DMG1024UV-7",
+  "pins": {
+   "1": "GND",
+   "2": "LED_G_GATE_P1.07",
+   "3": "LED_R_CATHODE",
+   "4": "GND",
+   "5": "LED_R_GATE_P1.08",
+   "6": "LED_G_CATHODE"
+  },
+  "value": "DMG1024UV-7",
+  "value_legacy": "DMG1024UV-7"
+ },
+ "R1": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2RKF4702X",
+  "pins": {
+   "1": "PMIC_VSET1",
+   "2": "GND"
+  },
+  "value": "47k 1%",
+  "value_legacy": "47k_1%_VSET1"
+ },
+ "R10": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ103X",
+  "pins": {
+   "1": "SPI1_CS_HIGHG_N_P0.22",
+   "2": "VDD_1V8"
+  },
+  "value": "10k",
+  "value_legacy": "10k_CS_HIGHG"
+ },
+ "R11": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ103X",
+  "pins": {
+   "1": "QSPI_CS_N_P0.18",
+   "2": "VDD_1V8"
+  },
+  "value": "10k",
+  "value_legacy": "10k_CS_FLASH"
+ },
+ "R12": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ104X",
+  "pins": {
+   "1": "LED_G_GATE_P1.07",
+   "2": "GND"
+  },
+  "value": "100k",
+  "value_legacy": "100k_GATE_G"
+ },
+ "R13": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ104X",
+  "pins": {
+   "1": "LED_R_GATE_P1.08",
+   "2": "GND"
+  },
+  "value": "100k",
+  "value_legacy": "100k_GATE_R"
+ },
+ "R14": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ104X",
+  "pins": {
+   "1": "BTN_USER_N_P1.06",
+   "2": "VDD_1V8"
+  },
+  "value": "100k",
+  "value_legacy": "100k_BTN_PU"
+ },
+ "R15": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ472X",
+  "pins": {
+   "1": "I2C0_SDA_3V0",
+   "2": "VDD_3V0"
+  },
+  "value": "4.7k",
+  "value_legacy": "4.7k_3V0_SDA"
+ },
+ "R16": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ472X",
+  "pins": {
+   "1": "I2C0_SCL_3V0",
+   "2": "VDD_3V0"
+  },
+  "value": "4.7k",
+  "value_legacy": "4.7k_3V0_SCL"
+ },
+ "R17": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ204X",
+  "pins": {
+   "1": "PCA9306_EN",
+   "2": "VDD_3V0"
+  },
+  "value": "200k",
+  "value_legacy": "200k_PCA_EN"
+ },
+ "R18": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ102X",
+  "pins": {
+   "1": "VDD_3V0",
+   "2": "LED_G_ANODE"
+  },
+  "value": "1k",
+  "value_legacy": "1k_LED_G"
+ },
+ "R19": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ102X",
+  "pins": {
+   "1": "VDD_3V0",
+   "2": "LED_R_ANODE"
+  },
+  "value": "1k",
+  "value_legacy": "1k_LED_R"
+ },
+ "R2": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2RKF1503X",
+  "pins": {
+   "1": "PMIC_VSET2",
+   "2": "GND"
+  },
+  "value": "150k 1%",
+  "value_legacy": "150k_1%_VSET2"
+ },
+ "R3": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2RKF5101X",
+  "pins": {
+   "1": "USB_CC1",
+   "2": "GND"
+  },
+  "value": "5.1k 1%",
+  "value_legacy": "5.1k_1%_CC1"
+ },
+ "R4": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2RKF5101X",
+  "pins": {
+   "1": "USB_CC2",
+   "2": "GND"
+  },
+  "value": "5.1k 1%",
+  "value_legacy": "5.1k_1%_CC2"
+ },
+ "R5": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ472X",
+  "pins": {
+   "1": "I2C0_SDA_1V8_P1.02",
+   "2": "VDD_1V8"
+  },
+  "value": "4.7k",
+  "value_legacy": "4.7k_I2C0_SDA"
+ },
+ "R6": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ472X",
+  "pins": {
+   "1": "I2C0_SCL_1V8_P1.03",
+   "2": "VDD_1V8"
+  },
+  "value": "4.7k",
+  "value_legacy": "4.7k_I2C0_SCL"
+ },
+ "R7": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ472X",
+  "pins": {
+   "1": "I2C2_PMIC_SDA_P0.23",
+   "2": "VDD_1V8"
+  },
+  "value": "4.7k",
+  "value_legacy": "4.7k_I2C2_SDA"
+ },
+ "R8": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ472X",
+  "pins": {
+   "1": "I2C2_PMIC_SCL_P0.24",
+   "2": "VDD_1V8"
+  },
+  "value": "4.7k",
+  "value_legacy": "4.7k_I2C2_SCL"
+ },
+ "R9": {
+  "dnp": false,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": true,
+  "manufacturer": "Panasonic",
+  "mpn": "ERJ-2GEJ103X",
+  "pins": {
+   "1": "SPI4_CS_IMU_N_P0.11",
+   "2": "VDD_1V8"
+  },
+  "value": "10k",
+  "value_legacy": "10k_CS_IMU"
+ },
+ "RT1": {
+  "dnp": true,
+  "footprint": "HKS:R_0402_1005Metric",
+  "in_bom": false,
+  "manufacturer": "Murata",
+  "mpn": "NCU15XH103F60RC",
+  "pins": {
+   "1": "PMIC_NTC",
+   "2": "GND"
+  },
+  "value": "10k NTC",
+  "value_legacy": "10k_NTC_DNI"
+ },
+ "SW1": {
+  "dnp": false,
+  "footprint": "HKS:SW_SPST_EVPAW",
+  "in_bom": true,
+  "manufacturer": "Alps Alpine",
+  "mpn": "SKRPABE010",
+  "pins": {
+   "1": "PMIC_SHPHLD",
+   "2": "PMIC_SHPHLD",
+   "3": "GND",
+   "4": "GND"
+  },
+  "value": "SKRPABE010",
+  "value_legacy": "SKRPABE010"
+ },
+ "U1": {
+  "dnp": false,
+  "footprint": "HKS:Nordic_AQFN-94-1EP_7x7mm_P0.4mm",
+  "in_bom": true,
+  "manufacturer": "Nordic Semiconductor",
+  "mpn": "nRF5340-QKAA-R7",
+  "pins": {
+   "A13": "DECA",
+   "A15": "DECD",
+   "A17": null,
+   "A19": "VDD_1V8",
+   "A21": "NRF_DCC",
+   "A23": "DECN",
+   "A25": "GND",
+   "A27": "DECR",
+   "A5": "VBUSOUT",
+   "AA1": null,
+   "AA31": "SWDIO",
+   "AB2": "ADXL_INT1_P0.06",
+   "AC1": "VDD_1V8",
+   "AC31": "NRESET",
+   "AD2": "ADXL_INT2_P0.07",
+   "AE1": "I2C0_SDA_1V8_P1.02",
+   "AE31": null,
+   "AF2": "I2C0_SCL_1V8_P1.03",
+   "AG1": "VDD_1V8",
+   "AG31": "GND",
+   "AH2": "SPI4_SCK_P0.08",
+   "AJ1": "SPI4_MOSI_P0.09",
+   "AJ31": "VDD_1V8",
+   "AK10": "QSPI_IO2_WP_P0.15",
+   "AK12": "QSPI_SCK_P0.17",
+   "AK14": "QSPI_CS_N_P0.18",
+   "AK16": "SPI1_MOSI_P0.20",
+   "AK18": "SPI1_CS_HIGHG_N_P0.22",
+   "AK2": "SPI4_MISO_P0.10",
+   "AK20": "I2C2_PMIC_SDA_P0.23",
+   "AK22": "PMIC_INT_P1.05",
+   "AK24": "LED_G_GATE_P1.07",
+   "AK26": null,
+   "AK28": null,
+   "AK30": null,
+   "AK4": "SPI4_CS_IMU_N_P0.11",
+   "AK6": null,
+   "AK8": "QSPI_IO1_MISO_P0.14",
+   "AL11": "VDD_1V8",
+   "AL13": "SPI1_SCK_P0.19",
+   "AL15": "SPI1_MISO_P0.21",
+   "AL17": "VDD_1V8",
+   "AL19": "BARO_INT_P1.04",
+   "AL21": "BTN_USER_N_P1.06",
+   "AL23": "LED_R_GATE_P1.08",
+   "AL25": "VDD_1V8",
+   "AL27": "I2C2_PMIC_SCL_P0.24",
+   "AL29": null,
+   "AL3": "VDD_1V8",
+   "AL5": "QSPI_IO0_MOSI_P0.13",
+   "AL7": "VDD_1V8",
+   "AL9": "QSPI_IO3_HOLD_P0.16",
+   "B10": "NRF_DCCD",
+   "B12": "GND",
+   "B14": null,
+   "B16": null,
+   "B18": null,
+   "B2": "USB_D_P",
+   "B20": null,
+   "B22": null,
+   "B24": null,
+   "B26": "GND",
+   "B28": "VDD_1V8",
+   "B30": "HFXO_XC2",
+   "B4": "USB_D_N",
+   "B6": "DECUSB",
+   "B8": "VDD_1V8",
+   "C1": "VDD_1V8",
+   "C31": "HFXO_XC1",
+   "D2": "GND",
+   "E1": "VDD_1V8",
+   "E31": "VDD_1V8",
+   "EP": "GND",
+   "F2": "GND",
+   "G1": "GND",
+   "G31": "DECRF",
+   "H2": "GND",
+   "J1": null,
+   "J31": "GND",
+   "K2": "GND",
+   "L1": "VDD_1V8",
+   "L31": "RF_ANT_OUT",
+   "M2": null,
+   "N1": "LFXO_XL1_P0.00",
+   "N31": "VDD_1V8",
+   "P2": "MAG_INT_1V8_P1.01",
+   "R1": "LFXO_XL2_P0.01",
+   "R31": null,
+   "T2": "GND",
+   "U1": "VDD_1V8",
+   "U31": null,
+   "V2": "IMU_INT1_P0.04",
+   "W1": null,
+   "W31": "SWDCLK",
+   "Y2": "IMU_INT2_P0.05"
+  },
+  "value": "nRF5340-QKAA",
+  "value_legacy": "nRF5340-QKAA"
+ },
+ "U10": {
+  "dnp": false,
+  "footprint": "HKS:USON-10_2.5x1.0mm_P0.5mm",
+  "in_bom": true,
+  "manufacturer": "Texas Instruments",
+  "mpn": "TPD4E05U06DQAR",
+  "pins": {
+   "1": "USB_D_P",
+   "10": "USB_D_P",
+   "2": "USB_D_N",
+   "3": "GND",
+   "4": "USB_CC1",
+   "5": "USB_CC2",
+   "6": "USB_CC2",
+   "7": "USB_CC1",
+   "8": "GND",
+   "9": "USB_D_N"
+  },
+  "value": "TPD4E05U06DQAR",
+  "value_legacy": "TPD4E05U06DQAR"
+ },
+ "U2": {
+  "dnp": false,
+  "footprint": "HKS:QFN-32-1EP_5x5mm_P0.5mm",
+  "in_bom": true,
+  "manufacturer": "Nordic Semiconductor",
+  "mpn": "nPM1300-QEAA-R",
+  "pins": {
+   "1": "VDD_1V8",
+   "10": null,
+   "11": null,
+   "12": "VDD_1V8",
+   "13": "I2C2_PMIC_SDA_P0.23",
+   "14": "I2C2_PMIC_SCL_P0.24",
+   "15": "PMIC_SHPHLD",
+   "16": "PMIC_VSET2",
+   "17": "PMIC_VSET1",
+   "18": "PMIC_NTC",
+   "19": "VBAT",
+   "2": "GND",
+   "20": "VSYS",
+   "21": "VBUS_5V",
+   "22": "VBUSOUT",
+   "23": null,
+   "24": null,
+   "25": null,
+   "26": null,
+   "27": null,
+   "28": null,
+   "29": null,
+   "3": "SW1_BUCK1",
+   "30": null,
+   "31": null,
+   "32": "VDD_3V0",
+   "4": "VSYS",
+   "5": "SW2_BUCK2",
+   "6": "GND",
+   "7": "PMIC_INT_P1.05",
+   "8": null,
+   "9": null,
+   "EP": "GND"
+  },
+  "value": "nPM1300-QEAA-R",
+  "value_legacy": "nPM1300-QEAA-R"
+ },
+ "U3": {
+  "dnp": false,
+  "footprint": "HKS:LGA-14_2.5x3.0mm_P0.5mm",
+  "in_bom": true,
+  "manufacturer": "STMicroelectronics",
+  "mpn": "LSM6DSOXTR",
+  "pins": {
+   "1": "SPI4_MISO_P0.10",
+   "10": null,
+   "11": null,
+   "12": "SPI4_CS_IMU_N_P0.11",
+   "13": "SPI4_SCK_P0.08",
+   "14": "SPI4_MOSI_P0.09",
+   "2": "VDD_1V8",
+   "3": "VDD_1V8",
+   "4": "IMU_INT1_P0.04",
+   "5": "VDD_1V8",
+   "6": "GND",
+   "7": "GND",
+   "8": "VDD_1V8",
+   "9": "IMU_INT2_P0.05"
+  },
+  "value": "LSM6DSOXTR",
+  "value_legacy": "LSM6DSOXTR"
+ },
+ "U4": {
+  "dnp": true,
+  "footprint": "HKS:LGA-16_3.0x3.25mm_P0.5mm",
+  "in_bom": false,
+  "manufacturer": "Analog Devices",
+  "mpn": "ADXL372BCCZ-RL7",
+  "pins": {
+   "1": "VDD_1V8",
+   "10": null,
+   "11": "ADXL_INT1_P0.06",
+   "12": "GND",
+   "13": "GND",
+   "14": "VDD_1V8",
+   "15": "GND",
+   "16": "VDD_1V8",
+   "2": "ADXL_BYP",
+   "3": null,
+   "4": "SPI1_SCK_P0.19",
+   "5": "GND",
+   "6": "SPI1_MOSI_P0.20",
+   "7": "SPI1_MISO_P0.21",
+   "8": "SPI1_CS_HIGHG_N_P0.22",
+   "9": "ADXL_INT2_P0.07"
+  },
+  "value": "ADXL372BCCZ-RL7",
+  "value_legacy": "ADXL372BCCZ-RL7"
+ },
+ "U5": {
+  "dnp": false,
+  "footprint": "HKS:LGA-16_3.0x3.0mm_P0.5mm",
+  "in_bom": true,
+  "manufacturer": "MEMSIC",
+  "mpn": "MMC5983MA",
+  "pins": {
+   "1": "I2C0_SCL_3V0",
+   "10": "MMC_CAP",
+   "11": "GND",
+   "12": null,
+   "13": "VDD_3V0",
+   "14": null,
+   "15": "MAG_INT_3V0",
+   "16": null,
+   "2": "VDD_3V0",
+   "3": null,
+   "4": "VDD_3V0",
+   "5": "I2C0_SDA_3V0",
+   "6": "GND",
+   "7": null,
+   "8": null,
+   "9": "GND"
+  },
+  "value": "MMC5983MA",
+  "value_legacy": "MMC5983MA"
+ },
+ "U6": {
+  "dnp": false,
+  "footprint": "HKS:LGA-10_2.0x2.0mm_P0.5mm",
+  "in_bom": true,
+  "manufacturer": "STMicroelectronics",
+  "mpn": "LPS22DFTR",
+  "pins": {
+   "1": "VDD_1V8",
+   "10": "VDD_1V8",
+   "2": "I2C0_SCL_1V8_P1.03",
+   "3": "GND",
+   "4": "I2C0_SDA_1V8_P1.02",
+   "5": "VDD_1V8",
+   "6": "VDD_1V8",
+   "7": "BARO_INT_P1.04",
+   "8": "GND",
+   "9": "GND"
+  },
+  "value": "LPS22DFTR",
+  "value_legacy": "LPS22DFTR"
+ },
+ "U7": {
+  "dnp": false,
+  "footprint": "HKS:WSON-8-1EP_8x6mm_P1.27mm",
+  "in_bom": true,
+  "manufacturer": "Macronix",
+  "mpn": "MX35UF1G24AD-Z4I",
+  "pins": {
+   "1": "QSPI_CS_N_P0.18",
+   "2": "QSPI_IO1_MISO_P0.14",
+   "3": "QSPI_IO2_WP_P0.15",
+   "4": "GND",
+   "5": "QSPI_IO0_MOSI_P0.13",
+   "6": "QSPI_SCK_P0.17",
+   "7": "QSPI_IO3_HOLD_P0.16",
+   "8": "VDD_1V8",
+   "9": "GND"
+  },
+  "value": "MX35UF1G24AD-Z4I",
+  "value_legacy": "MX35UF1G24AD-Z4I"
+ },
+ "U8": {
+  "dnp": false,
+  "footprint": "HKS:VSSOP-8_2.3x2mm_P0.5mm",
+  "in_bom": true,
+  "manufacturer": "Texas Instruments",
+  "mpn": "PCA9306DCUR",
+  "pins": {
+   "1": "GND",
+   "2": "VDD_1V8",
+   "3": "I2C0_SCL_1V8_P1.03",
+   "4": "I2C0_SDA_1V8_P1.02",
+   "5": "I2C0_SDA_3V0",
+   "6": "I2C0_SCL_3V0",
+   "7": "PCA9306_EN",
+   "8": "PCA9306_EN"
+  },
+  "value": "PCA9306DCUR",
+  "value_legacy": "PCA9306DCUR"
+ },
+ "U9": {
+  "dnp": false,
+  "footprint": "HKS:SOT-563",
+  "in_bom": true,
+  "manufacturer": "Texas Instruments",
+  "mpn": "SN74AXC1T45DRLR",
+  "pins": {
+   "1": "VDD_1V8",
+   "2": "GND",
+   "3": "MAG_INT_1V8_P1.01",
+   "4": "MAG_INT_3V0",
+   "5": "GND",
+   "6": "VDD_3V0"
+  },
+  "value": "SN74AXC1T45DRLR",
+  "value_legacy": "SN74AXC1T45DRLR"
+ },
+ "Y1": {
+  "dnp": false,
+  "footprint": "HKS:Crystal_SMD_2016-4Pin_2.0x1.6mm",
+  "in_bom": true,
+  "manufacturer": "NDK",
+  "mpn": "NX2016SA-32MHz",
+  "pins": {
+   "1": "HFXO_XC1",
+   "2": "GND",
+   "3": "HFXO_XC2",
+   "4": "GND"
+  },
+  "value": "32MHz",
+  "value_legacy": "NX2016SA-32MHz"
+ },
+ "Y2": {
+  "dnp": false,
+  "footprint": "HKS:Crystal_SMD_2012-2Pin_2.0x1.2mm",
+  "in_bom": true,
+  "manufacturer": "Epson",
+  "mpn": "FC-12M-32.768K-20ppm",
+  "pins": {
+   "1": "LFXO_XL1_P0.00",
+   "2": "LFXO_XL2_P0.01"
+  },
+  "value": "32.768kHz",
+  "value_legacy": "FC-12M-32.768K-20ppm"
+ }
+}
