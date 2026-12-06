@@ -10,23 +10,69 @@
 #include <errno.h>
 #include <zephyr/kernel.h>
 #include <zephyr/sys/ring_buffer.h>
+#include <zephyr/drivers/usb/usb_dc.h>
 #include <zephyr/usb/usb_device.h>
 #include <zephyr/bluetooth/bluetooth.h>
 #include <zephyr/bluetooth/conn.h>
 #include <zephyr/bluetooth/gatt.h>
 #include <zephyr/bluetooth/uuid.h>
+#if defined(CONFIG_LOG)
+#include <zephyr/logging/log.h>
+LOG_MODULE_REGISTER(hks_app, LOG_LEVEL_ERR);
+#define HKS_LOG_ERR(...) LOG_ERR(__VA_ARGS__)
+#else
+#define HKS_LOG_ERR(...) ((void)0)
+#endif
+#else
+#define HKS_LOG_ERR(...) ((void)0)
 #endif
 
+/* Main loop timing & SW1 button state-machine thresholds */
+#define HKS_MAIN_TICK_MS        10u
+#define HKS_BTN_DEBOUNCE_TICKS  4u    /* >= 40 ms (4 consecutive 10 ms ticks) */
+#define HKS_BTN_SHIP_HOLD_TICKS 300u  /* >= 3000 ms long-press -> NPM1300 Ship Mode */
+#define HKS_USB_ENUM_ILIM_MA    500u  /* USB 2.0 FS configured / VBUS attached current limit */
+
 static hks_flash_log_t g_flash_log;
-static hks_protocol_t g_proto;
+/* Dedicated RX parser state machines for USB CDC-ACM and BLE NUS so interleaved
+ * transport bytes can never corrupt framing; shared flash/session access is mutex-guarded. */
+static hks_protocol_t g_proto_usb;
+static hks_protocol_t g_proto_ble;
 static hks_attitude_t g_att;
 static hks_imu_sample_t g_imu_buf[HKS_IMU_MAX_SAMPLES];
 
+static void sync_utc_state(const hks_protocol_t *src, hks_protocol_t *dst) {
+    if (src->utc_synced &&
+        (!dst->utc_synced || src->utc_sync_mono_us > dst->utc_sync_mono_us)) {
+        dst->utc_synced = true;
+        dst->utc_base_ms = src->utc_base_ms;
+        dst->utc_sync_mono_us = src->utc_sync_mono_us;
+    }
+}
+
+static void hks_sleep_ms(uint32_t ms) {
 #ifdef __ZEPHYR__
-/* Mutex guarding shared access to g_proto and g_flash_log between main() and BLE thread */
+    k_msleep((int32_t)ms);
+#else
+    hks_hal_delay_us(ms * 1000u);
+#endif
+}
+
+#ifdef __ZEPHYR__
+/* Mutex guarding shared access to g_flash_log, UTC sync, and PMIC cache between main() and BLE thread */
 K_MUTEX_DEFINE(g_hks_mutex);
 #define HKS_LOCK()   (void)k_mutex_lock(&g_hks_mutex, K_FOREVER)
 #define HKS_UNLOCK() (void)k_mutex_unlock(&g_hks_mutex)
+
+/* Set from USB device stack callback on enumeration/attach; applied in main loop I2C context */
+static volatile bool g_usb_ilim_pending = false;
+
+static void usb_status_cb(enum usb_dc_status_code status, const uint8_t *param) {
+    (void)param;
+    if (status == USB_DC_CONFIGURED || status == USB_DC_CONNECTED) {
+        g_usb_ilim_pending = true;
+    }
+}
 
 /* Nordic UART Service (NUS) UUIDs for BLE 5.3 2M PHY telemetry/command transport */
 #define BT_UUID_NUS_SERVICE_VAL \
@@ -187,11 +233,12 @@ static void ble_proto_tx_thread(void *p1, void *p2, void *p3) {
                 break;
             }
             HKS_LOCK();
-            size_t rsp_len = hks_protocol_feed_bytes(&g_proto,
+            size_t rsp_len = hks_protocol_feed_bytes(&g_proto_ble,
                                                      rx_chunk,
                                                      (size_t)got,
                                                      g_ble_rsp_buf,
                                                      sizeof(g_ble_rsp_buf));
+            sync_utc_state(&g_proto_ble, &g_proto_usb);
             HKS_UNLOCK();
             if (rsp_len > 0u) {
                 ble_send_paced_notifications(g_ble_rsp_buf, rsp_len);
@@ -207,28 +254,76 @@ K_THREAD_DEFINE(hks_ble_tx_tid, 3072, ble_proto_tx_thread,
 #define HKS_UNLOCK() ((void)0)
 #endif
 
-int main(void) {
-    (void)hks_hal_nand_init();
-    if (hks_flash_log_init(&g_flash_log) != 0) {
-        return -1;
+static void enter_ship_mode_sequence(uint8_t base_flags, uint64_t ts_us, bool storage_fault) {
+    HKS_LOCK();
+    if (!storage_fault && g_flash_log.state == HKS_FLASH_STATE_RECORDING) {
+        hks_event_marker_t flush_evt;
+        if (hks_attitude_flush_impact(&g_att, &flush_evt)) {
+            (void)hks_flash_log_append_event(&g_flash_log, base_flags, ts_us, &flush_evt);
+        }
+        (void)hks_flash_log_stop_session(&g_flash_log, HKS_END_BUTTON_STOP,
+                                         hks_protocol_now_utc_ms(&g_proto_usb), ts_us);
     }
-    hks_protocol_init(&g_proto, &g_flash_log, HKS_FW_VERSION_DEFAULT, HKS_HW_REV_DEFAULT);
+    HKS_UNLOCK();
+
+    /* Visual confirmation: 3 quick red blinks, then LED OFF (gates BUCK2 off) before Ship Mode */
+    for (uint8_t i = 0u; i < 3u; i++) {
+        hks_hal_led_set((uint8_t)HKS_LED_RED);
+        hks_sleep_ms(100u);
+        hks_hal_led_set((uint8_t)HKS_LED_OFF);
+        hks_sleep_ms(100u);
+    }
+
+    int rc = hks_hal_pmic_enter_ship_mode();
+    if (rc != 0) {
+        HKS_LOG_ERR("PMIC ship mode entry failed: %d", rc);
+    }
+}
+
+int main(void) {
+    bool storage_fault = false;
+
+    int nand_rc = hks_hal_nand_init();
+    if (nand_rc != 0) {
+        HKS_LOG_ERR("NAND init failed: %d", nand_rc);
+        storage_fault = true;
+        memset(&g_flash_log, 0, sizeof(g_flash_log));
+        g_flash_log.state = HKS_FLASH_STATE_ERROR;
+    } else if (hks_flash_log_init(&g_flash_log) != 0) {
+        HKS_LOG_ERR("Flash log init failed");
+        storage_fault = true;
+        g_flash_log.state = HKS_FLASH_STATE_ERROR;
+    }
+
+    hks_protocol_init(&g_proto_usb, &g_flash_log, HKS_FW_VERSION_DEFAULT, HKS_HW_REV_DEFAULT);
+    hks_protocol_init(&g_proto_ble, &g_flash_log, HKS_FW_VERSION_DEFAULT, HKS_HW_REV_DEFAULT);
 
     hks_cal_block_t cal;
-    if (hks_flash_log_read_factory_cal(&g_flash_log, &cal) != 0) {
+    if (storage_fault || hks_flash_log_read_factory_cal(&g_flash_log, &cal) != 0) {
         hks_cal_block_init_default(&cal, 0ULL);
     }
     hks_attitude_init(&g_att, &cal);
 
+    if (storage_fault) {
+        /* Immediate red fault indication so NAND/storage failures are never silent */
+        hks_hal_led_set((uint8_t)HKS_LED_RED);
+    }
+
 #ifdef __ZEPHYR__
-    (void)usb_enable(NULL);
+    (void)usb_enable(usb_status_cb);
     if (bt_enable(NULL) == 0) {
         ble_start_advertising();
     }
 #endif
 
     uint32_t loop_tick = 0u;
-    bool prev_btn = false;
+    bool btn_debounced = false;
+    bool prev_btn_debounced = false;
+    uint8_t btn_debounce_cnt = 0u;
+    uint16_t btn_hold_ticks = 0u;
+    bool btn_ship_triggered = false;
+    bool prev_vbus_attached = false;
+
     hks_hal_pmic_info_t pmic_cache = {
         .vbatt_mv = 3900u,
         .batt_temp_c_x100 = 2000,
@@ -240,129 +335,14 @@ int main(void) {
 
     for (;;) {
         const uint64_t ts_us = hks_hal_time_us();
-        const uint8_t base_flags =
-            (hks_hal_highg_is_present() ? (uint8_t)HKS_FLAG_HIGH_G_ACTIVE : 0u) |
-            (((pmic_cache.pmic_status & HKS_PMIC_LOW_BATT) != 0u) ? (uint8_t)HKS_FLAG_LOW_BATT : 0u) |
-            (g_proto.utc_synced ? (uint8_t)HKS_FLAG_UTC_SYNCED : 0u);
 
-        bool btn = hks_hal_button_pressed();
-        if (btn && !prev_btn) {
-            HKS_LOCK();
-            if (g_flash_log.state == HKS_FLASH_STATE_RECORDING) {
-                hks_event_marker_t flush_evt;
-                if (hks_attitude_flush_impact(&g_att, &flush_evt)) {
-                    (void)hks_flash_log_append_event(&g_flash_log, base_flags, ts_us, &flush_evt);
-                }
-                (void)hks_flash_log_stop_session(&g_flash_log, HKS_END_BUTTON_STOP,
-                                                 hks_protocol_now_utc_ms(&g_proto), ts_us);
-            } else if (g_flash_log.state == HKS_FLASH_STATE_IDLE) {
-                hks_session_header_t sh;
-                memset(&sh, 0, sizeof(sh));
-                sh.magic[0] = HKS_SESSION_MAGIC_0;
-                sh.magic[1] = HKS_SESSION_MAGIC_1;
-                sh.magic[2] = HKS_SESSION_MAGIC_2;
-                sh.magic[3] = HKS_SESSION_MAGIC_3;
-                sh.format_version = HKS_FORMAT_VERSION;
-                sh.hw_rev = HKS_HW_REV_DEFAULT;
-                sh.fw_version = HKS_FW_VERSION_DEFAULT;
-                sh.session_id = ts_us + 1ULL;
-                sh.start_utc_ms = hks_protocol_now_utc_ms(&g_proto);
-                sh.device_id = hks_hal_device_id();
-                sh.imu_odr_hz = 208u;
-                sh.high_g_odr_hz = hks_hal_highg_is_present() ? 3200u : 0u;
-                sh.mag_odr_hz = 50u;
-                sh.baro_odr_hz = 25u;
-                sh.accel_scale_mps2_per_lsb = HKS_ACCEL_SCALE_MPS2_PER_LSB;
-                sh.gyro_scale_rads_per_lsb = HKS_GYRO_SCALE_RADS_PER_LSB;
-                sh.high_g_scale_mps2_per_lsb = HKS_HIGH_G_SCALE_MPS2_PER_LSB;
-                sh.mag_scale_ut_per_lsb = HKS_MAG_SCALE_UT_PER_LSB;
-                sh.rink_preset = (uint8_t)HKS_RINK_NHL_200X85FT;
-                sh.mount_location = (uint8_t)HKS_MOUNT_STERNUM_POCKET;
-                sh.player_height_cm = 180u;
-                sh.bench_gate_x_m = -6.0f;
-                sh.bench_gate_y_m = 12.954f;
-                (void)hks_flash_log_start_session(&g_flash_log, &sh, &cal, base_flags, ts_us);
-            }
-            HKS_UNLOCK();
-        }
-        prev_btn = btn;
-
-        hks_high_g_sample_t hg_sample;
-        size_t hg_cnt = 0u;
-        const hks_high_g_sample_t *hg_opt = NULL;
-        if (hks_hal_highg_is_present() &&
-            hks_hal_highg_read_fifo(&hg_sample, 1u, &hg_cnt) == 0 &&
-            hg_cnt > 0u) {
-            hg_opt = &hg_sample;
-        }
-
-        size_t imu_cnt = 0u;
-        int16_t temp_c_x100 = 2000;
-        uint8_t att_flags = 0u;
-        if (hks_hal_imu_read_fifo(g_imu_buf, HKS_IMU_MAX_SAMPLES, &imu_cnt, &temp_c_x100) == 0 &&
-            imu_cnt > 0u) {
-            HKS_LOCK();
-            for (size_t i = 0u; i < imu_cnt; i++) {
-                hks_attitude_step_out_t step_out;
-                hks_attitude_step(&g_att, &g_imu_buf[i], hg_opt, ts_us, 1.0f / 208.0f, &step_out);
-                att_flags |= step_out.frame_flags;
-                if (g_flash_log.state == HKS_FLASH_STATE_RECORDING) {
-                    if (step_out.emit_impact) {
-                        (void)hks_flash_log_append_event(&g_flash_log, (uint8_t)(base_flags | att_flags),
-                                                         ts_us, &step_out.impact_event);
-                    }
-                    if (step_out.emit_shift_hint) {
-                        (void)hks_flash_log_append_event(&g_flash_log, (uint8_t)(base_flags | att_flags),
-                                                         ts_us, &step_out.shift_event);
-                    }
-                }
-            }
-            if (g_flash_log.state == HKS_FLASH_STATE_RECORDING) {
-                hks_imu_batch_hdr_t bh;
-                memset(&bh, 0, sizeof(bh));
-                bh.sample_count = (uint16_t)imu_cnt;
-                bh.odr_hz = 208u;
-                bh.temp_c_x100 = temp_c_x100;
-                (void)hks_flash_log_append_imu_batch(&g_flash_log, (uint8_t)(base_flags | att_flags),
-                                                     ts_us, &bh, g_imu_buf);
-            }
-            HKS_UNLOCK();
-        }
-
-        if ((loop_tick % 2u) == 0u) {
-            int32_t mx = 0, my = 0, mz = 0;
-            bool sr = false;
-            if (hks_hal_mag_read(&mx, &my, &mz, &sr) == 0) {
-                aux_env.mx_raw = mx;
-                aux_env.my_raw = my;
-                aux_env.mz_raw = mz;
-                aux_env.validity_flags |= (uint16_t)HKS_AUX_MAG_FRESH;
-                if (sr) {
-                    aux_env.validity_flags |= (uint16_t)HKS_AUX_MAG_SET_RESET;
-                }
-            }
-            if ((loop_tick % 4u) == 0u) {
-                uint32_t p_x64 = 0u;
-                int16_t b_temp = 2000;
-                if (hks_hal_baro_read(&p_x64, &b_temp) == 0) {
-                    aux_env.pressure_pa_x64 = p_x64;
-                    aux_env.baro_temp_c_x100 = b_temp;
-                    aux_env.validity_flags |= (uint16_t)HKS_AUX_BARO_FRESH;
-                }
-            }
-            HKS_LOCK();
-            if (g_flash_log.state == HKS_FLASH_STATE_RECORDING) {
-                (void)hks_flash_log_append_aux_env(&g_flash_log, (uint8_t)(base_flags | att_flags),
-                                                   ts_us, &aux_env);
-            }
-            HKS_UNLOCK();
-            aux_env.validity_flags = 0u;
-        }
-
+        /* 1 Hz PMIC telemetry poll (also refreshes VBUS_PRESENT & status LEDs) */
         if ((loop_tick % 100u) == 0u) {
             if (hks_hal_pmic_read(&pmic_cache) == 0) {
                 HKS_LOCK();
-                hks_protocol_update_pmic_cache(&g_proto, pmic_cache.vbatt_mv,
+                hks_protocol_update_pmic_cache(&g_proto_usb, pmic_cache.vbatt_mv,
+                                               pmic_cache.soc_pct_x10, pmic_cache.pmic_status);
+                hks_protocol_update_pmic_cache(&g_proto_ble, pmic_cache.vbatt_mv,
                                                pmic_cache.soc_pct_x10, pmic_cache.pmic_status);
                 HKS_UNLOCK();
                 aux_env.vbatt_mv = pmic_cache.vbatt_mv;
@@ -371,22 +351,211 @@ int main(void) {
                 aux_env.pmic_status = pmic_cache.pmic_status;
                 aux_env.validity_flags |= (uint16_t)HKS_AUX_PMIC_FRESH;
             }
-            HKS_LOCK();
-            bool is_rec = (g_flash_log.state == HKS_FLASH_STATE_RECORDING);
-            HKS_UNLOCK();
-            hks_hal_led_set(is_rec ? (uint8_t)HKS_LED_GREEN : (uint8_t)HKS_LED_AMBER);
+            if (!storage_fault) {
+                HKS_LOCK();
+                bool is_rec = (g_flash_log.state == HKS_FLASH_STATE_RECORDING);
+                HKS_UNLOCK();
+                hks_hal_led_set(is_rec ? (uint8_t)HKS_LED_GREEN : (uint8_t)HKS_LED_AMBER);
+            }
         }
 
+        if (storage_fault && (loop_tick % 50u) == 0u) {
+            /* 1 Hz red fault blink (500 ms on / 500 ms off) */
+            bool blink_on = (((loop_tick / 50u) & 1u) == 0u);
+            hks_hal_led_set(blink_on ? (uint8_t)HKS_LED_RED : (uint8_t)HKS_LED_OFF);
+        }
+
+        /* Raise NPM1300 VBUS input limit from 100 mA default to 500 mA on USB attach/replug/enum */
+        bool vbus_now = hks_hal_usb_vbus_connected() ||
+                        ((pmic_cache.pmic_status & HKS_PMIC_VBUS_PRESENT) != 0u);
+        bool apply_vbus_ilim = (vbus_now && !prev_vbus_attached);
+#ifdef __ZEPHYR__
+        if (g_usb_ilim_pending) {
+            g_usb_ilim_pending = false;
+            apply_vbus_ilim = true;
+        }
+#endif
+        if (apply_vbus_ilim) {
+            int ilim_rc = hks_hal_pmic_set_vbus_ilim_ma(HKS_USB_ENUM_ILIM_MA);
+            if (ilim_rc != 0) {
+                HKS_LOG_ERR("PMIC VBUS ILIM update failed: %d", ilim_rc);
+            }
+        }
+        prev_vbus_attached = vbus_now;
+
         HKS_LOCK();
-        (void)hks_protocol_poll_usb(&g_proto);
+        const bool utc_synced = g_proto_usb.utc_synced;
+        HKS_UNLOCK();
+
+        const uint8_t base_flags =
+            (hks_hal_highg_is_present() ? (uint8_t)HKS_FLAG_HIGH_G_ACTIVE : 0u) |
+            (((pmic_cache.pmic_status & HKS_PMIC_LOW_BATT) != 0u) ? (uint8_t)HKS_FLAG_LOW_BATT : 0u) |
+            (utc_synced ? (uint8_t)HKS_FLAG_UTC_SYNCED : 0u);
+
+        /* SW1 button debounce (>= 40 ms / 4 ticks) + short-press record toggle + >= 3000 ms Ship Mode */
+        bool raw_btn = hks_hal_button_pressed();
+        if (raw_btn == btn_debounced) {
+            btn_debounce_cnt = 0u;
+        } else {
+            btn_debounce_cnt++;
+            if (btn_debounce_cnt >= HKS_BTN_DEBOUNCE_TICKS) {
+                btn_debounced = raw_btn;
+                btn_debounce_cnt = 0u;
+            }
+        }
+
+        if (btn_debounced) {
+            if (btn_hold_ticks < HKS_BTN_SHIP_HOLD_TICKS) {
+                btn_hold_ticks++;
+            }
+            if (btn_hold_ticks >= HKS_BTN_SHIP_HOLD_TICKS && !btn_ship_triggered) {
+                btn_ship_triggered = true;
+                enter_ship_mode_sequence(base_flags, ts_us, storage_fault);
+            }
+        } else if (prev_btn_debounced) {
+            /* Released: short press (< 3000 ms) toggles recording when storage is healthy */
+            if (!btn_ship_triggered && !storage_fault) {
+                uint8_t next_led = 0u;
+                bool update_led = false;
+                HKS_LOCK();
+                if (g_flash_log.state == HKS_FLASH_STATE_RECORDING) {
+                    hks_event_marker_t flush_evt;
+                    if (hks_attitude_flush_impact(&g_att, &flush_evt)) {
+                        (void)hks_flash_log_append_event(&g_flash_log, base_flags, ts_us, &flush_evt);
+                    }
+                    (void)hks_flash_log_stop_session(&g_flash_log, HKS_END_BUTTON_STOP,
+                                                     hks_protocol_now_utc_ms(&g_proto_usb), ts_us);
+                    next_led = (uint8_t)HKS_LED_AMBER;
+                    update_led = true;
+                } else if (g_flash_log.state == HKS_FLASH_STATE_IDLE) {
+                    hks_session_header_t sh;
+                    memset(&sh, 0, sizeof(sh));
+                    sh.magic[0] = HKS_SESSION_MAGIC_0;
+                    sh.magic[1] = HKS_SESSION_MAGIC_1;
+                    sh.magic[2] = HKS_SESSION_MAGIC_2;
+                    sh.magic[3] = HKS_SESSION_MAGIC_3;
+                    sh.format_version = HKS_FORMAT_VERSION;
+                    sh.hw_rev = HKS_HW_REV_DEFAULT;
+                    sh.fw_version = HKS_FW_VERSION_DEFAULT;
+                    sh.session_id = ts_us + 1ULL;
+                    sh.start_utc_ms = hks_protocol_now_utc_ms(&g_proto_usb);
+                    sh.device_id = hks_hal_device_id();
+                    sh.imu_odr_hz = 208u;
+                    sh.high_g_odr_hz = hks_hal_highg_is_present() ? 3200u : 0u;
+                    sh.mag_odr_hz = 50u;
+                    sh.baro_odr_hz = 25u;
+                    sh.accel_scale_mps2_per_lsb = HKS_ACCEL_SCALE_MPS2_PER_LSB;
+                    sh.gyro_scale_rads_per_lsb = HKS_GYRO_SCALE_RADS_PER_LSB;
+                    sh.high_g_scale_mps2_per_lsb = HKS_HIGH_G_SCALE_MPS2_PER_LSB;
+                    sh.mag_scale_ut_per_lsb = HKS_MAG_SCALE_UT_PER_LSB;
+                    sh.rink_preset = (uint8_t)HKS_RINK_NHL_200X85FT;
+                    sh.mount_location = (uint8_t)HKS_MOUNT_STERNUM_POCKET;
+                    sh.player_height_cm = 180u;
+                    sh.bench_gate_x_m = -6.0f;
+                    sh.bench_gate_y_m = 12.954f;
+                    if (hks_flash_log_start_session(&g_flash_log, &sh, &cal, base_flags, ts_us) == 0) {
+                        next_led = (uint8_t)HKS_LED_GREEN;
+                        update_led = true;
+                    }
+                }
+                HKS_UNLOCK();
+                if (update_led) {
+                    hks_hal_led_set(next_led);
+                }
+            }
+            btn_hold_ticks = 0u;
+            btn_ship_triggered = false;
+        }
+        prev_btn_debounced = btn_debounced;
+
+        if (!storage_fault) {
+            hks_high_g_sample_t hg_sample;
+            size_t hg_cnt = 0u;
+            const hks_high_g_sample_t *hg_opt = NULL;
+            if (hks_hal_highg_is_present() &&
+                hks_hal_highg_read_fifo(&hg_sample, 1u, &hg_cnt) == 0 &&
+                hg_cnt > 0u) {
+                hg_opt = &hg_sample;
+            }
+
+            size_t imu_cnt = 0u;
+            int16_t temp_c_x100 = 2000;
+            uint8_t att_flags = 0u;
+            if (hks_hal_imu_read_fifo(g_imu_buf, HKS_IMU_MAX_SAMPLES, &imu_cnt, &temp_c_x100) == 0 &&
+                imu_cnt > 0u) {
+                HKS_LOCK();
+                for (size_t i = 0u; i < imu_cnt; i++) {
+                    hks_attitude_step_out_t step_out;
+                    hks_attitude_step(&g_att, &g_imu_buf[i], hg_opt, ts_us, 1.0f / 208.0f, &step_out);
+                    att_flags |= step_out.frame_flags;
+                    if (g_flash_log.state == HKS_FLASH_STATE_RECORDING) {
+                        if (step_out.emit_impact) {
+                            (void)hks_flash_log_append_event(&g_flash_log, (uint8_t)(base_flags | att_flags),
+                                                             ts_us, &step_out.impact_event);
+                        }
+                        if (step_out.emit_shift_hint) {
+                            (void)hks_flash_log_append_event(&g_flash_log, (uint8_t)(base_flags | att_flags),
+                                                             ts_us, &step_out.shift_event);
+                        }
+                    }
+                }
+                if (g_flash_log.state == HKS_FLASH_STATE_RECORDING) {
+                    hks_imu_batch_hdr_t bh;
+                    memset(&bh, 0, sizeof(bh));
+                    bh.sample_count = (uint16_t)imu_cnt;
+                    bh.odr_hz = 208u;
+                    bh.temp_c_x100 = temp_c_x100;
+                    (void)hks_flash_log_append_imu_batch(&g_flash_log, (uint8_t)(base_flags | att_flags),
+                                                         ts_us, &bh, g_imu_buf);
+                }
+                HKS_UNLOCK();
+            }
+
+            /* Poll U5 MMC5603NJ @ 50 Hz (every 20 ms; direct 1.8 V I2C0, no INT pin) &
+             * U6 LPS22HHTR @ 25 Hz (every 40 ms) without relying on NC P1.01 MAG_INT. */
+            if ((loop_tick % 2u) == 0u) {
+                int32_t mx = 0, my = 0, mz = 0;
+                bool sr = false;
+                if (hks_hal_mag_read(&mx, &my, &mz, &sr) == 0) {
+                    aux_env.mx_raw = mx;
+                    aux_env.my_raw = my;
+                    aux_env.mz_raw = mz;
+                    aux_env.validity_flags |= (uint16_t)HKS_AUX_MAG_FRESH;
+                    if (sr) {
+                        aux_env.validity_flags |= (uint16_t)HKS_AUX_MAG_SET_RESET;
+                    }
+                }
+                if ((loop_tick % 4u) == 0u) {
+                    uint32_t p_x64 = 0u;
+                    int16_t b_temp = 2000;
+                    if (hks_hal_baro_read(&p_x64, &b_temp) == 0) {
+                        aux_env.pressure_pa_x64 = p_x64;
+                        aux_env.baro_temp_c_x100 = b_temp;
+                        aux_env.validity_flags |= (uint16_t)HKS_AUX_BARO_FRESH;
+                    }
+                }
+                HKS_LOCK();
+                if (g_flash_log.state == HKS_FLASH_STATE_RECORDING) {
+                    (void)hks_flash_log_append_aux_env(&g_flash_log, (uint8_t)(base_flags | att_flags),
+                                                       ts_us, &aux_env);
+                }
+                HKS_UNLOCK();
+                aux_env.validity_flags = 0u;
+            }
+        }
+
+        /* USB CDC-ACM uses dedicated g_proto_usb state machine; BLE NUS uses g_proto_ble */
+        HKS_LOCK();
+        (void)hks_protocol_poll_usb(&g_proto_usb);
+        sync_utc_state(&g_proto_usb, &g_proto_ble);
         HKS_UNLOCK();
 
         loop_tick++;
 #ifdef __ZEPHYR__
-        k_msleep(10);
+        k_msleep(HKS_MAIN_TICK_MS);
 #else
         break;
 #endif
     }
-    return 0;
+    return storage_fault ? -1 : 0;
 }

@@ -349,8 +349,10 @@ def verify_semantic_invariants(contract: dict[str, Any]) -> None:
         raise ContractInvariantError("ADXL372 (10 MHz max SPI) must be isolated from ICM-42688-P SPI bus")
     if sensors["barometer"]["part_number"] == "BMP581" and sensors["barometer"]["i2c_addr_hex"] not in ("0x47", "0x46"):
         raise ContractInvariantError("BMP581 7-bit I2C address must be 0x47 (SDO=1V8) or 0x46 (SDO=GND)")
-    if sensors["barometer"]["part_number"] == "LPS22DFTR" and sensors["barometer"]["i2c_addr_hex"] not in ("0x5D", "0x5C"):
-        raise ContractInvariantError("LPS22DFTR 7-bit I2C address must be 0x5D (SDO/SA0=1V8) or 0x5C (SDO/SA0=GND)")
+    if sensors["barometer"]["part_number"] in ("LPS22HHTR", "LPS22DFTR") and sensors["barometer"]["i2c_addr_hex"] not in ("0x5D", "0x5C"):
+        raise ContractInvariantError(
+            f"{sensors['barometer']['part_number']} 7-bit I2C address must be 0x5D (SDO/SA0=1V8) or 0x5C (SDO/SA0=GND)"
+        )
     if hw["flash"]["usable_ring_blocks"] * hw["flash"]["block_bytes"] < 130_000_000:
         raise ContractInvariantError("Flash TELEMETRY_RING usable capacity unexpectedly low")
 
@@ -549,6 +551,22 @@ class TestInterfaceContractPositive(unittest.TestCase):
         hg = copy.deepcopy(self.contract["examples"]["high_g_batch_packet"])
         hg["samples"][0]["ax_i16"] = -2048
         Draft202012Validator(self.contract["schemas"]["high_g_batch_packet"]).validate(hg)
+
+    def test_accepts_mmc5603nj_20bit_mag_range(self) -> None:
+        validator = Draft202012Validator(self.contract["schemas"]["aux_env_packet"])
+        aux = copy.deepcopy(self.contract["examples"]["aux_env_packet"])
+        aux["mx_i32"] = -524288
+        aux["my_i32"] = 300000
+        aux["mz_i32"] = 524287
+        validator.validate(aux)
+        with self.assertRaises(ValidationError):
+            bad_hi = copy.deepcopy(aux)
+            bad_hi["mx_i32"] = 524288
+            validator.validate(bad_hi)
+        with self.assertRaises(ValidationError):
+            bad_lo = copy.deepcopy(aux)
+            bad_lo["mz_i32"] = -524289
+            validator.validate(bad_lo)
 
 
 class TestInterfaceContractNegative(unittest.TestCase):

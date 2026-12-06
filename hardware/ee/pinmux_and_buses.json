@@ -89,7 +89,7 @@
         {
           "part_number": "LSM6DSOXTR",
           "who_am_i_hex": "0x6C",
-          "odr_hz": 833,
+          "odr_hz": 208,
           "accel_fs_g": 16.0,
           "gyro_fs_dps": 2000.0
         }
@@ -301,11 +301,12 @@
       "pin": "P1.05",
       "ball": "AK22",
       "direction": "input",
-      "active": "falling",
+      "active": "rising",
+      "pull": "none",
       "max_freq_hz": 10,
       "near_radio": true,
       "drive": "S0S1",
-      "function": "NPM1300-CAAA-R7 GPIO0 (Ball D6) event/fault IRQ (<= 10 kHz near-radio limit)"
+      "function": "NPM1300-CAAA-R7 GPIO0 (Ball D6) active-HIGH push-pull GPOIRQ, no pull (<= 10 kHz near-radio limit)"
     },
     "BTN_USER_N": {
       "pin": "P1.06",

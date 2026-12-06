@@ -16,13 +16,13 @@ extern "C" {
  * ========================================================================= */
 
 typedef enum {
-    HKS_SPI_BUS_SPIM4_IMU   = 0, /* 16 MHz SPI Mode 0/3: ICM-42688-P */
-    HKS_SPI_BUS_SPIM1_HIGHG = 1  /*  8 MHz SPI Mode 0 (<=10 MHz max): ADXL372 */
+    HKS_SPI_BUS_SPIM4_IMU   = 0, /* 8 MHz SPI Mode 0/3 (<=10 MHz max): U3 LSM6DSOXTR */
+    HKS_SPI_BUS_SPIM1_HIGHG = 1  /* Optional/DNP on Rev 1.0 (8 MHz SPI Mode 0): U4 ADXL372 */
 } hks_hal_spi_bus_t;
 
 typedef enum {
-    HKS_I2C_BUS_TWIM0_SENS = 0,  /* 400 kHz I2C0: MMC5983MA (0x30), BMP581 (0x47) */
-    HKS_I2C_BUS_TWIM1_PMIC = 1,  /* 400 kHz TWIM2 (contract key 'TWIM1' alias, ID 11): nPM1300 (0x6B) */
+    HKS_I2C_BUS_TWIM0_SENS = 0,  /* 400 kHz I2C0: U5 MMC5603NJ (0x30, direct 1.8V, no INT), U6 LPS22HHTR (0x5D) */
+    HKS_I2C_BUS_TWIM1_PMIC = 1,  /* 400 kHz TWIM2 (contract key 'TWIM1' alias, ID 11): U2 NPM1300-CAAA-R7 (0x6B, PMIC_INT P1.05 active-HIGH no-pull) */
     HKS_I2C_BUS_TWIM2_PMIC = HKS_I2C_BUS_TWIM1_PMIC
 } hks_hal_i2c_bus_t;
 
@@ -59,12 +59,19 @@ bool hks_hal_highg_is_present(void);
 /* Reads ADXL372 FIFO and applies portable (>> 4) right-alignment into [-2048, +2047] (no-op with *out_count=0 when U4 is DNP) */
 int  hks_hal_highg_read_fifo(hks_high_g_sample_t *out, size_t max_samples,
                              size_t *out_count);
+/* U5 MMC5603NJ (0x30): 20-bit centered [-524288, +524287] @ 100/16384 uT/LSB (+/-30 G), polled (no INT) */
 int hks_hal_mag_read(int32_t *mx_raw, int32_t *my_raw, int32_t *mz_raw,
                      bool *set_reset_done);
+/* U6 LPS22HHTR (0x5D): 25 Hz ODR, BDU=1, pressure in Pa*64, temp in degC*100 */
 int hks_hal_baro_read(uint32_t *pressure_pa_x64, int16_t *temp_c_x100);
+/* U2 NPM1300-CAAA-R7 (0x6B): PMIC telemetry & power-control hooks */
 int hks_hal_pmic_read(hks_hal_pmic_info_t *info);
+/* Update NPM1300 VBUSINILIM0 (0x0201) + TASKUPDATEILIMSW (0x0200) on USB attach/enumeration */
+int hks_hal_pmic_set_vbus_ilim_ma(uint16_t ma);
+/* Trigger NPM1300 Ship Mode via TASKENTERSHIPMODE (0x0B02 = 0x01) */
+int hks_hal_pmic_enter_ship_mode(void);
 
-/* QSPI W25N01JW SLC NAND primitives (2048 B page, 64 pages/block, 1024 blocks) */
+/* SPI W25N01GWZEIG 1 Gbit (128 MiB) SLC NAND primitives (2048 B page, 64 pages/block, 1024 blocks) */
 int hks_hal_nand_init(void);
 int hks_hal_nand_read_page(uint16_t block, uint8_t page, uint16_t col,
                            uint8_t *buf, size_t len);
@@ -115,6 +122,11 @@ size_t   hks_hal_mock_usb_pop_tx(uint8_t *buf, size_t max_len);
 size_t   hks_hal_mock_usb_tx_available(void);
 void     hks_hal_mock_set_vbus(bool connected);
 void     hks_hal_mock_set_button(bool pressed);
+uint16_t hks_hal_mock_get_vbus_ilim_ma(void);
+bool     hks_hal_mock_ship_mode_entered(void);
+bool     hks_hal_mock_get_buck2_enabled(void);
+uint8_t  hks_hal_mock_get_led_mask(void);
+void     hks_hal_mock_set_nand_init_fail(bool fail);
 
 #ifdef __cplusplus
 }

@@ -264,6 +264,11 @@ size_t hks_encode_aux_env(uint8_t *out, size_t out_cap, const hks_aux_env_t *aux
     if (out == NULL || aux == NULL || out_cap < HKS_PAYLOAD_AUX_ENV_BYTES) {
         return 0u;
     }
+    if (aux->mx_raw < HKS_MAG_RAW_MIN || aux->mx_raw > HKS_MAG_RAW_MAX ||
+        aux->my_raw < HKS_MAG_RAW_MIN || aux->my_raw > HKS_MAG_RAW_MAX ||
+        aux->mz_raw < HKS_MAG_RAW_MIN || aux->mz_raw > HKS_MAG_RAW_MAX) {
+        return 0u;
+    }
     hks_put_i32_le(out + 0u, aux->mx_raw);
     hks_put_i32_le(out + 4u, aux->my_raw);
     hks_put_i32_le(out + 8u, aux->mz_raw);
@@ -284,6 +289,11 @@ bool hks_decode_aux_env(const uint8_t *in, size_t in_len, hks_aux_env_t *aux) {
     aux->mx_raw = hks_get_i32_le(in + 0u);
     aux->my_raw = hks_get_i32_le(in + 4u);
     aux->mz_raw = hks_get_i32_le(in + 8u);
+    if (aux->mx_raw < HKS_MAG_RAW_MIN || aux->mx_raw > HKS_MAG_RAW_MAX ||
+        aux->my_raw < HKS_MAG_RAW_MIN || aux->my_raw > HKS_MAG_RAW_MAX ||
+        aux->mz_raw < HKS_MAG_RAW_MIN || aux->mz_raw > HKS_MAG_RAW_MAX) {
+        return false;
+    }
     aux->pressure_pa_x64 = hks_get_u32_le(in + 12u);
     aux->baro_temp_c_x100 = hks_get_i16_le(in + 16u);
     aux->vbatt_mv = hks_get_u16_le(in + 18u);

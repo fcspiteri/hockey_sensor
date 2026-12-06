@@ -1122,6 +1122,174 @@ static void test_attitude_and_contract_edge_cases(void) {
     ASSERT_EQ_U32(out.impact_event.event_code, HKS_EVT_IMPACT_SPIKE);
 }
 
+static void test_mmc5603nj_20bit_mag_range_and_roundtrip(void) {
+    hks_hal_mock_reset();
+
+    /* Verify exact MMC5603NJ 20-bit centered bounds and 100/16384 uT/LSB scaling */
+    ASSERT_TRUE(HKS_MAG_RAW_MIN == -524288);
+    ASSERT_TRUE(HKS_MAG_RAW_MAX == 524287);
+    ASSERT_NEAR((double)HKS_MAG_SCALE_UT_PER_LSB, 0.006103515625, 1e-12);
+
+    /* Exercise values > +/-8 G (+/-131072 counts), e.g., +/-300,000 counts & +524,287 */
+    hks_hal_mock_set_mag(300000, -300000, 524287, true);
+    int32_t mx = 0, my = 0, mz = 0;
+    bool sr = false;
+    ASSERT_TRUE(hks_hal_mag_read(&mx, &my, &mz, &sr) == 0);
+    ASSERT_TRUE(mx == 300000);
+    ASSERT_TRUE(my == -300000);
+    ASSERT_TRUE(mz == 524287);
+    ASSERT_TRUE(sr);
+
+    ASSERT_NEAR((double)mx * (double)HKS_MAG_SCALE_UT_PER_LSB, 1831.0546875, 1e-6);
+    ASSERT_NEAR((double)my * (double)HKS_MAG_SCALE_UT_PER_LSB, -1831.0546875, 1e-6);
+    ASSERT_NEAR((double)mz * (double)HKS_MAG_SCALE_UT_PER_LSB, 3199.993896484375, 1e-5);
+
+    /* Binary frame encode -> verify -> decode round-trip for >8 G and lower-bound -524288 */
+    hks_aux_env_t aux_in = {
+        .mx_raw = 300000,
+        .my_raw = -300000,
+        .mz_raw = -524288,
+        .pressure_pa_x64 = 6484800u,
+        .baro_temp_c_x100 = 2140,
+        .vbatt_mv = 3920u,
+        .batt_temp_c_x100 = 1850,
+        .soc_pct_x10 = 845u,
+        .pmic_status = HKS_PMIC_FG_VALID,
+        .validity_flags = (uint16_t)(HKS_AUX_MAG_FRESH | HKS_AUX_BARO_FRESH |
+                                     HKS_AUX_PMIC_FRESH | HKS_AUX_MAG_SET_RESET)
+    };
+    uint8_t pl[HKS_PAYLOAD_AUX_ENV_BYTES];
+    uint8_t frame[HKS_FRAME_AUX_ENV_BYTES];
+    ASSERT_EQ_U32(hks_encode_aux_env(pl, sizeof(pl), &aux_in), HKS_PAYLOAD_AUX_ENV_BYTES);
+    ASSERT_EQ_U32(hks_frame_encode(frame, sizeof(frame), HKS_MSG_AUX_ENV, 0u, 1u,
+                                   7200100000ULL, pl, HKS_PAYLOAD_AUX_ENV_BYTES),
+                  HKS_FRAME_AUX_ENV_BYTES);
+
+    hks_frame_hdr_t fh;
+    ASSERT_TRUE(hks_frame_verify(frame, sizeof(frame), &fh));
+    ASSERT_EQ_U32(fh.msg_type, HKS_MSG_AUX_ENV);
+
+    hks_aux_env_t aux_out;
+    memset(&aux_out, 0, sizeof(aux_out));
+    ASSERT_TRUE(hks_decode_aux_env(frame + HKS_FRAME_HDR_BYTES, fh.payload_len, &aux_out));
+    ASSERT_TRUE(aux_out.mx_raw == 300000);
+    ASSERT_TRUE(aux_out.my_raw == -300000);
+    ASSERT_TRUE(aux_out.mz_raw == -524288);
+    ASSERT_NEAR((double)aux_out.mz_raw * (double)HKS_MAG_SCALE_UT_PER_LSB, -3200.0, 1e-6);
+
+    /* Out-of-range 20-bit signed values must be rejected on both encode and decode */
+    hks_aux_env_t bad_hi = aux_in;
+    bad_hi.mx_raw = HKS_MAG_RAW_MAX + 1;
+    ASSERT_EQ_U32(hks_encode_aux_env(pl, sizeof(pl), &bad_hi), 0u);
+
+    hks_aux_env_t bad_lo = aux_in;
+    bad_lo.my_raw = HKS_MAG_RAW_MIN - 1;
+    ASSERT_EQ_U32(hks_encode_aux_env(pl, sizeof(pl), &bad_lo), 0u);
+
+    uint8_t raw_bad[HKS_PAYLOAD_AUX_ENV_BYTES];
+    ASSERT_EQ_U32(hks_encode_aux_env(raw_bad, sizeof(raw_bad), &aux_in), HKS_PAYLOAD_AUX_ENV_BYTES);
+    hks_put_i32_le(raw_bad + 8u, HKS_MAG_RAW_MAX + 1);
+    ASSERT_TRUE(!hks_decode_aux_env(raw_bad, sizeof(raw_bad), &aux_out));
+}
+
+static void test_pmic_vbus_ilim_ship_mode_and_buck2_led_gating(void) {
+    hks_hal_mock_reset();
+
+    /* VBUS input current limit updates (100 mA pre-enum -> 500 mA enumerated) */
+    ASSERT_TRUE(hks_hal_pmic_set_vbus_ilim_ma(100u) == 0);
+    ASSERT_EQ_U32(hks_hal_mock_get_vbus_ilim_ma(), 100u);
+    ASSERT_TRUE(hks_hal_pmic_set_vbus_ilim_ma(500u) == 0);
+    ASSERT_EQ_U32(hks_hal_mock_get_vbus_ilim_ma(), 500u);
+
+    /* BUCK2 (3.0 V LED-only rail) gating tracks LED active state */
+    hks_hal_led_set(HKS_LED_OFF);
+    ASSERT_TRUE(!hks_hal_mock_get_buck2_enabled());
+    ASSERT_EQ_U32(hks_hal_mock_get_led_mask(), HKS_LED_OFF);
+
+    hks_hal_led_set(HKS_LED_GREEN);
+    ASSERT_TRUE(hks_hal_mock_get_buck2_enabled());
+    ASSERT_EQ_U32(hks_hal_mock_get_led_mask(), HKS_LED_GREEN);
+
+    hks_hal_led_set(HKS_LED_RED);
+    ASSERT_TRUE(hks_hal_mock_get_buck2_enabled());
+    ASSERT_EQ_U32(hks_hal_mock_get_led_mask(), HKS_LED_RED);
+
+    hks_hal_led_set(HKS_LED_AMBER);
+    ASSERT_TRUE(hks_hal_mock_get_buck2_enabled());
+    ASSERT_EQ_U32(hks_hal_mock_get_led_mask(), HKS_LED_AMBER);
+
+    hks_hal_led_set(HKS_LED_OFF);
+    ASSERT_TRUE(!hks_hal_mock_get_buck2_enabled());
+    ASSERT_EQ_U32(hks_hal_mock_get_led_mask(), HKS_LED_OFF);
+
+    /* Ship Mode entry hook */
+    ASSERT_TRUE(!hks_hal_mock_ship_mode_entered());
+    ASSERT_TRUE(hks_hal_pmic_enter_ship_mode() == 0);
+    ASSERT_TRUE(hks_hal_mock_ship_mode_entered());
+}
+
+static void test_nand_init_failure_and_read_error_propagation(void) {
+    hks_hal_mock_reset();
+    static hks_flash_log_t log;
+
+    /* 1. NAND init failure (e.g., JEDEC ID mismatch / bus fault) propagates cleanly without crash */
+    hks_hal_mock_set_nand_init_fail(true);
+    ASSERT_TRUE(hks_hal_nand_init() != 0);
+    ASSERT_TRUE(hks_flash_log_init(&log) != 0);
+
+    /* 2. Recovery once NAND init succeeds */
+    hks_hal_mock_set_nand_init_fail(false);
+    ASSERT_TRUE(hks_flash_log_init(&log) == 0);
+
+    hks_cal_block_t cal;
+    hks_cal_block_init_default(&cal, 1000ULL);
+    hks_session_header_t sh;
+    init_test_sh(&sh, 9001ULL);
+    ASSERT_TRUE(hks_flash_log_start_session(&log, &sh, &cal, HKS_FLAG_UTC_SYNCED, 1000ULL) == 0);
+
+    hks_aux_env_t aux = {
+        .mx_raw = 300000,
+        .my_raw = -250000,
+        .mz_raw = 400000,
+        .pressure_pa_x64 = 6484800u,
+        .baro_temp_c_x100 = 2100,
+        .vbatt_mv = 3900u,
+        .batt_temp_c_x100 = 1800,
+        .soc_pct_x10 = 800u,
+        .pmic_status = HKS_PMIC_FG_VALID,
+        .validity_flags = 0x0Fu
+    };
+    ASSERT_TRUE(hks_flash_log_append_aux_env(&log, HKS_FLAG_UTC_SYNCED, 20000ULL, &aux) == 0);
+    ASSERT_TRUE(hks_flash_log_stop_session(&log, HKS_END_BUTTON_STOP, 1763852520000ULL, 40000ULL) == 0);
+
+    /* 3. Inject runtime NAND read/ECC error on session block -> clean ERR_FLASH_IO propagation */
+    uint8_t read_buf[256];
+    uint16_t got = 0u;
+    ASSERT_EQ_U32(hks_flash_log_read_bytes(&log, 9001ULL, 0u, sizeof(read_buf), read_buf, &got),
+                  HKS_STATUS_OK);
+    ASSERT_TRUE(got == sizeof(read_buf));
+
+    const uint16_t sess_blk = log.sessions[0].start_block;
+    hks_hal_mock_inject_bad_block(sess_blk, true);
+    ASSERT_TRUE(hks_hal_nand_read_page(sess_blk, 0u, 0u, read_buf, sizeof(read_buf)) != 0);
+    ASSERT_EQ_U32(hks_flash_log_read_bytes(&log, 9001ULL, 0u, sizeof(read_buf), read_buf, &got),
+                  HKS_STATUS_ERR_FLASH_IO);
+
+    hks_protocol_t proto;
+    hks_protocol_init(&proto, &log, 0x01020304u, 0x0100u);
+    uint8_t rsp[HKS_PROTO_MAX_TX_FRAME];
+    size_t rlen = 0u;
+    uint8_t sid_pl[8];
+    hks_put_u64_le(sid_pl, 9001ULL);
+    send_cmd_expect(&proto, HKS_CMD_GET_HEADER, 1u, sid_pl, 8u, HKS_STATUS_ERR_FLASH_IO, rsp, &rlen);
+
+    uint8_t rc_pl[14];
+    hks_put_u64_le(rc_pl, 9001ULL);
+    hks_put_u32_le(rc_pl + 8u, 0u);
+    hks_put_u16_le(rc_pl + 12u, 128u);
+    send_cmd_expect(&proto, HKS_CMD_READ_CHUNK, 2u, rc_pl, 14u, HKS_STATUS_ERR_FLASH_IO, rsp, &rlen);
+}
+
 int main(void) {
     printf("Running hockey_sensor M3 firmware test suite...\n");
     RUN_TEST(test_crc32_and_sha256_vectors);
@@ -1137,6 +1305,9 @@ int main(void) {
     RUN_TEST(test_session_index_compaction_64_sessions_and_page63_reboot);
     RUN_TEST(test_protocol_oversized_resync_and_no_memcpy_overlap);
     RUN_TEST(test_attitude_and_contract_edge_cases);
+    RUN_TEST(test_mmc5603nj_20bit_mag_range_and_roundtrip);
+    RUN_TEST(test_pmic_vbus_ilim_ship_mode_and_buck2_led_gating);
+    RUN_TEST(test_nand_init_failure_and_read_error_propagation);
     printf("ALL %d M3 TESTS PASSED\n", g_tests_run);
     return 0;
 }

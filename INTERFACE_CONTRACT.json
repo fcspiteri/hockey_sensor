@@ -101,8 +101,8 @@
       "unit": "uT",
       "wire_type": "int32",
       "analytics_type": "float64",
-      "operating_range": [-800.0, 800.0],
-      "tolerance": "0.006103515625 uT/LSB (100/16384 uT/LSB, 18-bit centered)"
+      "operating_range": [-3000.0, 3000.0],
+      "tolerance": "0.006103515625 uT/LSB (100/16384 uT/LSB, MMC5603NJ 20-bit centered [-524288, 524287], +/-30 G)"
     },
     "pressure": {
       "unit": "Pa",
@@ -167,7 +167,7 @@
       "ble_phy": "BLE 5.3 2M PHY"
     },
     "pmic": {
-      "part_number": "nPM1300",
+      "part_number": "NPM1300-CAAA-R7",
       "bus": "TWIM1",
       "i2c_addr_hex": "0x6B",
       "jeita_ntc": true
@@ -179,7 +179,7 @@
       "capacity_mah": 450.0
     },
     "flash": {
-      "part_number": "MX35UF1G24AD-Z4I",
+      "part_number": "W25N01GWZEIG",
       "capacity_mb": 128,
       "bus": "QSPI",
       "page_bytes": 2048,
@@ -201,14 +201,14 @@
         "accel_fs_g": 200.0
       },
       "magnetometer": {
-        "part_number": "MMC5983MA",
+        "part_number": "MMC5603NJ",
         "bus": "TWIM0",
         "i2c_addr_hex": "0x30",
         "odr_hz": 50,
-        "fs_ut": 800.0
+        "fs_ut": 3000.0
       },
       "barometer": {
-        "part_number": "LPS22DFTR",
+        "part_number": "LPS22HHTR",
         "bus": "TWIM0",
         "i2c_addr_hex": "0x5D",
         "odr_hz": 25
@@ -217,9 +217,9 @@
     "buses": {
       "SPIM4": "8 MHz SPI Mode 0/3 (<=10 MHz max), 1.8 V (LSM6DSOXTR, CS_IMU_N)",
       "SPIM1": "8 MHz SPI Mode 0, 1.8 V isolated <=10 MHz max (ADXL372BCCZ-RL7 DNP on baseline 0-15g build, CS_HIGHG_N)",
-      "TWIM0": "400 kHz I2C0 Fast Mode, 1.8 V (MMC5983MA 0x30, LPS22DFTR 0x5D [SDO/SA0=1V8; alt 0x5C])",
-      "TWIM1": "400 kHz I2C1 Fast Mode, 1.8 V (nPM1300 0x6B)",
-      "QSPI": "8 MHz 1-bit SPI NAND via SPIM3 on dedicated QSPI pins, 1.8 V (MX35UF1G24AD-Z4I 1 Gbit / 128 MiB SLC NAND, 998 usable blocks)",
+      "TWIM0": "400 kHz I2C0 Fast Mode, direct 1.8 V (MMC5603NJ 0x30, LPS22HHTR 0x5D [SDO/SA0=1V8; alt 0x5C])",
+      "TWIM1": "400 kHz I2C1 Fast Mode, 1.8 V (NPM1300-CAAA-R7 0x6B)",
+      "QSPI": "8 MHz 1-bit SPI NAND via SPIM3 on dedicated QSPI pins, 1.8 V (W25N01GWZEIG 1 Gbit / 128 MiB SLC SPI NAND, 1-bit on-die ECC, 998 usable blocks)",
       "USBD": "USB 2.0 Full-Speed 12 Mbps CDC-ACM via Korean Hroparts TYPE-C-31-M-12 (VBUS powered download + charging)",
       "BLE": "BLE 5.3 2M PHY 2.4 GHz (GATT NUS / L2CAP CoC secondary offload)"
     }
@@ -275,7 +275,7 @@
         "schema_ref": "#/schemas/aux_env_packet",
         "payload_bytes": 28,
         "struct_format": "<iiiIhHhHHH",
-        "description": "28 B payload (52 B frame, 50 Hz): MMC5983MA centered 18-bit mag, LPS22DFTR pressure_pa_x64, baro/batt temp, vbatt, soc, pmic_status, validity_flags"
+        "description": "28 B payload (52 B frame, 50 Hz): MMC5603NJ centered 20-bit mag [-524288, 524287] @ 0.006103515625 uT/LSB (+/-30 G), LPS22HHTR pressure_pa_x64, baro/batt temp, vbatt, soc, pmic_status, validity_flags"
       },
       "EVENT_MARKER": {
         "msg_type_hex": "0x05",
@@ -672,9 +672,9 @@
         "flags": { "type": "integer", "minimum": 0, "maximum": 255 },
         "seq": { "type": "integer", "minimum": 0, "maximum": 65535 },
         "timestamp_us": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
-        "mx_i32": { "type": "integer", "minimum": -131072, "maximum": 131071 },
-        "my_i32": { "type": "integer", "minimum": -131072, "maximum": 131071 },
-        "mz_i32": { "type": "integer", "minimum": -131072, "maximum": 131071 },
+        "mx_i32": { "type": "integer", "minimum": -524288, "maximum": 524287 },
+        "my_i32": { "type": "integer", "minimum": -524288, "maximum": 524287 },
+        "mz_i32": { "type": "integer", "minimum": -524288, "maximum": 524287 },
         "pressure_pa_x64": { "type": "integer", "minimum": 1920000, "maximum": 8000000 },
         "baro_temp_c_x100": { "type": "integer", "minimum": -4000, "maximum": 8500 },
         "vbatt_mv": { "type": "integer", "minimum": 2500, "maximum": 4400 },

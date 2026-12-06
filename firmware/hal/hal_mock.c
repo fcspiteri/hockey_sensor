@@ -49,10 +49,14 @@ typedef struct {
     size_t  usb_tx_tail;
     size_t  usb_tx_count;
 
-    bool    vbus_connected;
-    bool    button_pressed;
-    uint8_t led_mask;
-    bool    initialized;
+    bool     vbus_connected;
+    bool     button_pressed;
+    uint8_t  led_mask;
+    uint16_t vbus_ilim_ma;
+    bool     ship_mode_entered;
+    bool     buck2_enabled;
+    bool     nand_init_fail;
+    bool     initialized;
 } mock_state_t;
 
 static mock_state_t g_mock;
@@ -112,6 +116,10 @@ void hks_hal_mock_reset(void) {
     g_mock.baro_temp_c_x100 = 2140;
     g_mock.imu_temp_c_x100 = 2150;
     g_mock.highg_present = true;
+    g_mock.vbus_ilim_ma = 100u; /* nPM1300 VBUSINILIMSTARTUP default = 100 mA */
+    g_mock.ship_mode_entered = false;
+    g_mock.buck2_enabled = false;
+    g_mock.nand_init_fail = false;
     g_mock.initialized = true;
 }
 
@@ -294,6 +302,26 @@ void hks_hal_mock_set_button(bool pressed) {
     g_mock.button_pressed = pressed;
 }
 
+uint16_t hks_hal_mock_get_vbus_ilim_ma(void) {
+    return g_mock.vbus_ilim_ma;
+}
+
+bool hks_hal_mock_ship_mode_entered(void) {
+    return g_mock.ship_mode_entered;
+}
+
+bool hks_hal_mock_get_buck2_enabled(void) {
+    return g_mock.buck2_enabled;
+}
+
+uint8_t hks_hal_mock_get_led_mask(void) {
+    return g_mock.led_mask;
+}
+
+void hks_hal_mock_set_nand_init_fail(bool fail) {
+    g_mock.nand_init_fail = fail;
+}
+
 /* =========================================================================
  * Link-Time HAL Implementation
  * ========================================================================= */
@@ -405,7 +433,26 @@ int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
     return 0;
 }
 
+int hks_hal_pmic_set_vbus_ilim_ma(uint16_t ma) {
+    if (ma < 200u) {
+        g_mock.vbus_ilim_ma = 100u;
+    } else if (ma >= 1500u) {
+        g_mock.vbus_ilim_ma = 1500u;
+    } else {
+        g_mock.vbus_ilim_ma = (uint16_t)((ma / 100u) * 100u);
+    }
+    return 0;
+}
+
+int hks_hal_pmic_enter_ship_mode(void) {
+    g_mock.ship_mode_entered = true;
+    return 0;
+}
+
 int hks_hal_nand_init(void) {
+    if (g_mock.nand_init_fail) {
+        return -1;
+    }
     if (!g_mock.initialized) {
         hks_hal_mock_reset();
     }
@@ -569,4 +616,6 @@ bool hks_hal_button_pressed(void) {
 
 void hks_hal_led_set(uint8_t color_mask) {
     g_mock.led_mask = color_mask;
+    const bool any_on = ((color_mask & (uint8_t)(HKS_LED_GREEN | HKS_LED_AMBER | HKS_LED_RED)) != 0u);
+    g_mock.buck2_enabled = any_on;
 }

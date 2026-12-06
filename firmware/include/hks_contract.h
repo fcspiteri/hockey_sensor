@@ -33,11 +33,13 @@ extern "C" {
 #define HKS_GRAVITY_MPS2_F         9.80665f
 
 /* Exact sensor scales locked in INTERFACE_CONTRACT.json & docs/architecture.md */
-#define HKS_ACCEL_SCALE_MPS2_PER_LSB   (9.80665f / 2048.0f)
+#define HKS_ACCEL_SCALE_MPS2_PER_LSB   (9.80665f / 2048.0f) /* LSM6DSOXTR +/-16g */
 #define HKS_GYRO_SCALE_RADS_PER_LSB    0.0012217304763960306f /* LSM6DSOXTR 70.0 mdps/LSB @ +/-2000 dps */
 #define HKS_HIGH_G_SCALE_MPS2_PER_LSB  0.980665f
-#define HKS_MAG_SCALE_UT_PER_LSB       (100.0f / 16384.0f)
-#define HKS_PRESSURE_PA_PER_LSB        0.015625
+#define HKS_MAG_SCALE_UT_PER_LSB       (100.0f / 16384.0f) /* MMC5603NJ +/-30 G, 20-bit centered [-524288, +524287] @ 16384 counts/G */
+#define HKS_MAG_RAW_MIN                (-524288)
+#define HKS_MAG_RAW_MAX                (524287)
+#define HKS_PRESSURE_PA_PER_LSB        0.015625 /* LPS22HHTR (0x5D): 1/64 Pa/LSB (Pa*64) */
 
 /* Binary flash frame dimensions */
 #define HKS_FRAME_HDR_BYTES            20u
@@ -92,7 +94,7 @@ extern "C" {
 #define HKS_GET_DEVICE_STATUS_RSP_BYTES    24u
 #define HKS_SET_UTC_TIME_BYTES             8u
 
-/* W25N01JW 1 Gbit (128 MiB) SLC QSPI NAND geometry & partition map */
+/* W25N01GWZEIG 1 Gbit (128 MiB) SLC SPI NAND geometry & partition map (1-bit on-die ECC) */
 #define HKS_NAND_PAGE_BYTES                2048u
 #define HKS_NAND_OOB_BYTES                 64u
 #define HKS_NAND_PAGES_PER_BLOCK           64u
@@ -216,7 +218,7 @@ typedef enum {
     HKS_STATUS_ERR_INVALID_PARAM    = 0x09
 } hks_status_code_t;
 
-/* nPM1300 primary status flags in bits [7:0] (shared by AUX_ENV and GET_DEVICE_STATUS) */
+/* NPM1300-CAAA-R7 primary status flags in bits [7:0] (shared by AUX_ENV and GET_DEVICE_STATUS; PMIC_INT P1.05 active-HIGH push-pull GPOIRQ, no pull) */
 typedef enum {
     HKS_PMIC_VBUS_PRESENT = (1u << 0),
     HKS_PMIC_CHARGING     = (1u << 1),
