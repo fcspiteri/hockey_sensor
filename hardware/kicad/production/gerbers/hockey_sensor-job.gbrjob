@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-05T14:10:13-08:00"
+    "CreationDate": "2026-12-05T17:15:26-08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -118,9 +118,9 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.11,
+      "Thickness": 0.1,
       "Material": "FR4",
-      "DielectricConstant": "4.2",
+      "DielectricConstant": "4.1",
       "LossTangent": "0.02",
       "Name": "F.Cu/In1.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to In1.Cu)"
@@ -132,7 +132,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.455,
+      "Thickness": 0.55,
       "Material": "FR4",
       "DielectricConstant": "4.5",
       "LossTangent": "0.02",
@@ -146,9 +146,9 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.11,
+      "Thickness": 0.1,
       "Material": "FR4",
-      "DielectricConstant": "4.2",
+      "DielectricConstant": "4.1",
       "LossTangent": "0.02",
       "Name": "In2.Cu/B.Cu",
       "Notes": "Type: dielectric layer 3 (from In2.Cu to B.Cu)"

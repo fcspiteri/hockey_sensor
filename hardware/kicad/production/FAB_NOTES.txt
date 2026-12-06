@@ -1,53 +1,69 @@
-HOCKEY SENSOR REV A — TURNKEY 4-LAYER PCBA FABRICATION & ASSEMBLY NOTES
-=======================================================================
+HOCKEY SENSOR REV 1.0 (HKS REV1.0) — TURNKEY 4-LAYER PCBA FABRICATION & ASSEMBLY NOTES
+======================================================================================
 
 1. BARE-BOARD PCB SPECIFICATIONS
 --------------------------------
-- Board Outline:        38.00 mm x 28.00 mm rectangular profile on Edge.Cuts
+- Board Outline:        38.00 mm x 28.00 mm rectangular profile on Edge.Cuts (Board Silk: HKS REV1.0)
 - Layer Count:          4 copper layers (F.Cu, In1.Cu, In2.Cu, B.Cu)
 - Finished Thickness:   0.80 mm +/- 10%
-- Base Material:        FR-4 High-Tg (Tg >= 170 C, e.g., Isola 370HR or Shengyi S1000-2M), Er ~ 4.2 at 2.4 GHz
+- Base Material:        FR-4 High-Tg (Tg >= 170 C, e.g., Isola 370HR or Shengyi S1000-2M)
 - Copper Weights:
     * L1 (F.Cu):        1.0 oz (35 um) finished
     * L2 (In1.Cu):      0.5 oz (17.5 um) — solid /GND reference plane (8.0 x 8.0 mm top-right RF keepout, 0 signal tracks)
     * L3 (In2.Cu):      0.5 oz (17.5 um) — /VDD_1V8 power plane + signal routing (8.0 x 8.0 mm top-right RF keepout)
     * L4 (B.Cu):        1.0 oz (35 um) finished — bottom signal routing (no B.Cu /GND pour; 8.0 x 8.0 mm top-right RF keepout)
-- Stackup & Impedance:
+- Stackup & Impedance (Synced with .kicad_pcb):
     * JLCPCB 4-Layer Impedance Stackup: JLC04081H-3313 (0.80 mm finished, ENIG)
-    * L1 to L2 Prepreg: 0.10 mm (3313 prepreg)
-    * L2 to L3 Core:    0.55 mm FR-4 core
-    * L3 to L4 Prepreg: 0.10 mm (3313 prepreg)
+    * L1 to L2 Prepreg: 0.10 mm (3313 prepreg, Er = 4.1)
+    * L2 to L3 Core:    0.55 mm FR-4 core (Er = 4.5)
+    * L3 to L4 Prepreg: 0.10 mm (3313 prepreg, Er = 4.1)
 - Controlled Impedance:
     * 50 Ohm +/- 10% single-ended microstrip on L1 (F.Cu) referenced to L2 (In1.Cu): 0.22 mm trace width (RF_ANT_OUT, RF_MATCH_MID, RF_ANT_FEED)
     * 90 Ohm +/- 10% differential on USB_D_P / USB_D_N (0.15 mm traces)
 - Minimum Design Rules:
-    * Min Trace / Space:       0.127 mm / 0.127 mm (5 mil / 5 mil) general; 0.095 mm local U1 aQFN-94 BGA/POFV fanout clearance
-    * Min Via Drill / Pad:     0.15 mm drill / 0.30 mm pad (0.075 mm annular ring) POFV on U1 inner BGA pads; 0.30 mm drill / 0.45 mm pad general & EP thermal vias (0.075 mm annular ring)
-    * Min Hole-to-Copper:      0.14 mm
+    * Min Trace / Space:       0.127 mm / 0.127 mm (5 mil / 5 mil) general; 0.095 mm local POFV fanout clearance on U1 (aQFN-94, 0.40 mm pitch) and U2 (NPM1300-CAAA-R7 WLCSP-35, 0.419 x 0.440 mm anisotropic pitch) enforced via hockey_sensor.kicad_dru
+    * Min Via Drill / Pad:     0.15 mm drill / 0.30 mm pad (0.075 mm annular ring) POFV on U1 inner BGA pads and 6 active inner U2 WLCSP-35 pads (B6, C6, D6, C3, D3, D4; U2 WLCSP has NO exposed pad; 0 via-in-pad on U5 WLCSP-4); 0.30 mm drill / 0.45 mm pad general & U1/U7 EP thermal vias (0.075 mm annular ring)
+    * Min Hole-to-Copper:      >= 0.25 mm on ALL NPTH mechanical holes across all 4 copper layers (enforced via hockey_sensor.kicad_dru); 0.14 mm general PTH/via drill clearance
     * Copper-to-Edge:          0.25 mm
 - Surface Finish:       ENIG (Electroless Nickel Immersion Gold, 2-3 uin Au over 120-240 uin Ni)
-- Solder Mask:          Matte Black or Green LPI both sides, 0.04 mm max expansion, 0.08 mm min web
-- Via Protection (REQ): **JLCPCB Via-in-Pad (POFV — IPC-4761 Type VII Epoxy Filled & Capped Copper Overplated)** MUST BE ENABLED at order checkout (0.15/0.30 mm U1 BGA pad vias + 0.30/0.45 mm thermal vias in U1, U2, U7 exposed pads).
+- Solder Mask (LOCKED): **Green LPI ONLY** both sides (strictly green solder mask required for fine-pitch solder mask dam width); 0.030 mm mask expansion (pad_to_mask_clearance = 0.030 mm), >= 0.110 mm minimum solder mask web across U5 (MMC5603NJ WLCSP-4, 0.40 mm pitch) and >= 0.139 mm across U2 (NPM1300-CAAA-R7 WLCSP-35, 0.419 x 0.440 mm pitch)
+- Via Protection (REQ): **JLCPCB Via-in-Pad (POFV — IPC-4761 Type VII Epoxy Filled & Capped Copper Overplated)** MUST BE ENABLED at order checkout (0.15/0.30 mm U1 inner aQFN-94 pads + 6 active inner U2 WLCSP-35 pads [B6, C6, D6, C3, D3, D4] + 0.30/0.45 mm thermal vias in U1 and U7 exposed pads; U2 WLCSP-35 has no exposed pad; 0 via-in-pad on U5 WLCSP-4).
 - Panelization / Rails: Add 5 mm breakaway tooling rails on Edge.Cuts for JLCPCB turnkey SMT assembly (component keepout around edge zone).
-- Silkscreen:           White epoxy ink on F.Silkscreen (RefDes, Pin-1 dots, Frame S triad), clipped away from exposed pads/mask openings
+- Silkscreen:           White epoxy ink on F.Silkscreen (RefDes, Frame S triad, HKS REV1.0, and unambiguous F.SilkS Pin-1/A1 dots / cathode bars / Feed bar on ALL polarized components: U1, U2, U3, U5, U6, U7, U10, Q1, D1, D2, LD1, LD2, Y1, A1), clipped away from exposed pads/mask openings
 - Electrical Test:      100% flying-probe netlist continuity & isolation test against IPC-356 / Gerber netlist
 - Special Mechanical Drills / Slots:
-    * J1 (HRO TYPE-C-31-M-12, C165948): 4x PTH oval shield slots (0.60x1.70 mm) + 2x 0.65 mm NPTH alignment holes
+    * J1 (HRO TYPE-C-31-M-12, C165948): 2x 0.60x1.70 mm + 2x 0.60x1.20 mm PTH oval shield slots + 2x 0.65 mm NPTH alignment holes
     * J2 (TC2050-IDC-NL):      3x 0.991 mm NPTH alignment holes (10x bare ENIG pogo pads, NO solder paste)
     * MH1..MH4:                4x 1.50 mm NPTH corner mounting holes (M1.4)
 
 2. SMT ASSEMBLY (PCBA) NOTES
 ----------------------------
-- Assembly Side:        Single-sided TOP (F.Cu) SMT assembly only. Bottom side (B.Cu) must remain completely flat for LiPo battery stackup.
-- BOM Files:            hockey_sensor_pcba_bom.csv (full) / hockey_sensor_pcba_bom_populated_only.csv (JLCPCB upload; 100% populated parts assigned in-stock LCSC Cxxxxxx PNs)
-- Centroid / CPL Files: hockey_sensor_cpl_pick_and_place.csv (full) / hockey_sensor_cpl_populated_only.csv (JLCPCB upload; units: mm, Top layer, L4=90 deg, L5=270 deg, LD1/LD2=0 deg)
-- Orientation Review:   Visually verify all polarized diodes/LEDs, QFN/BGA ICs (U1, U2, U3, U5 [F.SilkS Pin 1 dot at top-left], U6, U7, U8, U9, U10), J1, Y1/Y2, and inductors/LEDs (L4=90 deg, L5=270 deg, LD1/LD2 [0 deg, Pin 1=K, F.SilkS cathode bar on left]) in JLCPCB's 3D PCBA preview before placing the order.
-- Do Not Populate (DNP):
-    * U4 (ADXL372BCCZ-RL7 high-g accelerometer — DNP on 0-15g baseline build)
-    * C28 (0.8 pF 0402 RF shunt tuning pad — leave unpopulated for initial build)
-    * RT1 (NCU15XH103F60RC backup NTC — DNP; BT1 pack has integrated 10k B=3380K NTC)
-    * J2 (TC2050-IDC-NL Tag-Connect pogo footprint — no physical connector part, no paste)
+- Assembly Side:        Single-sided TOP (F.Cu) SMT assembly only. Bottom side (B.Cu) must remain completely flat for LiPo battery stackup (B_Paste Gerber is empty).
+- BOM Files & Live Stock:
+    * hockey_sensor_pcba_bom.csv (full: 38 lines, 74 electrical/pad items = 70 populated + 4 DNP)
+    * hockey_sensor_pcba_bom_populated_only.csv (JLCPCB turnkey upload: **34 lines, 70 populated parts — 100% (34/34) LIVE IN-STOCK on JLCPCB SMT**, 0 out-of-stock parts; 9 Basic, 2 Preferred Extended, 23 Extended feeders; lowest stock: U2 C25346894 NPM1300-CAAA-R7 = 113 pcs)
+    * Core IC Upgrades (100% In-Stock): U2 -> NPM1300-CAAA-R7 (C25346894, WLCSP-35), U5 -> MMC5603NJ (C404328, WLCSP-4, native 1.8 V I2C0 w/ C15 upgraded to 4.7 uF 25 V 0603 C90057), U6 -> LPS22HHTR (C2827824, ST DM00386636_1 HLGA-10), U7 -> W25N01GWZEIG (C2940194, WSON-8-EP; verified pin-compatible in-stock alternate GD5F1GQ5REYIGR C2927042)
+    * Obsolete Parts Removed: U4, C14, R10 (high-g IMU); U8, U9, R15, R16, R17, R20, C17, C18 (obsolete 3.0 V magnetometer level shifters & CAP cap)
+- Centroid / CPL Files: hockey_sensor_cpl_pick_and_place.csv / hockey_sensor_cpl_populated_only.csv (JLCPCB upload; units: mm, Top layer, 70 populated parts) — **PRE-CORRECTED** for JLCPCB/EasyEDA 0 deg component conventions (`JLC_Rot = (KiCad_PCB_Rot + delta_rot) % 360`, CCW+):
+    * Q1  (C2759893, DMG1024UV-7):      delta_rot = +270 deg  (PCB 0 deg -> CPL 270 deg)
+    * U10 (C22390021, TPD4E05U06DQAR):  delta_rot = +270 deg  (PCB 0 deg -> CPL 270 deg)
+    * J1  (C165948, TYPE-C-31-M-12):    delta_rot = +0 deg, Mid Y origin offset = +1.424 mm (KiCad Mid Y -116.8500 mm -> CPL Mid Y -115.4260 mm, Mid X = 130.0000 mm)
+    * Upgraded ICs & C15 (all verified delta_rot = +0 deg vs live EasyEDA 0 deg footprints):
+        - U2  (C25346894, NPM1300-CAAA-R7, WLCSP-35): at (123.70, 108.50), PCB 180 deg -> CPL 180 deg
+        - U5  (C404328, MMC5603NJ, WLCSP-4):          at (139.20, 95.20),  PCB 0 deg -> CPL 0 deg
+        - C15 (C90057, 4.7uF 25V 0603, U5 VDD_1V8):   at (137.45, 95.20),  PCB 90 deg -> CPL 90 deg
+        - U6  (C2827824, LPS22HHTR, HLGA-10):         PCB 0 deg -> CPL 0 deg
+        - U7  (C2940194, W25N01GWZEIG, WSON-8-EP):    PCB 0 deg -> CPL 0 deg
+    * All other populated parts (U1, U3 [rebuilt ST 3.0x2.5 mm], Y1 [Top-View CCW, 90 deg], Y2, A1 [Walsin 2-pad 1206, 0 deg], SW1, D1, D2, LD1/LD2 [0 deg, Pin 1=K], L1-L6 [L4=90 deg, L5=270 deg], R1-R9/R11-R14/R18-R19, C1-C13/C16/C19-C27/C29-C36 [C35=270 deg, C36=90 deg]): delta_rot = +0 deg, origin offset = 0
+- Orientation Review:   Even with pre-corrected CPL files, visually confirm all polarized parts against their F.SilkS Pin-1/A1 dots (U1, U2 [180 deg], U3, U5 [0 deg], U6, U7, U10, Q1, Y1), F.SilkS cathode bars (D1, D2, LD1, LD2 — Pin 1=K on left), A1 Feed bar (Pad 1=Feed left, Pad 2=NC anchor right), and J1 USB-C alignment in JLCPCB's 3D PCBA preview before placing the order.
+- Do Not Populate (DNP) — 4 Electrical/Pad Items Only (U4, C14, R10, U8, U9, R15, R16, R17, R20, C17, C18 permanently removed):
     * BT1 (Solder pads for off-board 3.7 V 450 mAh LiPo cell leads: VBAT / NTC / GND)
+    * C28 (0.8 pF 0402 RF shunt tuning pad — leave unpopulated for initial build)
+    * J2  (TC2050-IDC-NL Tag-Connect pogo footprint — no physical connector part, no paste)
+    * RT1 (NCU15XH103F60RC backup NTC — DNP; BT1 pack has integrated 10k B=3380K NTC)
+- Non-Electrical PCB Features (not in BOM/CPL):
     * FID1, FID2, FID3 (1.0 mm ENIG optical fiducials with 2.0 mm mask opening)
     * MH1, MH2, MH3, MH4 (1.50 mm NPTH M1.4 mounting holes)
-- X-Ray Inspection:     100% AXI inspection required on U1 (nRF5340-QKAA aQFN-94, 0.40 mm pitch), U2 (nPM1300-QEAA QFN-32), U3 (LSM6DSOXTR LGA-14), and U7 (MX35UF1G24AD-Z4I WSON-8) to verify zero solder bridges and < 25% voiding on central thermal pads.
+- X-Ray Inspection & Mechanical Underfill:
+    * 100% AXI inspection required on U1 (nRF5340-QKAA aQFN-94, 0.40 mm pitch), U2 (NPM1300-CAAA-R7 WLCSP-35, 0.419 x 0.440 mm pitch), U3 (LSM6DSOXTR LGA-14), U5 (MMC5603NJ WLCSP-4, 0.40 mm pitch), and U7 (W25N01GWZEIG WSON-8-EP) to verify zero solder bridges, uniform WLCSP ball collapse, and < 25% voiding on U1/U7 central thermal pads.
+    * Post-reflow capillary epoxy underfill (e.g., Henkel Loctite Eccobond) required under U2 (WLCSP-35) and U5 (WLCSP-4), plus corner-stake epoxy on U1, U7, and J1, for >200 g hockey impact survivability.

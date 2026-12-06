@@ -52,10 +52,9 @@
         "nRF5340-QKAA",
         "LSM6DSOXTR",
         "ADXL372BCCZ-RL7 (DNP)",
-        "LPS22DFTR",
-        "MX35UF1G24AD-Z4I",
-        "PCA9306DCUR_VREF1",
-        "SN74AXC1T45DRLR_VCCA",
+        "MMC5603NJ",
+        "LPS22HHTR",
+        "W25N01GWZEIG",
         "Q1_DMG1024UV-7_GATES"
       ]
     },
@@ -66,13 +65,9 @@
       "max_current_ma": 200,
       "efficiency": 0.9,
       "loads": [
-        "MMC5983MA_VDD",
-        "MMC5983MA_VDDIO",
-        "PCA9306DCUR_VREF2",
-        "SN74AXC1T45DRLR_VCCB",
         "LD1_LD2_STATUS_ANODES"
       ],
-      "rationale": "MMC5983MA requires 2.8-3.6 V on both VDD and VDDIO (interfaced via PCA9306DCUR and SN74AXC1T45DRLR), and green/red status LEDs LD1/LD2 (Vf=2.0-2.4 V) require 3.0 V anode supply switched by low-side N-MOSFET Q1 driven from 1.8 V GPIOs."
+      "rationale": "Green/red status LEDs LD1/LD2 (Vf=2.0-2.4 V) require 3.0 V anode supply via 1 kOhm resistors switched by low-side N-MOSFET Q1 driven from 1.8 V GPIOs. MMC5603NJ runs natively on BUCK1 1.8 V (no 3.0 V level shifters required); BUCK2 can be software-disabled via PMIC I2C during deep standby."
     }
   },
   "buses": {
@@ -124,15 +119,14 @@
           "accel_fs_g": 200.0
         }
       ],
-      "notes": "Isolated from SPIM4 due to ADXL372 10 MHz max SCLK limit; cpunet default uart0 disabled in DTS."
+      "notes": "Isolated from SPIM4 due to ADXL372 10 MHz max SCLK limit; U4/C14/R10 removed in Rev 1.0 single-IMU baseline (pins NC on schematic); cpunet default uart0 disabled in DTS."
     },
     "TWIM0": {
       "protocol": "I2C",
       "mode": "Fast Mode",
       "clock_hz": 400000,
       "voltage_v": 1.8,
-      "secondary_translated_voltage_v": 3.0,
-      "level_translator_ic": "PCA9306DCUR",
+      "direct_1v8_bus": true,
       "pullup_ohms": 4700,
       "silicon_instance": "TWIM0",
       "peripheral_id": 8,
@@ -143,21 +137,25 @@
       },
       "devices": [
         {
-          "part_number": "MMC5983MA",
+          "part_number": "MMC5603NJ",
+          "package": "WLCSP-4 (0.8x0.8mm, 0.40mm pitch)",
           "i2c_addr_hex": "0x30",
+          "product_id_hex": "0x10",
           "odr_hz": 50,
-          "fs_ut": 800.0,
-          "rail_v": 3.0,
-          "via_translator": "PCA9306DCUR (1.8 V <-> 3.0 V)",
-          "strapping": "SPI_CS tied to VDD_3V0"
+          "fs_ut": 3000.0,
+          "rail_v": 1.8,
+          "bypass_cap": "C15 = 4.7 uF 25 V 0603 (GRM188R61E475KE11D, >=2.2 uF required per MEMSIC datasheet p. 5)",
+          "notes": "Native 1.8 V I2C0 magnetometer (A1=VSA/GND, A2=SCL, B1=VDD_1V8, B2=SDA); direct 1.8 V connection without level shifters; no CAP pin and no I2C INT pin (polled @ 50 Hz)."
         },
         {
-          "part_number": "LPS22DFTR",
+          "part_number": "LPS22HHTR",
+          "package": "HLGA-10 (2.0x2.0mm, ST DM00386636_1)",
           "i2c_addr_hex": "0x5D",
           "alt_i2c_addr_hex": "0x5C",
+          "who_am_i_hex": "0xB3",
           "odr_hz": 25,
           "rail_v": 1.8,
-          "strapping": "SDO/SA0 (Pin 5) and CS (Pin 6) tied to VDD_1V8; INT_DRDY (Pin 7) -> P1.04; GND (Pin 9) -> GND"
+          "strapping": "SDO/SA0 (Pin 5) and CS (Pin 6) tied to VDD_1V8 -> 0x5D; RES (Pin 3) and GND (Pins 8, 9) -> GND; INT_DRDY (Pin 7) -> P1.04"
         }
       ]
     },
@@ -179,7 +177,8 @@
       "devices": [
         {
           "part_number": "nPM1300",
-          "full_part_number": "nPM1300-QEAA-R",
+          "full_part_number": "NPM1300-CAAA-R7",
+          "package": "WLCSP-35 (2.4x3.1mm, 5x7 anisotropic 0.419x0.440mm pitch)",
           "i2c_addr_hex": "0x6B",
           "jeita_ntc": true
         }
@@ -193,7 +192,7 @@
       "silicon_instance": "SPIM3",
       "peripheral_id": 12,
       "base_address": "0x4000C000",
-      "silicon_note": "Retains contract bus key 'QSPI' for 1-to-1 INTERFACE_CONTRACT.json parity. On nRF5340 silicon, QSPI.CINSTRCONF executes strictly on a single data line (IO0/IO1, <= 8 payload bytes) and QSPI EasyDMA READ4O/PP4O hard-codes 24-bit addresses vs W25N01JW's 16-bit column address. Furthermore, nRF5340 SPIM0..SPIM3 are hardware-capped at 8 MHz max SCLK (only SPIM4 supports higher SCLK rates). Therefore M3 firmware drives W25N01JW over the dedicated P0.13..P0.18 pins using SPIM3 (Peripheral ID 12, 0x4000C000, 8 MHz / 8 Mbps / ~1.0 MB/s wire rate 1-bit SPI NAND mode with P0.13=MOSI/SI, P0.14=MISO/SO, P0.15=/WP held 1V8, P0.16=/HOLD held 1V8, P0.17=SCK, P0.18=FLASH_CS_N), which easily sustains 8,044 B/s logging and 650 KB/s USB FS read offload and has zero ID conflict with TWIM0(8), SPIM1(9), SPIM4(10), or TWIM2(11) — or alternatively hybrid QSPI (CINSTRCONF for control + READOC=READ 0x03 1-bit 24-bit [16b CA + 8b dummy]) as an optional faster read alternative.",
+      "silicon_note": "Retains contract bus key 'QSPI' for 1-to-1 INTERFACE_CONTRACT.json parity. On nRF5340 silicon, QSPI.CINSTRCONF executes strictly on a single data line (IO0/IO1, <= 8 payload bytes) and QSPI EasyDMA READ4O/PP4O hard-codes 24-bit addresses vs W25N01GWZEIG's 16-bit column address. Furthermore, nRF5340 SPIM0..SPIM3 are hardware-capped at 8 MHz max SCLK (only SPIM4 supports higher SCLK rates). Therefore M3 firmware drives W25N01GWZEIG (JEDEC 0xEF 0xBA 0x21, on-die 1-bit/528B ECC) over the dedicated P0.13..P0.18 pins using SPIM3 (Peripheral ID 12, 0x4000C000, 8 MHz / 8 Mbps / ~1.0 MB/s wire rate 1-bit SPI NAND mode with P0.13=MOSI/SI, P0.14=MISO/SO, P0.15=/WP held 1V8, P0.16=/HOLD held 1V8, P0.17=SCK, P0.18=FLASH_CS_N), which easily sustains 8,044 B/s logging and 650 KB/s USB FS read offload and has zero ID conflict with TWIM0(8), SPIM1(9), SPIM4(10), or TWIM2(11) — or alternatively hybrid QSPI (CINSTRCONF for control + READOC=READ 0x03 1-bit 24-bit [16b CA + 8b dummy]) as an optional faster read alternative.",
       "pins": {
         "IO0": { "pin": "P0.13", "ball": "AL5", "drive": "H0H1", "spim3_role": "MOSI / SI" },
         "IO1": { "pin": "P0.14", "ball": "AK8", "drive": "H0H1", "spim3_role": "MISO / SO" },
@@ -204,8 +203,10 @@
       },
       "devices": [
         {
-          "part_number": "MX35UF1G24AD-Z4I",
-          "full_part_number": "MX35UF1G24AD-Z4I",
+          "part_number": "W25N01GWZEIG",
+          "full_part_number": "W25N01GWZEIG",
+          "alternate_part_number": "GD5F1GQ5REYIGR",
+          "jedec_id_hex": "0xEFBA21",
           "capacity_mb": 128,
           "page_bytes": 2048,
           "block_bytes": 131072,
@@ -246,7 +247,7 @@
       "active": "rising",
       "max_freq_hz": 200,
       "near_radio": false,
-      "function": "ICM-42688-P INT1 FIFO watermark (20 samples @ 10 Hz; INT_CONFIG=0x1B programs INT1/INT2 push-pull active-high at init)"
+      "function": "LSM6DSOXTR INT1 FIFO watermark (push-pull active-high)"
     },
     "IMU_INT2": {
       "pin": "P0.05",
@@ -255,7 +256,7 @@
       "active": "rising",
       "max_freq_hz": 200,
       "near_radio": false,
-      "function": "ICM-42688-P INT2 DRDY / Wake-on-Motion (INT_CONFIG=0x1B programs INT1/INT2 push-pull active-high at init)"
+      "function": "LSM6DSOXTR INT2 DRDY / Wake-on-Motion (push-pull active-high)"
     },
     "ADXL_INT1": {
       "pin": "P0.06",
@@ -264,7 +265,7 @@
       "active": "rising",
       "max_freq_hz": 100,
       "near_radio": false,
-      "function": "ADXL372 INT1 Instant-On impact wake (>12 g)"
+      "function": "ADXL372 INT1 Instant-On impact wake (>12 g; NC on Rev 1.0 single-IMU baseline)"
     },
     "ADXL_INT2": {
       "pin": "P0.07",
@@ -273,18 +274,18 @@
       "active": "rising",
       "max_freq_hz": 50,
       "near_radio": false,
-      "function": "ADXL372 INT2 FIFO watermark"
+      "function": "ADXL372 INT2 FIFO watermark (NC on Rev 1.0 single-IMU baseline)"
     },
     "MAG_INT": {
       "pin": "P1.01",
       "ball": "P2",
-      "direction": "input",
-      "active": "rising",
-      "max_freq_hz": 50,
+      "direction": "unused",
+      "active": "none",
+      "max_freq_hz": 0,
       "near_radio": true,
       "drive": "S0S1",
-      "level_translator": "SN74AXC1T45DRLR (3.0 V -> 1.8 V)",
-      "function": "MMC5983MA INT DRDY (50 Hz <= 10 kHz near-radio limit)"
+      "status": "Spare / NC (no_connect on schematic)",
+      "function": "Spare / unused in Rev 1.0 (MMC5603NJ WLCSP-4 has no I2C INT pin; polled over I2C0 @ 50 Hz; former SN74AXC1T45DRLR U9 removed)"
     },
     "BARO_INT": {
       "pin": "P1.04",
@@ -294,7 +295,7 @@
       "max_freq_hz": 25,
       "near_radio": true,
       "drive": "S0S1",
-      "function": "BMP581 INT DRDY/FIFO (25 Hz <= 10 kHz near-radio limit)"
+      "function": "LPS22HHTR INT_DRDY (25 Hz <= 10 kHz near-radio limit)"
     },
     "PMIC_INT": {
       "pin": "P1.05",
@@ -304,7 +305,7 @@
       "max_freq_hz": 10,
       "near_radio": true,
       "drive": "S0S1",
-      "function": "nPM1300 GPIO0 event/fault IRQ (<= 10 kHz near-radio limit)"
+      "function": "NPM1300-CAAA-R7 GPIO0 (Ball D6) event/fault IRQ (<= 10 kHz near-radio limit)"
     },
     "BTN_USER_N": {
       "pin": "P1.06",
@@ -325,7 +326,7 @@
       "max_freq_hz": 10,
       "near_radio": true,
       "drive": "S0S1",
-      "function": "Drives Q1A (NTZD3154NT1G) low-side N-MOSFET gate switching LD1 green LED on BUCK2 3.0 V via 1 kOhm (<= 10 kHz, 1.8 V GPIO safe)"
+      "function": "Drives Q1A (DMG1024UV-7) low-side N-MOSFET gate switching LD1 green LED on BUCK2 3.0 V via 1 kOhm (<= 10 kHz, 1.8 V GPIO safe)"
     },
     "LED_STATUS_R": {
       "pin": "P1.08",
@@ -335,14 +336,14 @@
       "max_freq_hz": 10,
       "near_radio": true,
       "drive": "S0S1",
-      "function": "Drives Q1B (NTZD3154NT1G) low-side N-MOSFET gate switching LD2 red/amber LED on BUCK2 3.0 V via 1 kOhm (<= 10 kHz, 1.8 V GPIO safe)"
+      "function": "Drives Q1B (DMG1024UV-7) low-side N-MOSFET gate switching LD2 red/amber LED on BUCK2 3.0 V via 1 kOhm (<= 10 kHz, 1.8 V GPIO safe)"
     }
   },
   "pmic_dedicated_signals": {
-    "SHPHLD": "SW1 (EVPAWCD4A) tactile switch -> nPM1300 SHPHLD (VBAT-pulled) and D2 (BAT54WS) cathode; D2 anode -> P1.06 BTN_USER_N with 100 kOhm pull-up to 1.8 V (VBAT reverse-biases D2 when open; SW1 press pulls SHPHLD & P1.06 low; SHPHLD press/release events also fire via nPM1300 GPIO0 GPOIRQ -> P1.05 PMIC_INT + TWIM2 EVENTSSHPHLD)",
-    "GPIO1": "Spare / unconnected (nPM1300 GPIOMODE[n] has no SHPHLD mirror mode)",
-    "NTC": "502535 integrated 10 kOhm (B=3380 K) NTC -> nPM1300 NTC pin (JEITA 0-45 degC; PCB RT1 DNI)",
-    "VBUS": "GCT USB4720-03-A VBUS -> D1 TVS -> C_VBUS (4.7 uF 25 V 0603) -> nPM1300 VBUSIN + nRF5340 VBUS (A5)"
+    "SHPHLD": "SW1 (SKRPABE010) tactile switch -> NPM1300-CAAA-R7 SHPHLD (Ball D4, VBAT-pulled) and D2 (BAT54WS-7-F) cathode; D2 anode -> P1.06 BTN_USER_N with 100 kOhm pull-up to 1.8 V (VBAT reverse-biases D2 when open; SW1 press pulls SHPHLD & P1.06 low; SHPHLD press/release events also fire via nPM1300 GPIO0 Ball D6 GPOIRQ -> P1.05 PMIC_INT + TWIM2 EVENTSSHPHLD)",
+    "GPIO1": "Spare / unconnected (Ball E6; nPM1300 GPIOMODE[n] has no SHPHLD mirror mode)",
+    "NTC": "502535 integrated 10 kOhm (B=3380 K) NTC -> NPM1300-CAAA-R7 NTC (Ball D3; JEITA 0-45 degC; PCB RT1 DNI)",
+    "VBUS": "Korean Hroparts TYPE-C-31-M-12 VBUS -> D1 TVS -> C19 (4.7 uF 25 V 0603) -> NPM1300-CAAA-R7 VBUS (Balls B1/B2); VBUSOUT (Ball C3, C31 1.0 uF) -> nRF5340 VBUS (Ball A5, local C34 4.7 uF)"
   },
   "debug_interface": {
     "protocol": "SWD",
@@ -361,6 +362,6 @@
       [0.0, -1.0, 0.0],
       [1.0, 0.0, 0.0]
     ],
-    "aligned_sensors": ["ICM-42688-P", "ADXL372", "MMC5983MA"]
+    "aligned_sensors": ["LSM6DSOXTR", "MMC5603NJ"]
   }
 }

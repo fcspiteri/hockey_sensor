@@ -137,12 +137,13 @@ class TestHardwareFilesAndPinmux(unittest.TestCase):
         self.assertLessEqual(buses["SPIM1"]["clock_hz"], 10_000_000)
         self.assertEqual(buses["SPIM1"]["devices"][0]["part_number"], "ADXL372")
 
-        # TWIM0 devices & addresses
+        # TWIM0 devices & addresses (native 1.8 V direct I2C0 — no level translator)
         twim0_devs = {d["part_number"]: d for d in buses["TWIM0"]["devices"]}
-        self.assertEqual(twim0_devs["MMC5983MA"]["i2c_addr_hex"], "0x30")
-        self.assertEqual(twim0_devs["MMC5983MA"]["rail_v"], 3.0)
-        self.assertEqual(twim0_devs["LPS22DFTR"]["i2c_addr_hex"], "0x5D")
-        self.assertEqual(buses["TWIM0"]["level_translator_ic"], "PCA9306DCUR")
+        self.assertEqual(twim0_devs["MMC5603NJ"]["i2c_addr_hex"], "0x30")
+        self.assertEqual(twim0_devs["MMC5603NJ"]["rail_v"], 1.8)
+        self.assertEqual(twim0_devs["LPS22HHTR"]["i2c_addr_hex"], "0x5D")
+        self.assertTrue(buses["TWIM0"]["direct_1v8_bus"])
+        self.assertNotIn("level_translator_ic", buses["TWIM0"])
 
         # TWIM1 key retained for contract parity, silicon_instance TWIM2 (ID 11, 0x4000B000)
         pmic_bus = buses["TWIM1"]
@@ -210,21 +211,21 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         parts = {r["part_number"] for r in self.ee_rows}
         for required_part in (
             "nRF5340-QKAA",
-            "nPM1300-QEAA-R",
+            "NPM1300-CAAA-R7",
             "LSM6DSOXTR",
-            "ADXL372BCCZ-RL7",
-            "MMC5983MA",
-            "LPS22DFTR",
-            "MX35UF1G24AD-Z4I",
-            "PCA9306DCUR",
-            "SN74AXC1T45DRLR",
+            "MMC5603NJ",
+            "LPS22HHTR",
+            "W25N01GWZEIG",
             "TPD4E05U06DQAR",
             "TYPE-C-31-M-12",
             "RFANT3216120A5T",
+            "CM8V-T1A-32.768KHZ-9PF-20PPM-TA-QC",
             "502535-450mAh-LiPo",
             "SKRPABE010",
             "LQM18DN100M70L",
-            "BAT54WS",
+            "LQG15HN2N7S02D",
+            "LQG15HS3N3S02D",
+            "BAT54WS-7-F",
             "GRM188R61E475KE11D",
             "CL10A106KP8NNNC",
             "CL05A105KA5NQNC",
@@ -235,6 +236,10 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         ):
             self.assertIn(required_part, parts, f"Missing EE BOM part: {required_part}")
 
+        self.assertNotIn("ADXL372BCCZ-RL7", parts)
+        self.assertNotIn("PCA9306DCUR", parts)
+        self.assertNotIn("SN74AXC1T45DRLR", parts)
+        self.assertNotIn("MMC5983MA", parts)
         self.assertNotIn("EVQP2202M", parts)
         self.assertNotIn("LQW15AN15NG00", parts)
         self.assertNotIn("LQM18PN100MGH", parts)
@@ -242,6 +247,14 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         self.assertEqual(lqm_qty, 2)
 
         by_ref = {r["refdes"]: r for r in self.ee_rows}
+        self.assertNotIn("U4", by_ref)
+        self.assertNotIn("U8", by_ref)
+        self.assertNotIn("U9", by_ref)
+        self.assertNotIn("C_MMC_10U", by_ref)
+        self.assertNotIn("R_PU_3V0_4K7", by_ref)
+        self.assertNotIn("R_PU_3V0_200K", by_ref)
+        self.assertNotIn("R_MAG_INT_3V0_100K", by_ref)
+        self.assertEqual(by_ref["U5"]["rail_v"], 1.8)
         self.assertEqual(by_ref["U7"]["bus_or_function"], "QSPI/SPIM3_8MHz")
         self.assertNotIn("SPIM3_32MHz", by_ref["U7"]["bus_or_function"])
         self.assertNotIn("16-32MHz", by_ref["U7"]["notes"])
@@ -253,18 +266,18 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         self.assertNotIn("16-32 MHz", schematic_text)
         self.assertIn("`DCCD`", schematic_text)
         self.assertIn("`DCC`", schematic_text)
-        self.assertEqual(by_ref["D2"]["part_number"], "BAT54WS")
+        self.assertEqual(by_ref["D2"]["part_number"], "BAT54WS-7-F")
+        self.assertEqual(by_ref["Y2"]["part_number"], "CM8V-T1A-32.768KHZ-9PF-20PPM-TA-QC")
+        self.assertEqual(by_ref["R_PU_1V8_10K"]["qty"], 2)
         self.assertEqual(by_ref["R_BTN_1V8_100K"]["qty"], 1)
         self.assertEqual(by_ref["R_BTN_1V8_100K"]["rail_v"], 1.8)
-        self.assertEqual(by_ref["C_DEC_100N"]["qty"], 16)
+        self.assertEqual(by_ref["C_DEC_100N"]["qty"], 13)
         self.assertEqual(by_ref["C_DECRF_2N2"]["qty"], 1)
         self.assertEqual(by_ref["C_DECRF_2N2"]["part_number"], "0402B222K500NT")
         self.assertEqual(by_ref["C_DEC_1U0"]["qty"], 5)
         self.assertEqual(by_ref["C_DEC_1U0"]["part_number"], "CL05A105KA5NQNC")
-        self.assertEqual(by_ref["C_BULK_4U7"]["qty"], 4)
-        self.assertEqual(by_ref["C_BUCK_10U"]["qty"], 3)
-        self.assertEqual(by_ref["C_MMC_10U"]["qty"], 1)
-        self.assertEqual(by_ref["C_MMC_10U"]["part_number"], "CL10A106KP8NNNC")
+        self.assertEqual(by_ref["C_BULK_4U7"]["qty"], 5)
+        self.assertEqual(by_ref["C_BUCK_10U"]["qty"], 5)
         self.assertEqual(by_ref["C_VBUS"]["part_number"], "GRM188R61E475KE11D")
         self.assertEqual(by_ref["C_VBUS"]["qty"], 1)
         self.assertIn("25V", by_ref["C_VBUS"]["notes"])
@@ -287,7 +300,7 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
 
         ee_non_batt = sum(r["total_mass_g"] for r in self.ee_rows if r["subsystem_key"] != "battery")
         ee_batt = sum(r["total_mass_g"] for r in self.ee_rows if r["subsystem_key"] == "battery")
-        self.assertAlmostEqual(ee_non_batt, 3.840, places=3)
+        self.assertAlmostEqual(ee_non_batt, 3.770, places=3)
         self.assertAlmostEqual(ee_batt, 9.2, places=3)
 
         me_by_scope: dict[str, float] = {}
@@ -298,9 +311,9 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         self.assertAlmostEqual(me_by_scope["pod_battery"], ee_batt, places=3)
         self.assertAlmostEqual(me_by_scope["pod_me"], 11.0, places=3)
         pod_mass = me_by_scope["pod_ee"] + me_by_scope["pod_battery"] + me_by_scope["pod_me"]
-        self.assertAlmostEqual(pod_mass, 24.040, places=3)
+        self.assertAlmostEqual(pod_mass, 23.970, places=3)
         self.assertLessEqual(pod_mass, 28.0)
-        self.assertAlmostEqual(pod_mass + me_by_scope["accessory_strap"], 38.540, places=3)
+        self.assertAlmostEqual(pod_mass + me_by_scope["accessory_strap"], 38.470, places=3)
         self.assertLessEqual(pod_mass + me_by_scope["accessory_strap"], 40.0)
 
     def test_mechanical_envelope_stackup_environmental_and_frame_s(self) -> None:
@@ -445,8 +458,11 @@ class TestPowerAndStorageBudgetCalculator(unittest.TestCase):
             rep_mut = json.loads(proc_mut.stdout)
             self.assertAlmostEqual(rep_mut["battery"]["usable_capacity_add_mah"], 146.25, places=3)
             self.assertAlmostEqual(rep_mut["rails_ma"]["nominal"]["1.8"], base_1v8_nom + 0.550, places=3)
-            # Runtime must recalculate deterministically (not hardcoded ~210.59 h)
-            self.assertLess(rep_mut["operating_modes"]["nominal_play"]["runtime_add_h"], 100.0)
+            # Runtime must recalculate deterministically (strictly < 50% of baseline when cap halved & IMU doubled)
+            self.assertLess(
+                rep_mut["operating_modes"]["nominal_play"]["runtime_add_h"],
+                base_rep["operating_modes"]["nominal_play"]["runtime_add_h"] * 0.5,
+            )
 
             # 2. Negative gate: capacity_mah = 5.0 forces < 2.0 h -> --check must fail (exit != 0)
             low_cap = copy.deepcopy(base_contract)

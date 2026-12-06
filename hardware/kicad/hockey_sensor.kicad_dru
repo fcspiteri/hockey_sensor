@@ -4,3 +4,13 @@
   (constraint clearance (min 0.095mm))
   (condition "(A.MemberOfFootprint('U1') || B.MemberOfFootprint('U1')) || (A.Type == 'Via' && B.Type == 'Via' && A.Position_X >= 123.4mm && A.Position_X <= 129.9mm && A.Position_Y >= 88.4mm && A.Position_Y <= 94.6mm && B.Position_X >= 123.4mm && B.Position_X <= 129.9mm && B.Position_Y >= 88.4mm && B.Position_Y <= 94.6mm)")
 )
+
+(rule "U2 nPM1300 WLCSP-35 0.42mm-pitch POFV fanout clearance"
+  (constraint clearance (min 0.095mm))
+  (condition "(A.MemberOfFootprint('U2') || B.MemberOfFootprint('U2')) || (A.Type == 'Via' && B.Type == 'Via' && A.Position_X >= 122.0mm && A.Position_X <= 125.4mm && A.Position_Y >= 107.2mm && A.Position_Y <= 109.8mm && B.Position_X >= 122.0mm && B.Position_X <= 125.4mm && B.Position_Y >= 107.2mm && B.Position_Y <= 109.8mm)")
+)
+
+(rule "JLCPCB NPTH 0.25mm hole-to-copper clearance"
+  (constraint hole_clearance (min 0.25mm))
+  (condition "A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical'")
+)
