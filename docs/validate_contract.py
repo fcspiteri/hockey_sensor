@@ -499,6 +499,7 @@ class TestInterfaceContractPositive(unittest.TestCase):
             ("DELETE_SESSION", 5, {"session_id": 1001, "force_flag": 0}),
             ("GET_DEVICE_STATUS", 6, {}),
             ("SET_UTC_TIME", 7, {"utc_ms": 1763852500000}),
+            ("SET_FACTORY_CAL", 8, {"cal_block_b64": base64.b64encode(b"\x00" * 288).decode("ascii")}),
         ]
         for command, cmd_id, payload in valid_cmds:
             with self.subTest(command=command, payload=payload):

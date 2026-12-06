@@ -318,7 +318,8 @@
       "ACK_VERIFY": "0x04",
       "DELETE_SESSION": "0x05",
       "GET_DEVICE_STATUS": "0x06",
-      "SET_UTC_TIME": "0x07"
+      "SET_UTC_TIME": "0x07",
+      "SET_FACTORY_CAL": "0x08"
     },
     "status_codes": {
       "OK": "0x00",
@@ -787,10 +788,11 @@
             "ACK_VERIFY",
             "DELETE_SESSION",
             "GET_DEVICE_STATUS",
-            "SET_UTC_TIME"
+            "SET_UTC_TIME",
+            "SET_FACTORY_CAL"
           ]
         },
-        "cmd_id": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "cmd_id": { "type": "integer", "minimum": 1, "maximum": 8 },
         "seq": { "type": "integer", "minimum": 0, "maximum": 255 },
         "payload": {
           "type": "object",
@@ -802,7 +804,11 @@
             "computed_file_crc32": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
             "computed_sha256": { "type": "string", "pattern": "^[0-9A-Fa-f]{64}$" },
             "force_flag": { "type": "integer", "enum": [0, 1] },
-            "utc_ms": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 }
+            "utc_ms": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+            "cal_block_b64": {
+              "type": "string",
+              "description": "Base64-encoded 288 B packed 0x06 CALIBRATION_BLOCK payload (with valid inner cal_crc32)"
+            }
           }
         },
         "crc32": { "type": "integer", "minimum": 0, "maximum": 4294967295 }
@@ -885,6 +891,18 @@
               }
             }
           }
+        },
+        {
+          "if": { "properties": { "command": { "const": "SET_FACTORY_CAL" } } },
+          "then": {
+            "properties": {
+              "cmd_id": { "const": 8 },
+              "payload": {
+                "required": ["cal_block_b64"],
+                "propertyNames": { "enum": ["cal_block_b64"] }
+              }
+            }
+          }
         }
       ]
     },
@@ -905,10 +923,11 @@
             "ACK_VERIFY",
             "DELETE_SESSION",
             "GET_DEVICE_STATUS",
-            "SET_UTC_TIME"
+            "SET_UTC_TIME",
+            "SET_FACTORY_CAL"
           ]
         },
-        "cmd_id": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "cmd_id": { "type": "integer", "minimum": 1, "maximum": 8 },
         "status": {
           "type": "string",
           "enum": [
@@ -976,6 +995,7 @@
             "flash_free_kb": { "type": "integer", "minimum": 0 },
             "recording_state": { "type": "integer", "minimum": 0, "maximum": 255 },
             "utc_ms": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+            "cal_crc32": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
             "error_detail": { "type": "string" }
           }
         },
@@ -1009,6 +1029,10 @@
         {
           "if": { "properties": { "command": { "const": "SET_UTC_TIME" } } },
           "then": { "properties": { "cmd_id": { "const": 7 } } }
+        },
+        {
+          "if": { "properties": { "command": { "const": "SET_FACTORY_CAL" } } },
+          "then": { "properties": { "cmd_id": { "const": 8 } } }
         },
         {
           "if": { "properties": { "status": { "const": "OK" } } },

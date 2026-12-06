@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Hockey Sensor Rev 1.0 — Board Bring-Up &amp; Verification Console</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">REV 1.0</span>
+        <div>
+          <h1 id="main-heading" tabindex="-1">Hockey Sensor Bring-Up &amp; Verification</h1>
+          <p class="subtitle">nRF5340-QKAA · NPM1300 · LSM6DSOXTR · MMC5603NJ · LPS22HHTR · W25N01GWZEIG</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <div class="pill" id="conn-pill" data-state="idle">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="conn-pill-text">Transport: Simulator Ready</span>
+        </div>
+        <a class="btn btn-secondary" href="/api/report.md" download="hockey_sensor_bringup_report.md">
+          Export Report (.md)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="sr-banner" role="status" aria-live="polite" id="live-status"></div>
+
+  <main id="main-content" class="app-shell">
+    <!-- Accessible horizontal tablist following Modern Web Guidance -->
+    <div class="tabs-bar" role="tablist" aria-label="Bring-up workflow steps" id="workflow-tablist">
+      <button type="button" role="tab" id="tab-bringup" aria-selected="true" tabindex="0" data-panel="panel-bringup">
+        1. Hardware &amp; Flash
+      </button>
+      <button type="button" role="tab" id="tab-connect" aria-selected="false" tabindex="-1" data-panel="panel-connect">
+        2. Connect &amp; Protocol
+      </button>
+      <button type="button" role="tab" id="tab-upload" aria-selected="false" tabindex="-1" data-panel="panel-upload">
+        3. Download &amp; Integrity
+      </button>
+      <button type="button" role="tab" id="tab-motion" aria-selected="false" tabindex="-1" data-panel="panel-motion">
+        4. Guided Motion Lab
+      </button>
+    </div>
+
+    <!-- ================================================================
+         TAB 1: HARDWARE BRING-UP, DMM CHECKS & FIRMWARE FLASH
+         ================================================================ -->
+    <div role="tabpanel" id="panel-bringup" aria-labelledby="tab-bringup" class="tab-panel">
+      <div class="panel-body">
+        <div class="alert alert-danger" role="note">
+          <strong>1.8 V Logic Only — Read Before Probing:</strong>
+          <code>J2.1</code> (<code>/VDD_1V8</code>) and all SWD pins run at <strong>1.8 V</strong>.
+          Use a 1.8 V-capable J-Link or nRF5340-DK with <code>VTref</code> sensed from <code>J2.1</code>.
+          Keep LiPo <code>BT1</code> <strong>disconnected</strong> until Phases 1–5 pass.
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Board Identification &amp; Progress</h2>
+              <p class="muted">Measurements and test verdicts persist automatically to local disk.</p>
+            </div>
+            <div class="inline-actions">
+              <span class="progress-badge" id="checklist-progress">0 / 0 checks passed</span>
+              <button type="button" class="btn btn-ghost" id="btn-reset-checklist">Reset Log</button>
+            </div>
+          </div>
+
+          <form id="board-meta-form" class="meta-grid">
+            <div class="field">
+              <label for="board-serial">Board Serial / Unit ID</label>
+              <input type="text" id="board-serial" name="board_serial" value="REV1-SN001" autocorrect="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="board-notes">Bench Notes</label>
+              <input type="text" id="board-notes" name="notes" placeholder="e.g. Batch #1 PCBA, J-Link EDU Mini @ 1.8V">
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Phase 1 &amp; 2 — DMM Short Check &amp; USB-Only Power Rails</h2>
+          <p class="muted">
+            Enter your multimeter readings below. Each rail is automatically graded against Rev 1.0 pass tolerances.
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="rails-caption" class="table-wrapper">
+            <table id="rails-table">
+              <caption id="rails-caption">Rev 1.0 unpowered resistance and USB-only rail voltage checks</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Phase</th>
+                  <th scope="col">Rail / Check</th>
+                  <th scope="col">Probe Pad</th>
+                  <th scope="col">Expected</th>
+                  <th scope="col">Measured</th>
+                  <th scope="col">Verdict</th>
+                </tr>
+              </thead>
+              <tbody id="rails-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="two-col">
+          <section class="card">
+            <h2>Phase 3 &amp; 4 — Build, Unlock &amp; Flash Commands</h2>
+            <p class="muted">Virgin nRF5340 chips ship with APPROTECT locked. Always recover <code>CP_NETWORK</code> first.</p>
+
+            <div class="cmd-block">
+              <div class="cmd-head">
+                <span>1. Build Firmware (nRF Connect SDK)</span>
+                <button type="button" class="btn btn-sm btn-copy" data-copy-target="cmd-build">Copy</button>
+              </div>
+              <pre id="cmd-build"><code>cd firmware/app
+west build -p always -b nrf5340dk_nrf5340_cpuapp -- \
+  -DDTC_OVERLAY_FILE="$PWD/boards/nrf5340_hks_cpuapp.overlay" \
+  -Dhci_ipc_DTC_OVERLAY_FILE="$PWD/child_image/hci_ipc.overlay"</code></pre>
+            </div>
+
+            <div class="cmd-block">
+              <div class="cmd-head">
+                <span>2. Recover Both Cores &amp; Flash (J2 Tag-Connect @ 1.8 V)</span>
+                <button type="button" class="btn btn-sm btn-copy" data-copy-target="cmd-flash">Copy</button>
+              </div>
+              <pre id="cmd-flash"><code>nrfjprog --ids
+nrfjprog --family NRF53 --coprocessor CP_NETWORK --recover
+nrfjprog --family NRF53 --coprocessor CP_APPLICATION --recover
+nrfjprog --family NRF53 --program build/zephyr/merged_domains.hex --chiperase --verify --reset</code></pre>
+            </div>
+
+            <div class="pinout-mini">
+              <h3>J2 Tag-Connect (125.20, 83.10) &amp; BT1 (122.50, 115.50)</h3>
+              <ul>
+                <li><code>J2.1</code> /VDD_1V8 · <code>J2.2</code> /SWDIO · <code>J2.3,5,9</code> /GND · <code>J2.4</code> /SWDCLK · <code>J2.10</code> /NRESET</li>
+                <li><code>BT1.1</code> /VBAT (+) · <code>BT1.2</code> /PMIC_NTC (10 kΩ) · <code>BT1.3</code> /GND (-)</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Phase 5 &amp; 6 — Functional &amp; Battery Sign-Off Checklist</h2>
+            <p class="muted">Check off each hardware milestone as you verify it on the bench.</p>
+            <fieldset class="checklist-fieldset">
+              <legend class="visually-hidden">Hardware bring-up milestones</legend>
+              <div id="milestone-list" class="checklist-items"></div>
+            </fieldset>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         TAB 2: BLUETOOTH / USB CONNECTION & PROTOCOL TEST
+         ================================================================ -->
+    <div role="tabpanel" id="panel-connect" aria-labelledby="tab-connect" class="tab-panel" hidden>
+      <div class="panel-body">
+        <section class="card">
+          <h2>Select Transport Mode</h2>
+          <fieldset class="transport-fieldset">
+            <legend class="visually-hidden">Communication transport</legend>
+            <div class="transport-grid">
+              <label class="transport-option" for="tr-native-ble">
+                <input type="radio" name="transport" id="tr-native-ble" value="ble">
+                <span>
+                  <strong>Native OS BLE (bleak)</strong>
+                  <small id="native-ble-hint">Checking macOS CoreBluetooth…</small>
+                </span>
+              </label>
+
+              <label class="transport-option" for="tr-web-ble">
+                <input type="radio" name="transport" id="tr-web-ble" value="web-ble">
+                <span>
+                  <strong>Browser Web Bluetooth</strong>
+                  <small id="web-ble-hint">Chrome / Edge NUS direct</small>
+                </span>
+              </label>
+
+              <label class="transport-option" for="tr-web-serial">
+                <input type="radio" name="transport" id="tr-web-serial" value="web-serial">
+                <span>
+                  <strong>USB CDC-ACM (Web Serial)</strong>
+                  <small id="web-serial-hint">Chrome / Edge USB cable</small>
+                </span>
+              </label>
+
+              <label class="transport-option" for="tr-sim">
+                <input type="radio" name="transport" id="tr-sim" value="sim" checked>
+                <span>
+                  <strong>Rev 1.0 Simulator (Offline)</strong>
+                  <small>Virtual sensor speaking exact 0xAA55/0x55AA frames</small>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Native BLE Scan Panel -->
+          <div id="panel-ble-controls" class="subpanel" hidden>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-primary" id="btn-ble-scan">Scan BLE for "hockey_sensor"</button>
+              <button type="button" class="btn btn-secondary" id="btn-ble-disconnect">Disconnect BLE</button>
+            </div>
+            <div id="ble-device-list" class="device-list"></div>
+          </div>
+
+          <!-- Web Bluetooth Panel -->
+          <div id="panel-web-ble-controls" class="subpanel" hidden>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-primary" id="btn-web-ble-connect">Pair via Web Bluetooth (NUS)</button>
+              <button type="button" class="btn btn-secondary" id="btn-web-ble-disconnect">Disconnect</button>
+            </div>
+            <p class="muted">Filters for Nordic UART Service <code>6e400001-b5a3-f393-e0a9-e50e24dcca9e</code> or device name prefix <code>hockey_sensor</code>.</p>
+          </div>
+
+          <!-- Web Serial Panel -->
+          <div id="panel-web-serial-controls" class="subpanel" hidden>
+            <div class="inline-actions">
+              <button type="button" class="btn btn-primary" id="btn-web-serial-connect">Open USB CDC-ACM Port</button>
+              <button type="button" class="btn btn-secondary" id="btn-web-serial-disconnect">Close Port</button>
+            </div>
+            <p class="muted">Connects at 115200 baud (USB CDC-ACM ignores baud rate; binary protocol only, <code>CONFIG_CONSOLE=n</code>).</p>
+          </div>
+
+          <!-- Simulator Controls -->
+          <div id="panel-sim-controls" class="subpanel">
+            <div class="inline-actions">
+              <label class="inline-checkbox" for="sim-usb-only">
+                <input type="checkbox" id="sim-usb-only">
+                <span>Simulate Phase 5 USB-Only Mode (No LiPo attached: <code>vbatt=0 mV</code>, <code>FG_VALID=0</code>)</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Initial Connection &amp; Protocol Handshake</h2>
+              <p class="muted">Runs <code>GET_DEVICE_STATUS (0x06)</code>, <code>SET_UTC_TIME (0x07)</code>, and <code>LIST_SESSIONS (0x01)</code> with CRC32-IEEE verification.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-run-probe">Run Connection &amp; Protocol Test</button>
+          </div>
+
+          <div class="kpi-grid" id="device-status-grid">
+            <div class="kpi-card"><span class="kpi-label">Firmware / HW</span><strong id="st-fw">—</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Battery / SoC</span><strong id="st-batt">—</strong></div>
+            <div class="kpi-card"><span class="kpi-label">State</span><strong id="st-rec">—</strong></div>
+            <div class="kpi-card"><span class="kpi-label">NAND Free</span><strong id="st-flash">—</strong></div>
+          </div>
+
+          <div class="flags-row">
+            <span class="flags-title">NPM1300 PMIC Flags:</span>
+            <div id="pmic-flags-list" class="flag-chips"><span class="muted">Not queried yet</span></div>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="trace-caption" class="table-wrapper">
+            <table>
+              <caption id="trace-caption">Protocol command exchange log</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Command</th>
+                  <th scope="col">Seq</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">TX / RX Bytes</th>
+                  <th scope="col">Round-Trip</th>
+                </tr>
+              </thead>
+              <tbody id="trace-tbody">
+                <tr><td colspan="5" class="muted">Click "Run Connection &amp; Protocol Test" to send live protocol frames.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         TAB 3: SESSION DOWNLOAD, UPLOAD & BINARY INTEGRITY AUDIT
+         ================================================================ -->
+    <div role="tabpanel" id="panel-upload" aria-labelledby="tab-upload" class="tab-panel" hidden>
+      <div class="panel-body">
+        <div class="two-col">
+          <section class="card">
+            <div class="card-head">
+              <div>
+                <h2>Sessions on Device Flash</h2>
+                <p class="muted">Downloaded via <code>GET_HEADER (0x02)</code> → <code>READ_CHUNK (0x03)</code> → <code>ACK_VERIFY (0x04)</code>.</p>
+              </div>
+              <button type="button" class="btn btn-secondary" id="btn-refresh-sessions">Refresh List</button>
+            </div>
+
+            <div tabindex="0" role="region" aria-labelledby="sessions-caption" class="table-wrapper">
+              <table>
+                <caption id="sessions-caption">Recorded .hks sessions stored in W25N01GWZEIG NAND</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Session ID</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">Samples</th>
+                    <th scope="col">Flags</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="sessions-tbody">
+                  <tr><td colspan="6" class="muted">Click "Refresh List" or run a probe on Tab 2.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Offline .hks File Upload Test</h2>
+            <p class="muted">Test the binary decoder and motion verifier with any local <code>.hks</code> file.</p>
+            <form id="file-upload-form" class="stack-form">
+              <div class="field">
+                <label for="hks-file-input">Choose .hks session file</label>
+                <input type="file" id="hks-file-input" name="hks_file" accept=".hks,application/octet-stream" required>
+              </div>
+              <div class="field">
+                <label for="upload-test-select">Evaluate against test profile</label>
+                <select id="upload-test-select" name="test_id"></select>
+              </div>
+              <button type="submit" class="btn btn-primary">Upload &amp; Verify .hks File</button>
+            </form>
+          </section>
+        </div>
+
+        <section class="card" id="upload-audit-card">
+          <div class="card-head">
+            <div>
+              <h2>Binary Framing, CRC32 &amp; SHA-256 Audit</h2>
+              <p class="muted" id="upload-audit-subtitle">Download a session or upload a .hks file to inspect packet-level integrity.</p>
+            </div>
+            <span class="verdict-pill" id="upload-verdict-pill" data-verdict="pending">PENDING</span>
+          </div>
+
+          <div class="kpi-grid" id="upload-kpi-grid">
+            <div class="kpi-card"><span class="kpi-label">File Size / Rate</span><strong id="dl-size">—</strong></div>
+            <div class="kpi-card"><span class="kpi-label">Whole-File CRC32</span><strong id="dl-crc">—</strong></div>
+            <div class="kpi-card"><span class="kpi-label">ACK_VERIFY</span><strong id="dl-ack">—</strong></div>
+            <div class="kpi-card"><span class="kpi-label">IMU / AUX Frames</span><strong id="dl-frames">—</strong></div>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="integrity-caption" class="table-wrapper">
+            <table>
+              <caption id="integrity-caption">Binary session integrity and sensor range checks</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Check</th>
+                  <th scope="col">Measured</th>
+                  <th scope="col">Expected</th>
+                  <th scope="col">Verdict</th>
+                </tr>
+              </thead>
+              <tbody id="integrity-tbody">
+                <tr><td colspan="4" class="muted">No session audited yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         TAB 4: GUIDED PHYSICAL MOTION & SENSOR VERIFICATION LAB
+         ================================================================ -->
+    <div role="tabpanel" id="panel-motion" aria-labelledby="tab-motion" class="tab-panel" hidden>
+      <div class="panel-body">
+        <section class="card axis-card">
+          <div class="axis-layout">
+            <div>
+              <h2>Rev 1.0 Sensor Frame S Reference</h2>
+              <p class="muted">
+                All guided movement checks compare incoming <code>LSM6DSOXTR</code>, <code>MMC5603NJ</code>, and
+                <code>LPS22HHTR</code> data directly against the canonical Frame S silkscreen printed on your Rev 1.0 PCB:
+              </p>
+              <ul class="axis-list">
+                <li><strong><code>+X_S ↑ TOP</code></strong>: Along PCB toward top 2.4 GHz chip antenna <code>A1</code></li>
+                <li><strong><code>+Y_S → RIGHT</code></strong>: Rightward across PCB (toward <code>SW1</code> / <code>LD1</code> edge)</li>
+                <li><strong><code>+Z_S ⊙ OUT</code></strong>: Straight UP out of the top component face (<code>+X × +Y = +Z</code>)</li>
+              </ul>
+              <p class="muted">
+                <strong>Workflow on real hardware:</strong> Pick a test below → press <code>SW1</code> (LED turns <strong>Green</strong>) → perform the prompted movement → press <code>SW1</code> again (LED returns to <strong>Amber</strong>) → click <strong>Fetch Latest Session &amp; Verify</strong>.
+              </p>
+            </div>
+
+            <svg class="pcb-diagram" role="img" viewBox="0 0 220 260" aria-label="Rev 1.0 PCB Frame S coordinate axes: +X_S up toward antenna A1, +Y_S right toward SW1, +Z_S outward from top face">
+              <title>Rev 1.0 PCB Frame S Coordinate Reference</title>
+              <rect x="42" y="28" width="118" height="196" rx="14" class="svg-pcb"/>
+              <rect x="112" y="36" width="38" height="18" rx="3" class="svg-ant"/>
+              <text x="131" y="49" text-anchor="middle" class="svg-label-sm">A1 RF</text>
+              <rect x="82" y="206" width="38" height="18" rx="3" class="svg-usb"/>
+              <text x="101" y="218" text-anchor="middle" class="svg-label-sm">USB-C</text>
+              <circle cx="148" cy="148" r="7" class="svg-sw"/>
+              <text x="135" y="168" text-anchor="middle" class="svg-label-sm">SW1</text>
+              <!-- +X_S up -->
+              <line x1="101" y1="126" x2="101" y2="68" class="svg-ax-x"/>
+              <polygon points="101,62 96,72 106,72" class="svg-ax-x-fill"/>
+              <text x="101" y="57" text-anchor="middle" class="svg-ax-x-txt">+X_S ↑</text>
+              <!-- +Y_S right -->
+              <line x1="101" y1="126" x2="156" y2="126" class="svg-ax-y"/>
+              <polygon points="162,126 152,121 152,131" class="svg-ax-y-fill"/>
+              <text x="188" y="130" text-anchor="middle" class="svg-ax-y-txt">+Y_S →</text>
+              <!-- +Z_S out -->
+              <circle cx="101" cy="126" r="9" class="svg-ax-z"/>
+              <circle cx="101" cy="126" r="3" class="svg-ax-z-dot"/>
+              <text x="72" y="148" text-anchor="middle" class="svg-ax-z-txt">+Z_S ⊙ OUT</text>
+            </svg>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Select Guided Physical Verification Test</h2>
+          <div id="motion-cards" class="motion-grid"></div>
+        </section>
+
+        <section class="card" id="active-motion-card">
+          <div class="card-head">
+            <div>
+              <h2 id="active-test-title">1. Flat &amp; Stationary Baseline (+Z_S Up)</h2>
+              <p class="muted" id="active-test-axes"></p>
+            </div>
+            <span class="verdict-pill" id="motion-verdict-pill" data-verdict="pending">NOT RUN</span>
+          </div>
+
+          <div class="instruction-box">
+            <p><strong>Move the device:</strong> <span id="active-test-instruction"></span></p>
+            <p class="muted"><strong>Expected sensor signature:</strong> <span id="active-test-expected"></span></p>
+          </div>
+
+          <div class="inline-actions motion-actions">
+            <button type="button" class="btn btn-primary" id="btn-fetch-verify">
+              Fetch Latest Session &amp; Verify
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-sim-run">
+              Simulator: Record Clean Maneuver &amp; Verify
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-sim-fault">
+              Simulator: Inject Fault &amp; Verify FAIL
+            </button>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="motion-results-caption" class="table-wrapper">
+            <table>
+              <caption id="motion-results-caption">Guided movement verification results</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Verification Check</th>
+                  <th scope="col">Measured Value</th>
+                  <th scope="col">Expected Range</th>
+                  <th scope="col">Verdict</th>
+                </tr>
+              </thead>
+              <tbody id="motion-results-tbody">
+                <tr><td colspan="4" class="muted">Run the test above to inspect measured values vs expected physics.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="charts-grid">
+            <figure class="chart-box">
+              <figcaption>Accelerometer — Frame S (m/s²): <span class="lg-x">X</span> <span class="lg-y">Y</span> <span class="lg-z">Z</span></figcaption>
+              <canvas id="chart-accel" width="520" height="190" aria-label="Accelerometer X, Y, Z waveform in meters per second squared"></canvas>
+            </figure>
+            <figure class="chart-box">
+              <figcaption>Gyroscope — Frame S (deg/s): <span class="lg-x">X</span> <span class="lg-y">Y</span> <span class="lg-z">Z</span></figcaption>
+              <canvas id="chart-gyro" width="520" height="190" aria-label="Gyroscope X, Y, Z waveform in degrees per second"></canvas>
+            </figure>
+            <figure class="chart-box">
+              <figcaption>Magnetometer — MMC5603NJ (µT): <span class="lg-x">X</span> <span class="lg-y">Y</span> <span class="lg-z">Z</span></figcaption>
+              <canvas id="chart-mag" width="520" height="190" aria-label="Magnetometer X, Y, Z waveform in microtesla"></canvas>
+            </figure>
+            <figure class="chart-box">
+              <figcaption>Barometer — LPS22HHTR (hPa): <span class="lg-p">Pressure</span></figcaption>
+              <canvas id="chart-baro" width="520" height="190" aria-label="Barometric pressure waveform in hectopascals"></canvas>
+            </figure>
+          </div>
+        </section>
+
+        <section class="card" id="factory-cal-card">
+          <div class="card-head">
+            <div>
+              <h2>Write Factory Calibration to NAND (<code>SET_FACTORY_CAL 0x08</code>)</h2>
+              <p class="muted">
+                Running <strong>1. Flat &amp; Stationary</strong> auto-fills Accel/Gyro bias; running
+                <strong>6. Mag 360° Sweep</strong> auto-fills Hard-Iron offset. Flash once to persist in
+                <code>FACTORY_CAL</code> (NAND Blocks 0–1, Slot A/B) over BLE or USB.
+              </p>
+            </div>
+            <span class="verdict-pill" id="cal-verdict-pill" data-verdict="pending">READY</span>
+          </div>
+
+          <form id="factory-cal-form" class="meta-grid">
+            <div class="field">
+              <label for="cal-acc-x">Accel Bias X/Y/Z (m/s²)</label>
+              <div class="inline-actions">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-acc-x" value="0.000" aria-label="Accel bias X m/s2">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-acc-y" value="0.000" aria-label="Accel bias Y m/s2">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-acc-z" value="0.000" aria-label="Accel bias Z m/s2">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cal-gyr-x">Gyro Bias X/Y/Z (rad/s)</label>
+              <div class="inline-actions">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-gyr-x" value="0.0000" aria-label="Gyro bias X rad/s">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-gyr-y" value="0.0000" aria-label="Gyro bias Y rad/s">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-gyr-z" value="0.0000" aria-label="Gyro bias Z rad/s">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cal-mag-x">Mag Hard-Iron X/Y/Z (µT)</label>
+              <div class="inline-actions">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-mag-x" value="0.00" aria-label="Mag hard-iron X uT">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-mag-y" value="0.00" aria-label="Mag hard-iron Y uT">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-mag-z" value="0.00" aria-label="Mag hard-iron Z uT">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cal-mag-norm">Baseline |B| (µT) &amp; Dip (°)</label>
+              <div class="inline-actions">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-mag-norm" value="51.2" aria-label="Baseline magnetic field norm uT">
+                <input type="text" inputmode="decimal" class="meas-input" id="cal-mag-dip" value="66.4" aria-label="Baseline magnetic dip angle degrees">
+              </div>
+            </div>
+
+            <div class="inline-actions" style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-primary" id="btn-write-cal">
+                Flash Calibration to Device (0x08 SET_FACTORY_CAL)
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-reset-cal-defaults">
+                Reset to Rev 1.0 Defaults
+              </button>
+              <span class="muted" id="cal-crc-status"></span>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

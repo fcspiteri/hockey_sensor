@@ -563,7 +563,8 @@
             "ACK_VERIFY": { "$ref": "#/$defs/hex_u8" },
             "DELETE_SESSION": { "$ref": "#/$defs/hex_u8" },
             "GET_DEVICE_STATUS": { "$ref": "#/$defs/hex_u8" },
-            "SET_UTC_TIME": { "$ref": "#/$defs/hex_u8" }
+            "SET_UTC_TIME": { "$ref": "#/$defs/hex_u8" },
+            "SET_FACTORY_CAL": { "$ref": "#/$defs/hex_u8" }
           }
         },
         "status_codes": {

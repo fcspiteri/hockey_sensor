@@ -93,6 +93,8 @@ extern "C" {
 #define HKS_DELETE_SESSION_RSP_BYTES       4u
 #define HKS_GET_DEVICE_STATUS_RSP_BYTES    24u
 #define HKS_SET_UTC_TIME_BYTES             8u
+#define HKS_SET_FACTORY_CAL_REQ_BYTES      HKS_PAYLOAD_CAL_BLOCK_BYTES
+#define HKS_SET_FACTORY_CAL_RSP_BYTES      4u
 
 /* W25N01GWZEIG 1 Gbit (128 MiB) SLC SPI NAND geometry & partition map (1-bit on-die ECC) */
 #define HKS_NAND_PAGE_BYTES                2048u
@@ -201,7 +203,8 @@ typedef enum {
     HKS_CMD_ACK_VERIFY        = 0x04,
     HKS_CMD_DELETE_SESSION    = 0x05,
     HKS_CMD_GET_DEVICE_STATUS = 0x06,
-    HKS_CMD_SET_UTC_TIME      = 0x07
+    HKS_CMD_SET_UTC_TIME      = 0x07,
+    HKS_CMD_SET_FACTORY_CAL   = 0x08
 } hks_cmd_id_t;
 
 /* Authoritative status codes from INTERFACE_CONTRACT.json (0x00..0x09) */

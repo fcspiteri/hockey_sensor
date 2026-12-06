@@ -2,7 +2,72 @@
 #include "hks_crc32.h"
 #include "hks_hal.h"
 
+#include <math.h>
 #include <string.h>
+
+static bool f32_arr_finite(const float *a, size_t n) {
+    for (size_t i = 0u; i < n; i++) {
+        uint32_t bits = 0u;
+        memcpy(&bits, &a[i], sizeof(bits));
+        if ((bits & 0x7F800000u) == 0x7F800000u) {
+            return false;
+        }
+    }
+    return true;
+}
+
+static bool mat3_is_so3(const float m[9]) {
+    if (!f32_arr_finite(m, 9u)) {
+        return false;
+    }
+    const float det = m[0] * (m[4] * m[8] - m[5] * m[7]) -
+                      m[1] * (m[3] * m[8] - m[5] * m[6]) +
+                      m[2] * (m[3] * m[7] - m[4] * m[6]);
+    if (fabsf(det - 1.0f) > 1e-2f) {
+        return false;
+    }
+    for (size_t i = 0u; i < 3u; i++) {
+        for (size_t j = 0u; j < 3u; j++) {
+            const float dot = m[0u * 3u + i] * m[0u * 3u + j] +
+                              m[1u * 3u + i] * m[1u * 3u + j] +
+                              m[2u * 3u + i] * m[2u * 3u + j];
+            const float target = (i == j) ? 1.0f : 0.0f;
+            if (fabsf(dot - target) > 1e-2f) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+static bool cal_block_is_sane(const hks_cal_block_t *cal) {
+    if (cal->cal_version != 1u) {
+        return false;
+    }
+    if (!mat3_is_so3(cal->sensor_to_body_rotation_matrix) ||
+        !mat3_is_so3(cal->high_g_to_body_rotation_matrix)) {
+        return false;
+    }
+    if (!f32_arr_finite(cal->accel_misalign_scale, 9u) ||
+        !f32_arr_finite(cal->accel_bias_mps2, 3u) ||
+        !f32_arr_finite(cal->gyro_misalign_scale, 9u) ||
+        !f32_arr_finite(cal->gyro_bias_rads, 3u) ||
+        !f32_arr_finite(cal->high_g_misalign_scale, 9u) ||
+        !f32_arr_finite(cal->high_g_bias_mps2, 3u) ||
+        !f32_arr_finite(cal->mag_hard_iron_ut, 3u) ||
+        !f32_arr_finite(cal->mag_soft_iron_matrix, 9u)) {
+        return false;
+    }
+    if (!f32_arr_finite(&cal->baseline_mag_norm_ut, 1u) ||
+        !f32_arr_finite(&cal->baseline_mag_dip_deg, 1u)) {
+        return false;
+    }
+    if (cal->baseline_mag_norm_ut < 5.0f || cal->baseline_mag_norm_ut > 200.0f ||
+        cal->baseline_mag_dip_deg < -90.0f || cal->baseline_mag_dip_deg > 90.0f) {
+        return false;
+    }
+    return true;
+}
 
 static size_t build_response(uint8_t *out,
                              size_t out_cap,
@@ -85,7 +150,7 @@ static size_t dispatch_command(hks_protocol_t *proto, uint8_t *rsp_out, size_t r
         return build_response(rsp_out, rsp_cap, cmd_id, HKS_STATUS_ERR_BAD_CRC, seq, NULL, 0u);
     }
 
-    if (cmd_id < HKS_CMD_LIST_SESSIONS || cmd_id > HKS_CMD_SET_UTC_TIME) {
+    if (cmd_id < HKS_CMD_LIST_SESSIONS || cmd_id > HKS_CMD_SET_FACTORY_CAL) {
         return build_response(rsp_out, rsp_cap, cmd_id, HKS_STATUS_ERR_UNKNOWN_CMD, seq, NULL, 0u);
     }
 
@@ -247,6 +312,22 @@ static size_t dispatch_command(hks_protocol_t *proto, uint8_t *rsp_out, size_t r
         hks_put_u64_le(rsp_payload + 0u, utc_ms);
         return build_response(rsp_out, rsp_cap, cmd_id, HKS_STATUS_OK, seq,
                               rsp_payload, HKS_SET_UTC_TIME_BYTES);
+    }
+
+    case HKS_CMD_SET_FACTORY_CAL: {
+        if (plen != HKS_SET_FACTORY_CAL_REQ_BYTES) {
+            return build_response(rsp_out, rsp_cap, cmd_id, HKS_STATUS_ERR_INVALID_PARAM, seq, NULL, 0u);
+        }
+        hks_cal_block_t cal;
+        if (!hks_decode_cal_block(p, plen, &cal, true) || !cal_block_is_sane(&cal)) {
+            return build_response(rsp_out, rsp_cap, cmd_id, HKS_STATUS_ERR_INVALID_PARAM, seq, NULL, 0u);
+        }
+        if (hks_flash_log_write_factory_cal(proto->flash, &cal) != 0) {
+            return build_response(rsp_out, rsp_cap, cmd_id, HKS_STATUS_ERR_FLASH_IO, seq, NULL, 0u);
+        }
+        hks_put_u32_le(rsp_payload + 0u, cal.cal_crc32);
+        return build_response(rsp_out, rsp_cap, cmd_id, HKS_STATUS_OK, seq,
+                              rsp_payload, HKS_SET_FACTORY_CAL_RSP_BYTES);
     }
     }
 

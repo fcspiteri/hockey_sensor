@@ -25,3 +25,6 @@ freerouting.jar
 
 # Local agent metadata
 .agents/
+
+# Local bring-up app runtime state
+tools/bringup_app/data/

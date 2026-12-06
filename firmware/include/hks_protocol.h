@@ -24,7 +24,7 @@ extern "C" {
  * - 0x07 SESSION_FOOTER.pre_footer_sha256[32] covers [0 .. byte_size - 96).
  * ========================================================================= */
 
-#define HKS_PROTO_MAX_RX_PAYLOAD 128u
+#define HKS_PROTO_MAX_RX_PAYLOAD 320u
 #define HKS_PROTO_MAX_TX_FRAME   (HKS_PROTO_RSP_OVERHEAD_BYTES + HKS_READ_CHUNK_RSP_HDR_BYTES + HKS_PROTO_MAX_CHUNK_BYTES)
 
 typedef enum {

@@ -297,7 +297,7 @@ static void test_watchdog_recover_torn_frame(void) {
 static void send_cmd_expect(hks_protocol_t *proto, uint8_t cmd_id, uint8_t seq,
                             const uint8_t *pl, uint16_t plen,
                             uint8_t expected_status, uint8_t *rsp_buf, size_t *rsp_len_out) {
-    uint8_t cmd[256];
+    uint8_t cmd[HKS_PROTO_CMD_OVERHEAD_BYTES + HKS_PROTO_MAX_RX_PAYLOAD];
     const size_t clen = hks_protocol_encode_cmd(cmd, sizeof(cmd), cmd_id, seq, pl, plen);
     ASSERT_TRUE(clen > 0u);
     const size_t rlen = hks_protocol_feed_bytes(proto, cmd, clen, rsp_buf, HKS_PROTO_MAX_TX_FRAME);
@@ -466,6 +466,49 @@ static void test_usb_protocol_all_commands_and_10_statuses(void) {
     hks_put_u64_le(utc_pl, 1763853000000ULL);
     send_cmd_expect(&proto, HKS_CMD_SET_UTC_TIME, 18u, utc_pl, 8u, HKS_STATUS_OK, rsp, &rlen);
     ASSERT_EQ_U64(hks_get_u64_le(rsp + HKS_PROTO_RSP_HDR_BYTES), 1763853000000ULL);
+
+    /* Command 0x08 SET_FACTORY_CAL: valid write, persistence, bad CRC, bad SO(3), wrong len */
+    hks_cal_block_t new_cal;
+    hks_cal_block_init_default(&new_cal, 1763854000000ULL);
+    new_cal.accel_bias_mps2[0] = 0.08f;
+    new_cal.accel_bias_mps2[1] = -0.05f;
+    new_cal.accel_bias_mps2[2] = 0.12f;
+    new_cal.gyro_bias_rads[0] = 0.004f;
+    new_cal.gyro_bias_rads[1] = -0.003f;
+    new_cal.gyro_bias_rads[2] = 0.002f;
+    new_cal.mag_hard_iron_ut[0] = 3.5f;
+    new_cal.mag_hard_iron_ut[1] = -2.1f;
+    new_cal.mag_hard_iron_ut[2] = 1.4f;
+    uint8_t cal_pl[HKS_SET_FACTORY_CAL_REQ_BYTES];
+    ASSERT_EQ_U32((uint32_t)hks_encode_cal_block(cal_pl, sizeof(cal_pl), &new_cal, true), HKS_SET_FACTORY_CAL_REQ_BYTES);
+    const uint32_t expected_cal_crc = hks_get_u32_le(cal_pl + 284u);
+
+    send_cmd_expect(&proto, HKS_CMD_SET_FACTORY_CAL, 19u, cal_pl, (uint16_t)sizeof(cal_pl), HKS_STATUS_OK, rsp, &rlen);
+    ASSERT_EQ_U32(hks_get_u16_le(rsp + 6u), HKS_SET_FACTORY_CAL_RSP_BYTES);
+    ASSERT_EQ_U32(hks_get_u32_le(rsp + HKS_PROTO_RSP_HDR_BYTES), expected_cal_crc);
+
+    /* Verify persisted in NAND FACTORY_CAL (Blocks 0..1) and updated active_cal */
+    hks_cal_block_t readback_cal;
+    ASSERT_TRUE(hks_flash_log_read_factory_cal(&log, &readback_cal) == 0);
+    ASSERT_EQ_U32(readback_cal.cal_crc32, expected_cal_crc);
+    ASSERT_NEAR(readback_cal.accel_bias_mps2[0], 0.08f, 1e-6f);
+    ASSERT_NEAR(readback_cal.mag_hard_iron_ut[1], -2.1f, 1e-5f);
+    ASSERT_EQ_U32(log.active_cal.cal_crc32, expected_cal_crc);
+
+    /* Reject bad payload length */
+    send_cmd_expect(&proto, HKS_CMD_SET_FACTORY_CAL, 20u, cal_pl, 16u, HKS_STATUS_ERR_INVALID_PARAM, rsp, &rlen);
+
+    /* Reject corrupted inner cal_crc32 */
+    uint8_t bad_cal_pl[HKS_SET_FACTORY_CAL_REQ_BYTES];
+    memcpy(bad_cal_pl, cal_pl, sizeof(bad_cal_pl));
+    bad_cal_pl[284] ^= 0x01u;
+    send_cmd_expect(&proto, HKS_CMD_SET_FACTORY_CAL, 21u, bad_cal_pl, (uint16_t)sizeof(bad_cal_pl), HKS_STATUS_ERR_INVALID_PARAM, rsp, &rlen);
+
+    /* Reject non-SO(3) reflection matrix (det = -1) even with valid CRC */
+    hks_cal_block_t bad_so3 = new_cal;
+    bad_so3.sensor_to_body_rotation_matrix[4] = 1.0f; /* det = -1 */
+    ASSERT_EQ_U32((uint32_t)hks_encode_cal_block(bad_cal_pl, sizeof(bad_cal_pl), &bad_so3, true), HKS_SET_FACTORY_CAL_REQ_BYTES);
+    send_cmd_expect(&proto, HKS_CMD_SET_FACTORY_CAL, 22u, bad_cal_pl, (uint16_t)sizeof(bad_cal_pl), HKS_STATUS_ERR_INVALID_PARAM, rsp, &rlen);
 
     free(file_buf);
 }

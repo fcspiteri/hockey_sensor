@@ -43,6 +43,8 @@ DELETE_REQ_STRUCT = struct.Struct("<QB")  # 9 B
 DELETE_RSP_STRUCT = struct.Struct("<I")  # 4 B
 DEV_STATUS_RSP_STRUCT = struct.Struct("<IHHHBBIQ")  # 24 B
 UTC_TIME_STRUCT = struct.Struct("<Q")  # 8 B
+SET_FACTORY_CAL_REQ_BYTES = 288
+SET_FACTORY_CAL_RSP_STRUCT = struct.Struct("<I")  # 4 B: echoed cal_crc32
 
 
 class CmdId(IntEnum):
@@ -53,6 +55,7 @@ class CmdId(IntEnum):
     DELETE_SESSION = 0x05
     GET_DEVICE_STATUS = 0x06
     SET_UTC_TIME = 0x07
+    SET_FACTORY_CAL = 0x08
 
 
 class StatusCode(IntEnum):
@@ -241,6 +244,7 @@ def to_contract_command_dict(
         CmdId.DELETE_SESSION: ("session_id", "force_flag"),
         CmdId.GET_DEVICE_STATUS: (),
         CmdId.SET_UTC_TIME: ("utc_ms",),
+        CmdId.SET_FACTORY_CAL: ("cal_block_b64",),
     }
     clean_payload = {k: payload[k] for k in allowed_keys[cid] if k in payload}
     return {
@@ -425,7 +429,7 @@ class SimulatedDeviceTransport:
                 encode_response_frame(cmd_id, StatusCode.ERR_BAD_CRC, seq)
             )
 
-        if cmd_id < CmdId.LIST_SESSIONS or cmd_id > CmdId.SET_UTC_TIME:
+        if cmd_id < CmdId.LIST_SESSIONS or cmd_id > CmdId.SET_FACTORY_CAL:
             return self._apply_response_faults(
                 encode_response_frame(cmd_id, StatusCode.ERR_UNKNOWN_CMD, seq)
             )
@@ -558,6 +562,16 @@ class SimulatedDeviceTransport:
             (utc_ms,) = UTC_TIME_STRUCT.unpack(payload)
             self.utc_ms = utc_ms
             return encode_response_frame(cmd, StatusCode.OK, seq, UTC_TIME_STRUCT.pack(utc_ms))
+
+        if cmd == CmdId.SET_FACTORY_CAL:
+            if len(payload) != SET_FACTORY_CAL_REQ_BYTES:
+                return encode_response_frame(cmd, StatusCode.ERR_INVALID_PARAM, seq)
+            expected_crc = crc32_ieee(payload[:284])
+            (actual_crc,) = SET_FACTORY_CAL_RSP_STRUCT.unpack_from(payload, 284)
+            if expected_crc != actual_crc:
+                return encode_response_frame(cmd, StatusCode.ERR_INVALID_PARAM, seq)
+            self.factory_cal_bytes = bytes(payload)
+            return encode_response_frame(cmd, StatusCode.OK, seq, SET_FACTORY_CAL_RSP_STRUCT.pack(actual_crc))
 
         return encode_response_frame(cmd, StatusCode.ERR_UNKNOWN_CMD, seq)
 
@@ -871,6 +885,27 @@ class DownloadClient:
             raise BadResponseFrameError(f"SET_UTC_TIME payload len {len(pl)} != 8")
         (echoed_utc_ms,) = UTC_TIME_STRUCT.unpack(pl)
         return echoed_utc_ms
+
+    def set_factory_cal(self, cal_block_288b: bytes) -> int:
+        if len(cal_block_288b) != SET_FACTORY_CAL_REQ_BYTES:
+            raise ValueError(f"cal_block_288b must be {SET_FACTORY_CAL_REQ_BYTES} B, got {len(cal_block_288b)}")
+
+        def fmt(status: StatusCode, pl: bytes) -> dict[str, Any]:
+            if status != StatusCode.OK:
+                return {}
+            (cal_crc32,) = SET_FACTORY_CAL_RSP_STRUCT.unpack(pl)
+            return {"cal_crc32": cal_crc32}
+
+        pl, _ = self._transact(
+            CmdId.SET_FACTORY_CAL,
+            bytes(cal_block_288b),
+            {"cal_block_b64": base64.b64encode(cal_block_288b).decode("ascii")},
+            fmt,
+        )
+        if len(pl) != SET_FACTORY_CAL_RSP_STRUCT.size:
+            raise BadResponseFrameError(f"SET_FACTORY_CAL payload len {len(pl)} != 4")
+        (cal_crc32,) = SET_FACTORY_CAL_RSP_STRUCT.unpack(pl)
+        return cal_crc32
 
     def download_session(
         self,

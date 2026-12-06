@@ -100,8 +100,9 @@ static struct bt_conn *g_ble_conn = NULL;
 static volatile bool g_nus_notify_enabled = false;
 static uint8_t g_ble_rsp_buf[HKS_PROTO_MAX_TX_FRAME];
 
-/* Non-blocking RX ring buffer + dedicated TX thread so BT RX callback never blocks or overflows */
-RING_BUF_DECLARE(g_ble_rx_rb, 512);
+/* Non-blocking RX ring buffer + dedicated TX thread so BT RX callback never blocks or overflows
+ * (1024 B comfortably absorbs a 298 B SET_FACTORY_CAL command burst across MTU segments). */
+RING_BUF_DECLARE(g_ble_rx_rb, 1024);
 static struct k_spinlock g_ble_rx_lock;
 K_SEM_DEFINE(g_ble_rx_sem, 0, 1);
 
@@ -239,6 +240,9 @@ static void ble_proto_tx_thread(void *p1, void *p2, void *p3) {
                                                      g_ble_rsp_buf,
                                                      sizeof(g_ble_rsp_buf));
             sync_utc_state(&g_proto_ble, &g_proto_usb);
+            if (g_flash_log.has_cal && g_att.cal.cal_crc32 != g_flash_log.active_cal.cal_crc32) {
+                g_att.cal = g_flash_log.active_cal;
+            }
             HKS_UNLOCK();
             if (rsp_len > 0u) {
                 ble_send_paced_notifications(g_ble_rsp_buf, rsp_len);
@@ -453,7 +457,11 @@ int main(void) {
                     sh.player_height_cm = 180u;
                     sh.bench_gate_x_m = -6.0f;
                     sh.bench_gate_y_m = 12.954f;
-                    if (hks_flash_log_start_session(&g_flash_log, &sh, &cal, base_flags, ts_us) == 0) {
+                    const hks_cal_block_t *active_cal = g_flash_log.has_cal ? &g_flash_log.active_cal : &cal;
+                    if (g_att.cal.cal_crc32 != active_cal->cal_crc32) {
+                        g_att.cal = *active_cal;
+                    }
+                    if (hks_flash_log_start_session(&g_flash_log, &sh, active_cal, base_flags, ts_us) == 0) {
                         next_led = (uint8_t)HKS_LED_GREEN;
                         update_led = true;
                     }
@@ -548,6 +556,9 @@ int main(void) {
         HKS_LOCK();
         (void)hks_protocol_poll_usb(&g_proto_usb);
         sync_utc_state(&g_proto_usb, &g_proto_ble);
+        if (g_flash_log.has_cal && g_att.cal.cal_crc32 != g_flash_log.active_cal.cal_crc32) {
+            g_att.cal = g_flash_log.active_cal;
+        }
         HKS_UNLOCK();
 
         loop_tick++;
