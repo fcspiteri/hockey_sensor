@@ -1,6 +1,6 @@
 # Hockey Sensor (`HKS`) — Chest-Worn Indoor Ice Hockey Player Tracking System
 
-Production-grade hardware, firmware, and host sensor-fusion suite for a discrete chest-worn indoor ice hockey player tracker (`52.0 × 36.0 × 10.5 mm`, `24.0 g`, IP67) operating **without GPS/GNSS or external rink-side anchors/beacons**.
+Production-grade hardware, firmware, and host sensor-fusion suite for a discrete chest-worn indoor ice hockey player tracker (`52.0 × 36.0 × 11.6 mm`, `24.0 g`, IP67) operating **without GPS/GNSS or external rink-side anchors/beacons**.
 
 ## Tracked Metrics
 - **2D On-Ice Position (`x_m`, `y_m`) & Trajectory Reconstruction** in Rink Frame $R$ (`60.96 × 25.91 m` NHL or `60.0 × 30.0 m` IIHF)
@@ -13,16 +13,19 @@ Production-grade hardware, firmware, and host sensor-fusion suite for a discrete
 
 ## Hardware & Industrial Design Renders
 
-### 1. Chest-Worn Enclosure Concept (`52.0 × 36.0 × 10.5 mm`, `24.0 g`, IP67)
+### 1. Chest-Worn Enclosure Concept (`52.0 × 36.0 × 11.6 mm`, `24.0 g`, IP67)
 ![Chest-Worn Enclosure Concept Render](docs/plots/enclosure_concept_render.jpg)
 
 ### 2. Exploded Assembly Stack-Up (`BT1` 502535 450 mAh LiPo Battery Underneath PCBA)
 ![Exploded Battery & PCBA Stack-Up Render](docs/plots/exploded_battery_stackup_render.jpg)
 
-### 3. Populated 4-Layer PCBA Concept (`38.0 × 28.0 × 0.80 mm`)
+### 3. Mechanical Enclosure CAD Orthographic & Cross-Section Drawings (`HKS-ME-2.0.0`)
+![Mechanical Enclosure CAD Drawings](docs/plots/enclosure_mechanical_drawings.png)
+
+### 4. Populated 4-Layer PCBA Concept (`38.0 × 28.0 × 0.80 mm`)
 ![Populated PCBA Concept Render](docs/plots/pcba_concept_render.jpg)
 
-### 4. Bare 4-Layer FR4 ENIG PCB Concept & KiCad 3D Raytraced Layout
+### 5. Bare 4-Layer FR4 ENIG PCB Concept & KiCad 3D Raytraced Layout
 | Bare 4-Layer PCB Concept | KiCad 3D Raytraced Routed PCB |
 | :---: | :---: |
 | ![Bare PCB Concept Render](docs/plots/pcb_concept_render.jpg) | ![KiCad 3D Raytraced PCB](docs/plots/kicad_3d_pcb_render.png) |
@@ -44,7 +47,8 @@ Production-grade hardware, firmware, and host sensor-fusion suite for a discrete
 | :--- | :--- |
 | [`PROJECT_SPEC.md`](PROJECT_SPEC.md) | System requirements, coordinate frames ($R, B, S$), budgets, and validation gates |
 | [`INTERFACE_CONTRACT.json`](INTERFACE_CONTRACT.json) | Single source of truth for `.hks` binary flash format, USB/BLE protocol, pinmux, and JSON output schema |
-| [`docs/`](docs/) | System architecture (`architecture.md`), contract validator (`validate_contract.py`), and sample telemetry plots (`docs/plots/`) |
+| [`docs/`](docs/) | System architecture (`architecture.md`), Rev 1.0 bring-up guide &amp; low-cost equipment BOM (`BOARD_BRINGUP.md`), contract validator (`validate_contract.py`), and sample telemetry plots (`docs/plots/`) |
+| [`tools/bringup_app/`](tools/bringup_app/) | Interactive local Rev 1.0 board bring-up, DMM rail checklist, BLE/USB protocol test, and sensor motion verification console (`python3 -m tools.bringup_app`) |
 | [`hardware/ee/`](hardware/ee/) | Detailed schematic design (`schematic_design.md`), nRF5340 pinmux (`pinmux_and_buses.json`), and EE BOM (`bom.csv`) |
 | [`hardware/mechanical/`](hardware/mechanical/) | IP67 PC/TPU + LSR overmolded chest pod specification (`enclosure_spec.md`), dimensions (`dimensions.json`), and mechanical BOM (`bom.csv`) |
 | [`hardware/kicad/`](hardware/kicad/) | Routed 4-layer KiCad 8/10 project (`hockey_sensor.kicad_pro`, `hockey_sensor.kicad_sch`, `hockey_sensor.kicad_pcb`), Specctra DSN/SES (`board.dsn`, `board.ses`), DRC report (`drc_report.json`), and turnkey JLCPCB/PCBWay production files (`production/`) |

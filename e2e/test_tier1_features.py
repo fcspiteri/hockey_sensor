@@ -55,7 +55,7 @@ class TestF1SystemSpecification(unittest.TestCase):
 
     def test_f1_t1_04_hardware_power_flash_packaging_locks(self) -> None:
         for token in (
-            "52.0 × 36.0 × 10.5 mm",
+            "52.0 × 36.0 × 11.6 mm",
             "~24 g",
             "<= 28 g",
             "IP67",
@@ -399,7 +399,7 @@ class TestF6LowProfileMechanicalSpec(unittest.TestCase):
         dims = helpers.extract_mechanical_dims(helpers.load_json_strict(m2["dimensions"]))
         self.assertLessEqual(dims["length_mm"], 52.0)
         self.assertLessEqual(dims["width_mm"], 36.0)
-        self.assertLessEqual(dims["thickness_mm"], 10.5)
+        self.assertLessEqual(dims["thickness_mm"], 11.6)
 
     def test_f6_t1_03_mass_and_ip67_rating_compliance(self) -> None:
         m2 = helpers.require_m2()

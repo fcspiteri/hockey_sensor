@@ -11,7 +11,7 @@ This document provides the complete, implementation-ready architectural specific
 
 ```text
 +---------------------------------------------------------------------------------------------------+
-| CHEST-WORN POD (52 x 36 x 10.5 mm, ~24 g, IP67 PC+ABS + 70A TPU, 1.8 V Unified Rail)              |
+| CHEST-WORN POD (52 x 36 x 11.6 mm, ~24 g, IP67 PC+ABS + 70A TPU, 1.8 V Unified Rail)              |
 |                                                                                                   |
 |  [502535 450mAh LiPo + 10k NTC] ---> [nPM1300 PMIC/FG] --- TWIM1 (400kHz, 0x6B) ---+              |
 |                                            | 1.8V Buck1                            |              |
@@ -180,6 +180,6 @@ All `.hks` flash frames and USB CDC-ACM binary envelopes are **little-endian**, 
 | Milestone | Verification Gate | Target Output |
 |---|---|---|
 | **M1 (Current)** | `python3 docs/validate_contract.py` & `python3 -m unittest discover -s docs -p "validate_*.py" -v` | 16/16 schema, struct size, `SO(3)`, `q_WB`, rink containment & bus checks PASS |
-| **M2 (Hardware)** | `python3 -m unittest discover -s hardware/tests -v` | Cold `0 °C` battery `>= 2 h`, `W25N01JW` flash `>= 2 h`, `52×36×10.5 mm`, bus isolation PASS |
+| **M2 (Hardware)** | `python3 -m unittest discover -s hardware/tests -v` | Cold `0 °C` battery `>= 2 h`, `W25N01JW` flash `>= 2 h`, `52×36×11.6 mm`, bus isolation PASS |
 | **M3 (Firmware)** | `make -C firmware test` (`clang -std=c11 -Wall -Wextra -Werror`) | C11 `_Static_assert` sizes match `INTERFACE_CONTRACT.json` + `.hks` generator CLI PASS |
 | **M4 (Host/Sim)** | `python3 -m unittest discover -s sim/tests -v` | C↔Python `.hks` interop, downloader state machine, 6-layer ES-EKF+RTS & contract-valid `analytics_report` PASS |

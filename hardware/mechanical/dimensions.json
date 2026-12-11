@@ -6,13 +6,21 @@
   "envelope_mm": {
     "length_mm": 52.0,
     "width_mm": 36.0,
-    "thickness_mm": 10.5,
+    "thickness_mm": 11.6,
     "max_allowed_length_mm": 55.0,
     "max_allowed_width_mm": 40.0,
     "max_allowed_thickness_mm": 12.0,
     "corner_fillet_r_mm": 3.0,
     "chest_bevel_r_mm": 2.0,
-    "tolerance_mm": 0.15
+    "tolerance_mm": 0.15,
+    "frame_s_bounds_mm": {
+      "x_s_min_mm": -24.0,
+      "x_s_max_mm": 28.0,
+      "y_s_min_mm": -18.0,
+      "y_s_max_mm": 18.0,
+      "z_outer_min_mm": 0.0,
+      "z_outer_max_mm": 11.6
+    }
   },
   "mass_budget_g": {
     "target_pod_mass_g": 24.0,
@@ -21,34 +29,35 @@
     "optional_strap_mass_g": 14.5,
     "breakdown_g": {
       "battery_lipo_502535": 9.2,
-      "pcb_and_ee": 3.8,
-      "inner_shell_pc_abs": 4.2,
-      "overmold_tpu_70a": 4.6,
+      "pcb_and_ee": 3.77,
+      "inner_shell_pc_abs": 4.35,
+      "overmold_tpu_70a": 4.7,
       "perimeter_oring": 0.4,
-      "tethered_usbc_cap": 0.6,
+      "tethered_usbc_cap": 0.65,
       "eptfe_gore_vent": 0.1,
-      "fasteners_pad_dome": 1.1
+      "fasteners_pad_dome": 0.8
     }
   },
   "tolerance_stackup_z_mm": {
+    "architecture": "rigid_datum_pcb_standoff",
     "layers": [
       {
-        "name": "front_tpu_overmold",
-        "nominal_mm": 0.8,
-        "plus_tol_mm": 0.1,
-        "minus_tol_mm": 0.1
+        "name": "rear_tpu_overmold",
+        "nominal_mm": 0.6,
+        "plus_tol_mm": 0.05,
+        "minus_tol_mm": 0.05
       },
       {
-        "name": "front_pc_abs_wall",
-        "nominal_mm": 0.85,
-        "plus_tol_mm": 0.08,
-        "minus_tol_mm": 0.08
+        "name": "rear_pc_abs_wall",
+        "nominal_mm": 0.7,
+        "plus_tol_mm": 0.06,
+        "minus_tol_mm": 0.06
       },
       {
-        "name": "front_ic_clearance",
-        "nominal_mm": 1.25,
-        "plus_tol_mm": 0.1,
-        "minus_tol_mm": 0.1
+        "name": "battery_pocket_rigid_datum",
+        "nominal_mm": 5.6,
+        "plus_tol_mm": 0.06,
+        "minus_tol_mm": 0.06
       },
       {
         "name": "pcb_fr4_4layer",
@@ -57,39 +66,40 @@
         "minus_tol_mm": 0.08
       },
       {
-        "name": "poron_isolation_pad",
-        "nominal_mm": 0.35,
-        "plus_tol_mm": 0.05,
-        "minus_tol_mm": 0.05
-      },
-      {
-        "name": "battery_502535_lipo",
-        "nominal_mm": 5.0,
-        "plus_tol_mm": 0.4,
-        "minus_tol_mm": 0.3
-      },
-      {
-        "name": "rear_pc_abs_wall",
-        "nominal_mm": 0.75,
+        "name": "front_usbc_j1_zone",
+        "nominal_mm": 3.35,
         "plus_tol_mm": 0.08,
         "minus_tol_mm": 0.08
       },
       {
-        "name": "rear_tpu_overmold",
-        "nominal_mm": 0.7,
-        "plus_tol_mm": 0.1,
-        "minus_tol_mm": 0.1
+        "name": "front_tpu_bridge_over_j1",
+        "nominal_mm": 0.55,
+        "plus_tol_mm": 0.06,
+        "minus_tol_mm": 0.06
       }
     ],
-    "nominal_total_mm": 10.5,
-    "rss_max_mm": 10.96,
-    "worst_case_max_mm": 11.49
+    "nominal_total_mm": 11.6,
+    "rss_max_mm": 11.76,
+    "worst_case_max_mm": 11.99
   },
   "battery_compartment_mm": {
     "form_factor": "502535",
     "cell_nominal_mm": [35.0, 25.0, 5.0],
-    "cell_max_swollen_mm": [37.0, 25.5, 5.4],
-    "cavity_inner_mm": [38.5, 26.5, 5.6]
+    "cell_max_swollen_mm": [36.0, 25.5, 5.4],
+    "cavity_inner_mm": [36.7, 26.5, 5.6],
+    "offset_from_pcb_center_frame_s_mm": [6.0, 0.0, -3.2],
+    "cell_frame_s_x_range_mm": [-11.5, 23.5],
+    "cell_frame_s_y_range_mm": [-12.5, 12.5],
+    "cavity_frame_s_x_range_mm": [-11.7, 25.0],
+    "cavity_frame_s_y_range_mm": [-13.25, 13.25],
+    "j1_tht_leg_isolation": {
+      "bulkhead_rib_x_s_mm": -12.1,
+      "bulkhead_rib_thickness_mm": 0.8,
+      "j1_tht_slot_x_s_range_mm": [-18.5, -12.67],
+      "j1_tht_protrusion_below_bcu_mm": 0.21,
+      "rear_pin_relief_bay_depth_mm": 2.0,
+      "wire_exit_slot_y_s_range_mm": [-9.5, -6.0]
+    }
   },
   "environmental_and_impact": {
     "ip_rating": "IP67",
@@ -101,18 +111,25 @@
     "materials": {
       "inner_shell": "PC+ABS",
       "overmold": "TPU Shore 70A",
-      "sealing": "Ultrasonic/laser perimeter weld + silicone O-ring + tethered TPU USB-C plug"
+      "sealing": "Ultrasonic/laser perimeter weld + silicone O-ring + dual-lip captive TPU USB-C plug + internal J1 silicone neck cuff"
     },
     "barometer_vent": {
-      "sensor": "LPS22DFTR",
+      "sensor": "LPS22HHTR",
+      "frame_s_xy_mm": [-5.5, 8.5],
       "membrane_material": "ePTFE hydrophobic/oleophobic (Gore/Donaldson GAW334)",
       "port_diameter_mm": 2.5,
+      "acoustic_baffle_id_mm": 2.4,
+      "acoustic_baffle_od_mm": 3.2,
+      "baffle_axial_standoff_above_u6_mm": 0.4,
       "ip_rating": "IP67"
     },
     "usb_c_port": {
       "part_number": "Korean Hroparts TYPE-C-31-M-12",
+      "frame_s_xy_mm": [-16.85, 0.0],
+      "front_mouth_x_s_mm": -20.55,
+      "height_above_fcu_mm": 3.26,
       "ip_rating": "IP67",
-      "cover": "Captive Shore 70A TPU tethered plug (enclosure updated for top-mount TYPE-C-31-M-12)"
+      "cover": "Captive Shore 70A TPU dual-lip interference-fit tethered plug (0.35 mm radial interference) + internal closed-cell silicone cuff around non-waterproof top-mount TYPE-C-31-M-12 shell"
     }
   },
   "coordinate_frame_markings": {
@@ -127,7 +144,7 @@
     "markings": {
       "+X_S": "TOP / UP arrow toward player head (+Z_B) along 52.0 mm axis",
       "+Y_S": "Player right (-Y_B) along 36.0 mm axis",
-      "+Z_S": "FRONT / OUTWARD away from sternum (+X_B) along 10.5 mm axis",
+      "+Z_S": "FRONT / OUTWARD away from sternum (+X_B) along 11.6 mm axis",
       "-Z_S": "CHEST SIDE facing sternum (-X_B) on R2.0 beveled rear face"
     }
   },
@@ -142,7 +159,10 @@
       "width_mm": 28.0,
       "thickness_mm": 0.8,
       "layers": 4,
-      "finish": "ENIG"
+      "finish": "ENIG",
+      "solder_mask": "Green LPI",
+      "max_top_component_height_above_fcu_mm": 3.26,
+      "max_tht_protrusion_below_bcu_mm": 0.21
     },
     "battery_502535": {
       "length_mm": 35.0,
@@ -153,7 +173,29 @@
       "length_mm": 8.0,
       "width_mm": 8.0,
       "layers_voided": [1, 2, 3, 4],
-      "notes": "Zero copper/ground pour under 2450AT18B0100001E"
+      "frame_s_x_range_mm": [11.0, 19.0],
+      "frame_s_y_range_mm": [6.0, 14.0],
+      "notes": "Zero copper/ground pour or metal fasteners under Walsin RFANT3216120A5T"
+    }
+  },
+  "pcba_mechanical_interfaces_frame_s_mm": {
+    "pcb_origin": "Geometric center of 38.0 x 28.0 mm PCB (KiCad X=130.0, Y=100.0); X_S=100.0-Y_kicad, Y_S=X_kicad-130.0",
+    "mounting_holes_1_5mm_npth": {
+      "MH1": {"x_s": 16.8, "y_s": -11.8, "retention": "integral_pc_abs_heat_stake_pin"},
+      "MH2": {"x_s": -16.8, "y_s": -11.8, "retention": "m1_4_ss316_screw_brass_insert"},
+      "MH3": {"x_s": -16.8, "y_s": 11.8, "retention": "m1_4_ss316_screw_brass_insert"},
+      "MH4": {"x_s": 12.2, "y_s": 5.2, "retention": "integral_pc_abs_heat_stake_pin_keyed"}
+    },
+    "user_and_environmental_interfaces": {
+      "J1_TYPE_C_31_M_12": {"x_s": -16.85, "y_s": 0.0, "front_mouth_x_s": -20.55, "height_above_fcu": 3.26},
+      "SW1_SKRPABE010": {"x_s": -9.2, "y_s": 9.5, "height_above_fcu": 2.5},
+      "U6_LPS22HHTR": {"x_s": -5.5, "y_s": 8.5, "height_above_fcu": 0.73},
+      "LD1_GREEN_0603": {"x_s": -13.0, "y_s": 8.8, "height_above_fcu": 0.55},
+      "LD2_RED_0603": {"x_s": -14.6, "y_s": 8.8, "height_above_fcu": 0.55},
+      "A1_RFANT3216120A5T": {"x_s": 17.8, "y_s": 8.5, "height_above_fcu": 1.2},
+      "BT1_LIPO_PADS": {"x_s": -15.5, "y_s": -7.5},
+      "J2_TC2050_DNP": {"x_s": 16.9, "y_s": -4.8},
+      "U3_LSM6DSOXTR": {"x_s": 0.0, "y_s": 0.0, "height_above_fcu": 0.86}
     }
   }
 }

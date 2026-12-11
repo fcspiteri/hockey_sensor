@@ -156,7 +156,7 @@
     "enclosure_envelope_mm": {
       "length_mm": 52.0,
       "width_mm": 36.0,
-      "thickness_mm": 10.5,
+      "thickness_mm": 11.6,
       "mass_g": 24.0,
       "ip_rating": "IP67"
     },

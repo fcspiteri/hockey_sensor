@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/frankspiteri/Documents/hockey_sensor/hardware/kicad/hockey_sensor.kicad_sch")
-		(date "2026-12-05T16:42:30")
+		(date "2026-12-10T21:21:43")
 		(tool "Eeschema 10.0.8")
 		(textvar
 			(name "BOARD_DIMS") "38.0 x 28.0 x 0.80 mm (4-Layer FR4 ENIG)")
@@ -26,15 +26,15 @@
 				)
 				(comment
 					(number "2")
-					(value "MCU: nRF5340-QKAA (1.8V Normal Mode) | PMIC: NPM1300-CAAA-R7 (WLCSP-35, BUCK1=1.8V, BUCK2=3.0V)")
+					(value "MCU: nRF5340-QKAA (1.8V Normal) | PMIC: NPM1300-CAAA-R7 (1.8V/3.0V)")
 				)
 				(comment
 					(number "3")
-					(value "Sensors: LSM6DSOXTR (SPIM4), MMC5603NJ + LPS22HHTR (TWIM0 1.8V), W25N01GWZEIG (QSPI/SPIM3)")
+					(value "Sensors: LSM6DSOXTR (SPIM4), MMC5603NJ + LPS22HHTR (TWIM0), W25N01GWZEIG")
 				)
 				(comment
 					(number "4")
-					(value "PCB: 38.0 x 28.0 x 0.80 mm 4-Layer FR4 ENIG | Zero GPS, Zero External Rink Anchors")
+					(value "PCB: 38.0 x 28.0 x 0.80 mm 4L FR4 ENIG | Anchor-Free, Zero GPS")
 				)
 				(comment
 					(number "5")
@@ -80,7 +80,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "A1_RFANT3216120A5T")
+				(part "Antenna_2Pin")
 				(description "")
 			)
 			(property
@@ -120,7 +120,7 @@
 		)
 		(comp
 			(ref "BT1")
-			(value "502535-450mAh-LiPo-Pads")
+			(value "450mAh LiPo (DNP)")
 			(footprint "HKS:Battery_Pads_3Pin_VBAT_NTC_GND")
 			(fields
 				(field
@@ -138,7 +138,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "BT1_502535-450mAh-LiPo-Pads")
+				(part "Battery_3Pin")
 				(description "")
 			)
 			(property
@@ -176,10 +176,10 @@
 							(num "1")
 						)
 						(pin
-							(num "3")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "3")
 						)
 					)
 				)
@@ -187,7 +187,7 @@
 		)
 		(comp
 			(ref "C1")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -205,7 +205,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C1_100nF_10V")
+				(part "C_H")
 				(description "")
 			)
 			(property
@@ -245,7 +245,7 @@
 		)
 		(comp
 			(ref "C2")
-			(value "2.2nF_50V")
+			(value "2.2nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -263,7 +263,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C2_2.2nF_50V")
+				(part "C_H")
 				(description "")
 			)
 			(property
@@ -303,7 +303,7 @@
 		)
 		(comp
 			(ref "C3")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -321,7 +321,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C3_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -361,7 +361,7 @@
 		)
 		(comp
 			(ref "C4")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -379,7 +379,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C4_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -419,7 +419,7 @@
 		)
 		(comp
 			(ref "C5")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -437,7 +437,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C5_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -477,7 +477,7 @@
 		)
 		(comp
 			(ref "C6")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -495,7 +495,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C6_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -535,7 +535,7 @@
 		)
 		(comp
 			(ref "C7")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -553,7 +553,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C7_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -593,7 +593,7 @@
 		)
 		(comp
 			(ref "C8")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -611,7 +611,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C8_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -651,7 +651,7 @@
 		)
 		(comp
 			(ref "C9")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -669,7 +669,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C9_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -709,7 +709,7 @@
 		)
 		(comp
 			(ref "C10")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -727,7 +727,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C10_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -767,7 +767,7 @@
 		)
 		(comp
 			(ref "C11")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -785,7 +785,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C11_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -825,7 +825,7 @@
 		)
 		(comp
 			(ref "C12")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -843,7 +843,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C12_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -883,7 +883,7 @@
 		)
 		(comp
 			(ref "C13")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -901,7 +901,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C13_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -941,7 +941,7 @@
 		)
 		(comp
 			(ref "C15")
-			(value "4.7uF_25V")
+			(value "4.7uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -959,7 +959,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C15_4.7uF_25V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -999,7 +999,7 @@
 		)
 		(comp
 			(ref "C16")
-			(value "100nF_10V")
+			(value "100nF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -1017,7 +1017,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C16_100nF_10V")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -1057,7 +1057,7 @@
 		)
 		(comp
 			(ref "C19")
-			(value "4.7uF_25V_VBUS")
+			(value "4.7uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -1075,7 +1075,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C19_4.7uF_25V_VBUS")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -1115,7 +1115,7 @@
 		)
 		(comp
 			(ref "C20")
-			(value "10uF_10V_BUCK1")
+			(value "10uF 10V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -1133,7 +1133,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C20_10uF_10V_BUCK1")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -1173,7 +1173,7 @@
 		)
 		(comp
 			(ref "C21")
-			(value "10uF_10V_BUCK2")
+			(value "10uF 10V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -1191,7 +1191,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C21_10uF_10V_BUCK2")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -1231,7 +1231,7 @@
 		)
 		(comp
 			(ref "C22")
-			(value "4.7uF_25V_DECUSB")
+			(value "4.7uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -1249,7 +1249,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C22_4.7uF_25V_DECUSB")
+				(part "C_H")
 				(description "")
 			)
 			(property
@@ -1289,7 +1289,7 @@
 		)
 		(comp
 			(ref "C23")
-			(value "4.7uF_25V_VDD")
+			(value "4.7uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -1307,7 +1307,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C23_4.7uF_25V_VDD")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -1347,7 +1347,7 @@
 		)
 		(comp
 			(ref "C24")
-			(value "1uF_25V_DECD")
+			(value "1uF 25V")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -1365,7 +1365,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C24_1uF_25V_DECD")
+				(part "C_H")
 				(description "")
 			)
 			(property
@@ -1405,7 +1405,7 @@
 		)
 		(comp
 			(ref "C25")
-			(value "1uF_25V_DECR")
+			(value "1uF 25V")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -1423,7 +1423,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C25_1uF_25V_DECR")
+				(part "C_H")
 				(description "")
 			)
 			(property
@@ -1463,7 +1463,7 @@
 		)
 		(comp
 			(ref "C26")
-			(value "1uF_25V_DECA")
+			(value "1uF 25V")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -1481,7 +1481,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C26_1uF_25V_DECA")
+				(part "C_H")
 				(description "")
 			)
 			(property
@@ -1521,7 +1521,7 @@
 		)
 		(comp
 			(ref "C27")
-			(value "1.2pF_C_RF1")
+			(value "1.2pF")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -1539,7 +1539,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C27_1.2pF_C_RF1")
+				(part "C_H")
 				(description "")
 			)
 			(property
@@ -1579,7 +1579,7 @@
 		)
 		(comp
 			(ref "C28")
-			(value "0.8pF_C_RF_SHUNT_DNI")
+			(value "0.8pF (DNI)")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -1597,7 +1597,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C28_0.8pF_C_RF_SHUNT_DNI")
+				(part "C_SHUNT")
 				(description "")
 			)
 			(property
@@ -1632,10 +1632,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -1643,7 +1643,7 @@
 		)
 		(comp
 			(ref "C29")
-			(value "10uF_10V_VSYS")
+			(value "10uF 10V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -1661,7 +1661,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C29_10uF_10V_VSYS")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -1701,7 +1701,7 @@
 		)
 		(comp
 			(ref "C30")
-			(value "4.7uF_25V_VBAT")
+			(value "4.7uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -1719,7 +1719,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C30_4.7uF_25V_VBAT")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -1759,7 +1759,7 @@
 		)
 		(comp
 			(ref "C31")
-			(value "1uF_25V_VBUSOUT")
+			(value "1uF 25V")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -1777,7 +1777,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C31_1uF_25V_VBUSOUT")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -1817,7 +1817,7 @@
 		)
 		(comp
 			(ref "C32")
-			(value "1uF_25V_VDD_A19")
+			(value "1uF 25V")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -1835,7 +1835,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C32_1uF_25V_VDD_A19")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -1875,7 +1875,7 @@
 		)
 		(comp
 			(ref "C33")
-			(value "1uF_25V_VDD_B8")
+			(value "1uF 25V")
 			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
@@ -1893,7 +1893,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C33_1uF_25V_VDD_B8")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -1933,7 +1933,7 @@
 		)
 		(comp
 			(ref "C34")
-			(value "4.7uF_25V_VBUSOUT")
+			(value "4.7uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -1951,7 +1951,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C34_4.7uF_25V_VBUSOUT")
+				(part "C_H")
 				(description "")
 			)
 			(property
@@ -1991,7 +1991,7 @@
 		)
 		(comp
 			(ref "C35")
-			(value "10uF_10V_PVDD1")
+			(value "10uF 10V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -2009,7 +2009,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C35_10uF_10V_PVDD1")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -2049,7 +2049,7 @@
 		)
 		(comp
 			(ref "C36")
-			(value "10uF_10V_PVDD2")
+			(value "10uF 10V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
@@ -2067,7 +2067,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C36_10uF_10V_PVDD2")
+				(part "C")
 				(description "")
 			)
 			(property
@@ -2125,7 +2125,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "D1_ESD5Z5.0T1G")
+				(part "D_TVS")
 				(description "")
 			)
 			(property
@@ -2183,7 +2183,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "D2_BAT54WS")
+				(part "D_Schottky")
 				(description "")
 			)
 			(property
@@ -2241,7 +2241,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "FID1_Fiducial_1mm")
+				(part "Fiducial")
 				(description "")
 			)
 			(property
@@ -2298,7 +2298,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "FID2_Fiducial_1mm")
+				(part "Fiducial")
 				(description "")
 			)
 			(property
@@ -2355,7 +2355,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "FID3_Fiducial_1mm")
+				(part "Fiducial")
 				(description "")
 			)
 			(property
@@ -2412,7 +2412,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "J1_USB4105-GF-A")
+				(part "USB_C_TYPE-C-31-M-12")
 				(description "")
 			)
 			(property
@@ -2441,34 +2441,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "A1")
-						)
-						(pin
-							(num "B8")
-						)
-						(pin
-							(num "B7")
-						)
-						(pin
-							(num "A7")
-						)
-						(pin
-							(num "A8")
-						)
-						(pin
-							(num "B4")
-						)
-						(pin
-							(num "S1")
-						)
-						(pin
-							(num "S3")
-						)
-						(pin
 							(num "A4")
 						)
 						(pin
-							(num "A5")
+							(num "B4")
 						)
 						(pin
 							(num "A6")
@@ -2477,13 +2453,37 @@
 							(num "B6")
 						)
 						(pin
+							(num "A7")
+						)
+						(pin
+							(num "B7")
+						)
+						(pin
+							(num "A5")
+						)
+						(pin
 							(num "B5")
+						)
+						(pin
+							(num "A8")
+						)
+						(pin
+							(num "B8")
+						)
+						(pin
+							(num "A1")
 						)
 						(pin
 							(num "B1")
 						)
 						(pin
+							(num "S1")
+						)
+						(pin
 							(num "S2")
+						)
+						(pin
+							(num "S3")
 						)
 						(pin
 							(num "S4")
@@ -2494,7 +2494,7 @@
 		)
 		(comp
 			(ref "J2")
-			(value "TC2050-IDC-NL")
+			(value "TC2050-IDC-NL (DNP)")
 			(footprint "HKS:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical")
 			(fields
 				(field
@@ -2512,7 +2512,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "J2_TC2050-IDC-NL")
+				(part "TC2050-IDC-NL")
 				(description "")
 			)
 			(property
@@ -2550,31 +2550,31 @@
 							(num "1")
 						)
 						(pin
-							(num "3")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
 							(num "2")
 						)
 						(pin
 							(num "4")
 						)
 						(pin
+							(num "10")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
 							(num "6")
 						)
 						(pin
-							(num "8")
+							(num "7")
 						)
 						(pin
-							(num "10")
+							(num "8")
 						)
 					)
 				)
@@ -2582,7 +2582,7 @@
 		)
 		(comp
 			(ref "L1")
-			(value "2.2uH_MWTC201608S2R2MT")
+			(value "2.2uH")
 			(footprint "HKS:L_2016_2016Metric")
 			(fields
 				(field
@@ -2600,7 +2600,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "L1_2.2uH_DFE201610E-2R2M")
+				(part "L")
 				(description "")
 			)
 			(property
@@ -2640,7 +2640,7 @@
 		)
 		(comp
 			(ref "L2")
-			(value "2.2uH_MWTC201608S2R2MT")
+			(value "2.2uH")
 			(footprint "HKS:L_2016_2016Metric")
 			(fields
 				(field
@@ -2658,7 +2658,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "L2_2.2uH_DFE201610E-2R2M")
+				(part "L")
 				(description "")
 			)
 			(property
@@ -2698,7 +2698,7 @@
 		)
 		(comp
 			(ref "L3")
-			(value "10uH_MPH160809S100MT")
+			(value "10uH")
 			(footprint "HKS:L_0603_1608Metric")
 			(fields
 				(field
@@ -2716,7 +2716,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "L3_10uH_LQM18DN100M70L")
+				(part "L")
 				(description "")
 			)
 			(property
@@ -2756,7 +2756,7 @@
 		)
 		(comp
 			(ref "L4")
-			(value "10uH_MPH160809S100MT")
+			(value "10uH")
 			(footprint "HKS:L_0603_1608Metric")
 			(fields
 				(field
@@ -2774,7 +2774,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "L4_10uH_LQM18DN100M70L")
+				(part "L")
 				(description "")
 			)
 			(property
@@ -2814,7 +2814,7 @@
 		)
 		(comp
 			(ref "L5")
-			(value "2.7nH_LQG15HN2N7S02D")
+			(value "2.7nH")
 			(footprint "HKS:L_0402_1005Metric")
 			(fields
 				(field
@@ -2832,7 +2832,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "L5_2.7nH_LQW15AN2N7C00D")
+				(part "L_V")
 				(description "")
 			)
 			(property
@@ -2872,7 +2872,7 @@
 		)
 		(comp
 			(ref "L6")
-			(value "3.3nH_LQG15HS3N3S02D")
+			(value "3.3nH")
 			(footprint "HKS:L_0402_1005Metric")
 			(fields
 				(field
@@ -2890,7 +2890,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "L6_3.3nH_LQW15AN3N3C00D")
+				(part "L")
 				(description "")
 			)
 			(property
@@ -2930,7 +2930,7 @@
 		)
 		(comp
 			(ref "LD1")
-			(value "LTST-C191KGKT")
+			(value "LTST-C191KGKT (GRN)")
 			(footprint "HKS:LED_0603_1608Metric")
 			(fields
 				(field
@@ -2948,7 +2948,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "LD1_LTST-C191KGKT")
+				(part "LED")
 				(description "")
 			)
 			(property
@@ -2977,10 +2977,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -2988,7 +2988,7 @@
 		)
 		(comp
 			(ref "LD2")
-			(value "LTST-C191KRKT")
+			(value "LTST-C191KRKT (RED)")
 			(footprint "HKS:LED_0603_1608Metric")
 			(fields
 				(field
@@ -3006,7 +3006,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "LD2_LTST-C191KRKT")
+				(part "LED")
 				(description "")
 			)
 			(property
@@ -3035,10 +3035,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -3064,7 +3064,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "MH1_M1.4_Boss")
+				(part "MountingHole")
 				(description "")
 			)
 			(property
@@ -3121,7 +3121,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "MH2_M1.4_Boss")
+				(part "MountingHole")
 				(description "")
 			)
 			(property
@@ -3178,7 +3178,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "MH3_M1.4_Boss")
+				(part "MountingHole")
 				(description "")
 			)
 			(property
@@ -3235,7 +3235,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "MH4_M1.4_Boss")
+				(part "MountingHole")
 				(description "")
 			)
 			(property
@@ -3292,7 +3292,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "Q1_DMG1024UV-7")
+				(part "Q_Dual_NMOS_DMG1024UV")
 				(description "")
 			)
 			(property
@@ -3315,28 +3315,33 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bbc6da27-ec9d-53de-8a53-b4dbe3a2e234")
+			(tstamps "bbc6da27-ec9d-53de-8a53-b4dbe3a2e234" "76afef0f-9022-5b69-8af9-5771114626c8")
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
 							(num "1")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "5")
 						)
 						(pin
 							(num "3")
 						)
 						(pin
-							(num "5")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
 							(num "4")
-						)
-						(pin
-							(num "6")
 						)
 					)
 				)
@@ -3344,7 +3349,7 @@
 		)
 		(comp
 			(ref "R1")
-			(value "47k_1%_VSET1")
+			(value "47k 1%")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3362,7 +3367,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R1_47k_1%_VSET1")
+				(part "R_H")
 				(description "")
 			)
 			(property
@@ -3402,7 +3407,7 @@
 		)
 		(comp
 			(ref "R2")
-			(value "150k_1%_VSET2")
+			(value "150k 1%")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3420,7 +3425,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R2_150k_1%_VSET2")
+				(part "R_H")
 				(description "")
 			)
 			(property
@@ -3460,7 +3465,7 @@
 		)
 		(comp
 			(ref "R3")
-			(value "5.1k_1%_CC1")
+			(value "5.1k 1%")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3478,7 +3483,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R3_5.1k_1%_CC1")
+				(part "R")
 				(description "")
 			)
 			(property
@@ -3518,7 +3523,7 @@
 		)
 		(comp
 			(ref "R4")
-			(value "5.1k_1%_CC2")
+			(value "5.1k 1%")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3536,7 +3541,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R4_5.1k_1%_CC2")
+				(part "R")
 				(description "")
 			)
 			(property
@@ -3576,7 +3581,7 @@
 		)
 		(comp
 			(ref "R5")
-			(value "4.7k_I2C0_SDA")
+			(value "4.7k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3594,7 +3599,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R5_4.7k_I2C0_SDA")
+				(part "R_PU")
 				(description "")
 			)
 			(property
@@ -3623,10 +3628,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -3634,7 +3639,7 @@
 		)
 		(comp
 			(ref "R6")
-			(value "4.7k_I2C0_SCL")
+			(value "4.7k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3652,7 +3657,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R6_4.7k_I2C0_SCL")
+				(part "R_PU")
 				(description "")
 			)
 			(property
@@ -3681,10 +3686,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -3692,7 +3697,7 @@
 		)
 		(comp
 			(ref "R7")
-			(value "4.7k_I2C2_SDA")
+			(value "4.7k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3710,7 +3715,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R7_4.7k_I2C2_SDA")
+				(part "R_PU")
 				(description "")
 			)
 			(property
@@ -3739,10 +3744,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -3750,7 +3755,7 @@
 		)
 		(comp
 			(ref "R8")
-			(value "4.7k_I2C2_SCL")
+			(value "4.7k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3768,7 +3773,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R8_4.7k_I2C2_SCL")
+				(part "R_PU")
 				(description "")
 			)
 			(property
@@ -3797,10 +3802,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -3808,7 +3813,7 @@
 		)
 		(comp
 			(ref "R9")
-			(value "10k_CS_IMU")
+			(value "10k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3826,7 +3831,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R9_10k_CS_IMU")
+				(part "R_PU")
 				(description "")
 			)
 			(property
@@ -3855,10 +3860,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -3866,7 +3871,7 @@
 		)
 		(comp
 			(ref "R11")
-			(value "10k_CS_FLASH")
+			(value "10k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3884,7 +3889,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R11_10k_CS_FLASH")
+				(part "R_PU")
 				(description "")
 			)
 			(property
@@ -3913,10 +3918,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -3924,7 +3929,7 @@
 		)
 		(comp
 			(ref "R12")
-			(value "100k_GATE_G")
+			(value "100k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -3942,7 +3947,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R12_100k_GATE_G")
+				(part "R")
 				(description "")
 			)
 			(property
@@ -3982,7 +3987,7 @@
 		)
 		(comp
 			(ref "R13")
-			(value "100k_GATE_R")
+			(value "100k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -4000,7 +4005,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R13_100k_GATE_R")
+				(part "R")
 				(description "")
 			)
 			(property
@@ -4040,7 +4045,7 @@
 		)
 		(comp
 			(ref "R14")
-			(value "100k_BTN_PU")
+			(value "100k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -4058,7 +4063,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R14_100k_BTN_PU")
+				(part "R_PU")
 				(description "")
 			)
 			(property
@@ -4087,10 +4092,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -4098,7 +4103,7 @@
 		)
 		(comp
 			(ref "R18")
-			(value "1k_LED_G")
+			(value "1k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -4116,7 +4121,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R18_1k_LED_G")
+				(part "R")
 				(description "")
 			)
 			(property
@@ -4156,7 +4161,7 @@
 		)
 		(comp
 			(ref "R19")
-			(value "1k_LED_R")
+			(value "1k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -4174,7 +4179,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "R19_1k_LED_R")
+				(part "R")
 				(description "")
 			)
 			(property
@@ -4214,7 +4219,7 @@
 		)
 		(comp
 			(ref "RT1")
-			(value "10k_NTC_DNI")
+			(value "10k NTC (DNI)")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
@@ -4232,7 +4237,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "RT1_10k_NTC_DNI")
+				(part "Thermistor_NTC")
 				(description "")
 			)
 			(property
@@ -4296,7 +4301,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "SW1_SKRPABE010")
+				(part "SW_Push_4Pin")
 				(description "")
 			)
 			(property
@@ -4328,10 +4333,10 @@
 							(num "1")
 						)
 						(pin
-							(num "3")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "3")
 						)
 						(pin
 							(num "4")
@@ -4360,7 +4365,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "U1_nRF5340-QKAA")
+				(part "nRF5340-QKAA")
 				(description "")
 			)
 			(property
@@ -4383,67 +4388,149 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1274e5a8-4ccd-5289-b5a8-6fd243fb1d6f")
+			(tstamps "a5399222-673f-5f62-a412-953aaded1617" "75b7cef9-a256-58a8-a70a-b0947558578e"
+				"1274e5a8-4ccd-5289-b5a8-6fd243fb1d6f"
+			)
 			(units
 				(unit
 					(name "A")
 					(pins
 						(pin
-							(num "A5")
+							(num "C31")
 						)
 						(pin
-							(num "A15")
+							(num "B30")
 						)
 						(pin
-							(num "A19")
+							(num "N1")
 						)
 						(pin
-							(num "A23")
+							(num "R1")
 						)
 						(pin
-							(num "A27")
+							(num "B2")
+						)
+						(pin
+							(num "B4")
 						)
 						(pin
 							(num "AA31")
 						)
 						(pin
-							(num "AC1")
+							(num "W31")
 						)
 						(pin
-							(num "AD2")
-						)
-						(pin
-							(num "AE31")
-						)
-						(pin
-							(num "AG1")
-						)
-						(pin
-							(num "AH2")
-						)
-						(pin
-							(num "AJ31")
-						)
-						(pin
-							(num "AK4")
-						)
-						(pin
-							(num "AK8")
-						)
-						(pin
-							(num "AK12")
-						)
-						(pin
-							(num "AK16")
+							(num "AC31")
 						)
 						(pin
 							(num "AK20")
 						)
 						(pin
+							(num "AL27")
+						)
+						(pin
+							(num "AK22")
+						)
+						(pin
+							(num "AL21")
+						)
+						(pin
 							(num "AK24")
 						)
 						(pin
-							(num "AK28")
+							(num "AL23")
+						)
+						(pin
+							(num "L31")
+						)
+						(pin
+							(num "AH2")
+						)
+						(pin
+							(num "AJ1")
+						)
+						(pin
+							(num "AK2")
+						)
+						(pin
+							(num "AK4")
+						)
+						(pin
+							(num "V2")
+						)
+						(pin
+							(num "Y2")
+						)
+						(pin
+							(num "AL5")
+						)
+						(pin
+							(num "AK8")
+						)
+						(pin
+							(num "AK10")
+						)
+						(pin
+							(num "AL9")
+						)
+						(pin
+							(num "AK12")
+						)
+						(pin
+							(num "AK14")
+						)
+						(pin
+							(num "AE1")
+						)
+						(pin
+							(num "AF2")
+						)
+						(pin
+							(num "AL19")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "A19")
+						)
+						(pin
+							(num "B8")
+						)
+						(pin
+							(num "B28")
+						)
+						(pin
+							(num "C1")
+						)
+						(pin
+							(num "E1")
+						)
+						(pin
+							(num "E31")
+						)
+						(pin
+							(num "J1")
+						)
+						(pin
+							(num "L1")
+						)
+						(pin
+							(num "N31")
+						)
+						(pin
+							(num "U1")
+						)
+						(pin
+							(num "AC1")
+						)
+						(pin
+							(num "AG1")
+						)
+						(pin
+							(num "AJ31")
 						)
 						(pin
 							(num "AL3")
@@ -4455,19 +4542,13 @@
 							(num "AL11")
 						)
 						(pin
-							(num "AL15")
+							(num "AL17")
 						)
 						(pin
-							(num "AL19")
+							(num "AL25")
 						)
 						(pin
-							(num "AL23")
-						)
-						(pin
-							(num "AL27")
-						)
-						(pin
-							(num "B2")
+							(num "A5")
 						)
 						(pin
 							(num "B6")
@@ -4476,28 +4557,40 @@
 							(num "B10")
 						)
 						(pin
-							(num "B14")
+							(num "A15")
 						)
 						(pin
-							(num "B18")
+							(num "A21")
 						)
 						(pin
-							(num "B22")
+							(num "A27")
+						)
+						(pin
+							(num "A13")
+						)
+						(pin
+							(num "A23")
+						)
+						(pin
+							(num "G31")
+						)
+						(pin
+							(num "A25")
+						)
+						(pin
+							(num "AG31")
+						)
+						(pin
+							(num "B12")
 						)
 						(pin
 							(num "B26")
 						)
 						(pin
-							(num "B30")
+							(num "D2")
 						)
 						(pin
-							(num "C31")
-						)
-						(pin
-							(num "E1")
-						)
-						(pin
-							(num "EP")
+							(num "F2")
 						)
 						(pin
 							(num "G1")
@@ -4509,169 +4602,93 @@
 							(num "J31")
 						)
 						(pin
-							(num "L1")
-						)
-						(pin
-							(num "M2")
-						)
-						(pin
-							(num "N31")
-						)
-						(pin
-							(num "R1")
+							(num "K2")
 						)
 						(pin
 							(num "T2")
 						)
 						(pin
-							(num "U31")
+							(num "EP")
 						)
-						(pin
-							(num "W1")
-						)
-						(pin
-							(num "Y2")
-						)
-						(pin
-							(num "A13")
-						)
-						(pin
-							(num "A17")
-						)
-						(pin
-							(num "A21")
-						)
-						(pin
-							(num "A25")
-						)
-						(pin
-							(num "AA1")
-						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
 						(pin
 							(num "AB2")
 						)
 						(pin
-							(num "AC31")
-						)
-						(pin
-							(num "AE1")
-						)
-						(pin
-							(num "AF2")
-						)
-						(pin
-							(num "AG31")
-						)
-						(pin
-							(num "AJ1")
-						)
-						(pin
-							(num "AK2")
-						)
-						(pin
-							(num "AK6")
-						)
-						(pin
-							(num "AK10")
-						)
-						(pin
-							(num "AK14")
-						)
-						(pin
-							(num "AK18")
-						)
-						(pin
-							(num "AK22")
-						)
-						(pin
-							(num "AK26")
-						)
-						(pin
-							(num "AK30")
-						)
-						(pin
-							(num "AL5")
-						)
-						(pin
-							(num "AL9")
+							(num "AD2")
 						)
 						(pin
 							(num "AL13")
 						)
 						(pin
-							(num "AL17")
+							(num "AK16")
 						)
 						(pin
-							(num "AL21")
+							(num "AL15")
 						)
 						(pin
-							(num "AL25")
-						)
-						(pin
-							(num "AL29")
-						)
-						(pin
-							(num "B4")
-						)
-						(pin
-							(num "B8")
-						)
-						(pin
-							(num "B12")
-						)
-						(pin
-							(num "B16")
-						)
-						(pin
-							(num "B20")
-						)
-						(pin
-							(num "B24")
-						)
-						(pin
-							(num "B28")
-						)
-						(pin
-							(num "C1")
-						)
-						(pin
-							(num "D2")
-						)
-						(pin
-							(num "E31")
-						)
-						(pin
-							(num "F2")
-						)
-						(pin
-							(num "G31")
-						)
-						(pin
-							(num "J1")
-						)
-						(pin
-							(num "K2")
-						)
-						(pin
-							(num "L31")
-						)
-						(pin
-							(num "N1")
+							(num "AK18")
 						)
 						(pin
 							(num "P2")
 						)
 						(pin
+							(num "W1")
+						)
+						(pin
+							(num "AA1")
+						)
+						(pin
+							(num "A17")
+						)
+						(pin
+							(num "AE31")
+						)
+						(pin
+							(num "AK6")
+						)
+						(pin
+							(num "AK26")
+						)
+						(pin
+							(num "AK28")
+						)
+						(pin
+							(num "AK30")
+						)
+						(pin
+							(num "AL29")
+						)
+						(pin
+							(num "B14")
+						)
+						(pin
+							(num "B16")
+						)
+						(pin
+							(num "B18")
+						)
+						(pin
+							(num "B20")
+						)
+						(pin
+							(num "B22")
+						)
+						(pin
+							(num "B24")
+						)
+						(pin
+							(num "M2")
+						)
+						(pin
 							(num "R31")
 						)
 						(pin
-							(num "U1")
-						)
-						(pin
-							(num "V2")
-						)
-						(pin
-							(num "W31")
+							(num "U31")
 						)
 					)
 				)
@@ -4697,7 +4714,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "U2_NPM1300-CAAA-R7")
+				(part "NPM1300-CAAA-R7")
 				(description "")
 			)
 			(property
@@ -4726,49 +4743,25 @@
 					(name "A")
 					(pins
 						(pin
-							(num "A1")
-						)
-						(pin
-							(num "A3")
-						)
-						(pin
-							(num "A5")
-						)
-						(pin
-							(num "A7")
+							(num "B1")
 						)
 						(pin
 							(num "B2")
 						)
 						(pin
-							(num "B4")
-						)
-						(pin
-							(num "B6")
-						)
-						(pin
-							(num "C1")
-						)
-						(pin
-							(num "C3")
-						)
-						(pin
-							(num "C5")
-						)
-						(pin
-							(num "C7")
+							(num "D1")
 						)
 						(pin
 							(num "D2")
 						)
 						(pin
+							(num "D3")
+						)
+						(pin
 							(num "D4")
 						)
 						(pin
-							(num "D6")
-						)
-						(pin
-							(num "E1")
+							(num "E4")
 						)
 						(pin
 							(num "E3")
@@ -4777,55 +4770,79 @@
 							(num "E5")
 						)
 						(pin
-							(num "E7")
-						)
-						(pin
-							(num "A2")
-						)
-						(pin
-							(num "A4")
+							(num "D6")
 						)
 						(pin
 							(num "A6")
 						)
 						(pin
-							(num "B1")
+							(num "A7")
 						)
 						(pin
-							(num "B3")
+							(num "E7")
 						)
 						(pin
-							(num "B5")
-						)
-						(pin
-							(num "B7")
+							(num "C1")
 						)
 						(pin
 							(num "C2")
 						)
 						(pin
-							(num "C4")
+							(num "C7")
 						)
 						(pin
-							(num "C6")
+							(num "C3")
 						)
 						(pin
-							(num "D1")
+							(num "B7")
 						)
 						(pin
-							(num "D3")
-						)
-						(pin
-							(num "D5")
-						)
-						(pin
-							(num "D7")
+							(num "B6")
 						)
 						(pin
 							(num "E2")
 						)
 						(pin
-							(num "E4")
+							(num "D7")
+						)
+						(pin
+							(num "C6")
+						)
+						(pin
+							(num "E1")
+						)
+						(pin
+							(num "A1")
+						)
+						(pin
+							(num "A2")
+						)
+						(pin
+							(num "A3")
+						)
+						(pin
+							(num "A4")
+						)
+						(pin
+							(num "A5")
+						)
+						(pin
+							(num "B3")
+						)
+						(pin
+							(num "B4")
+						)
+						(pin
+							(num "B5")
+						)
+						(pin
+							(num "C4")
+						)
+						(pin
+							(num "C5")
+						)
+						(pin
+							(num "D5")
 						)
 						(pin
 							(num "E6")
@@ -4854,7 +4871,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "U3_LSM6DSOXTR")
+				(part "LSM6DSOXTR")
 				(description "")
 			)
 			(property
@@ -4883,46 +4900,46 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
 							(num "13")
 						)
 						(pin
-							(num "2")
+							(num "14")
 						)
 						(pin
-							(num "4")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "10")
+							(num "1")
 						)
 						(pin
 							(num "12")
 						)
 						(pin
-							(num "14")
+							(num "4")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
 						)
 					)
 				)
@@ -4948,7 +4965,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "U5_MMC5603NJ")
+				(part "MMC5603NJ")
 				(description "")
 			)
 			(property
@@ -4977,16 +4994,16 @@
 					(name "A")
 					(pins
 						(pin
-							(num "A1")
+							(num "A2")
+						)
+						(pin
+							(num "B2")
 						)
 						(pin
 							(num "B1")
 						)
 						(pin
-							(num "A2")
-						)
-						(pin
-							(num "B2")
+							(num "A1")
 						)
 					)
 				)
@@ -5012,7 +5029,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "U6_LPS22HHTR")
+				(part "LPS22HHTR")
 				(description "")
 			)
 			(property
@@ -5041,34 +5058,34 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
 							(num "2")
 						)
 						(pin
 							(num "4")
 						)
 						(pin
+							(num "7")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
 							(num "6")
+						)
+						(pin
+							(num "3")
 						)
 						(pin
 							(num "8")
 						)
 						(pin
-							(num "10")
+							(num "9")
 						)
 					)
 				)
@@ -5094,7 +5111,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "U7_W25N01GWZEIG")
+				(part "W25N01GWZEIG")
 				(description "")
 			)
 			(property
@@ -5126,28 +5143,28 @@
 							(num "1")
 						)
 						(pin
-							(num "3")
+							(num "6")
 						)
 						(pin
 							(num "5")
 						)
 						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
 							(num "7")
 						)
 						(pin
-							(num "9")
-						)
-						(pin
-							(num "2")
+							(num "8")
 						)
 						(pin
 							(num "4")
 						)
 						(pin
-							(num "6")
-						)
-						(pin
-							(num "8")
+							(num "9")
 						)
 					)
 				)
@@ -5173,7 +5190,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "U10_TPD4E05U06DQAR")
+				(part "TPD4E05U06DQAR")
 				(description "")
 			)
 			(property
@@ -5205,22 +5222,25 @@
 							(num "1")
 						)
 						(pin
-							(num "3")
+							(num "2")
+						)
+						(pin
+							(num "4")
 						)
 						(pin
 							(num "5")
 						)
 						(pin
-							(num "7")
+							(num "3")
+						)
+						(pin
+							(num "10")
 						)
 						(pin
 							(num "9")
 						)
 						(pin
-							(num "2")
-						)
-						(pin
-							(num "4")
+							(num "7")
 						)
 						(pin
 							(num "6")
@@ -5228,16 +5248,13 @@
 						(pin
 							(num "8")
 						)
-						(pin
-							(num "10")
-						)
 					)
 				)
 			)
 		)
 		(comp
 			(ref "Y1")
-			(value "NX2016SA-32MHz")
+			(value "32 MHz")
 			(footprint "HKS:Crystal_SMD_2016-4Pin_2.0x1.6mm")
 			(fields
 				(field
@@ -5255,7 +5272,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "Y1_NX2016SA-32MHz")
+				(part "Crystal_4Pin_GND24")
 				(description "")
 			)
 			(property
@@ -5287,13 +5304,13 @@
 							(num "1")
 						)
 						(pin
-							(num "3")
-						)
-						(pin
 							(num "2")
 						)
 						(pin
 							(num "4")
+						)
+						(pin
+							(num "3")
 						)
 					)
 				)
@@ -5301,7 +5318,7 @@
 		)
 		(comp
 			(ref "Y2")
-			(value "CM8V-T1A-32.768KHZ-9PF-20PPM-TA-QC")
+			(value "32.768 kHz")
 			(footprint "HKS:Crystal_SMD_2012-2Pin_2.0x1.2mm")
 			(fields
 				(field
@@ -5319,7 +5336,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "Y2_FC-12M-32.768K-20ppm")
+				(part "Crystal_2Pin")
 				(description "")
 			)
 			(property
@@ -5363,14 +5380,15 @@
 	(libparts
 		(libpart
 			(lib "HKS")
-			(part "A1_RFANT3216120A5T")
+			(part "Antenna_2Pin")
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "A")
 				(field
 					(name "Value") "RFANT3216120A5T")
 				(field
-					(name "Footprint") "HKS:Antenna_Walsin_RFANT3216120A5T")
+					(name "Footprint")
+				)
 				(field
 					(name "Datasheet")
 				)
@@ -5381,26 +5399,27 @@
 			(pins
 				(pin
 					(num "1")
-					(name "RF_ANT_FEED")
-					(type "bidirectional")
+					(name "FEED")
+					(type "passive")
 				)
 				(pin
 					(num "2")
-					(name "ANCHOR_NC")
-					(type "bidirectional")
+					(name "NC")
+					(type "passive")
 				)
 			)
 		)
 		(libpart
 			(lib "HKS")
-			(part "BT1_502535-450mAh-LiPo-Pads")
+			(part "Battery_3Pin")
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "BT")
 				(field
-					(name "Value") "502535-450mAh-LiPo-Pads")
+					(name "Value") "450mAh LiPo")
 				(field
-					(name "Footprint") "HKS:Battery_Pads_3Pin_VBAT_NTC_GND")
+					(name "Footprint")
+				)
 				(field
 					(name "Datasheet")
 				)
@@ -5411,571 +5430,411 @@
 			(pins
 				(pin
 					(num "1")
-					(name "VBAT")
+					(name "VBAT+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "NTC")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "C")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "C_H")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "C_SHUNT")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "Crystal_2Pin")
+			(fields
+				(field
+					(name "Reference") "Y")
+				(field
+					(name "Value") "32.768 kHz")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "Crystal_4Pin_GND24")
+			(fields
+				(field
+					(name "Reference") "Y")
+				(field
+					(name "Value") "32 MHz")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "X1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "X2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "D_Schottky")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "BAT54WS")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "D_TVS")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "ESD5Z5.0T1G")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "Fiducial")
+			(fields
+				(field
+					(name "Reference") "FID")
+				(field
+					(name "Value") "Fiducial_1mm")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "L")
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "L")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "LED")
+			(fields
+				(field
+					(name "Reference") "LD")
+				(field
+					(name "Value") "LED")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "LPS22HHTR")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LPS22HHTR")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD_IO")
 					(type "bidirectional")
 				)
 				(pin
 					(num "2")
-					(name "PMIC_NTC")
+					(name "SCL/SPC")
 					(type "bidirectional")
 				)
 				(pin
 					(num "3")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C10_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
+					(name "RES")
 					(type "bidirectional")
 				)
 				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C11_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
+					(num "4")
+					(name "SDA/SDI")
 					(type "bidirectional")
 				)
 				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C12_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
+					(num "5")
+					(name "SDO/SA0")
 					(type "bidirectional")
 				)
 				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C13_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
+					(num "6")
+					(name "~{CS}")
 					(type "bidirectional")
 				)
 				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C15_4.7uF_25V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "4.7uF_25V")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
+					(num "7")
+					(name "INT_DRDY")
 					(type "bidirectional")
 				)
 				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C16_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_3V0")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C19_4.7uF_25V_VBUS")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "4.7uF_25V_VBUS")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VBUS_5V")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C1_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "DECN")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C20_10uF_10V_BUCK1")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "10uF_10V_BUCK1")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C21_10uF_10V_BUCK2")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "10uF_10V_BUCK2")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_3V0")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C22_4.7uF_25V_DECUSB")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "4.7uF_25V_DECUSB")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "DECUSB")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C23_4.7uF_25V_VDD")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "4.7uF_25V_VDD")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C24_1uF_25V_DECD")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "1uF_25V_DECD")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "DECD")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C25_1uF_25V_DECR")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "1uF_25V_DECR")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "DECR")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C26_1uF_25V_DECA")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "1uF_25V_DECA")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "DECA")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C27_1.2pF_C_RF1")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "1.2pF_C_RF1")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "RF_ANT_OUT")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "RF_MATCH_MID")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C28_0.8pF_C_RF_SHUNT_DNI")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "0.8pF_C_RF_SHUNT_DNI")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
+					(num "8")
 					(name "GND")
 					(type "bidirectional")
 				)
 				(pin
-					(num "2")
-					(name "RF_ANT_OUT")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C29_10uF_10V_VSYS")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "10uF_10V_VSYS")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VSYS")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
+					(num "9")
 					(name "GND")
 					(type "bidirectional")
 				)
+				(pin
+					(num "10")
+					(name "VDD")
+					(type "bidirectional")
+				)
 			)
 		)
 		(libpart
 			(lib "HKS")
-			(part "C2_2.2nF_50V")
+			(part "LSM6DSOXTR")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "2.2nF_50V")
+					(name "Value") "LSM6DSOXTR")
 				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
+					(name "Footprint")
+				)
 				(field
 					(name "Datasheet")
 				)
@@ -5986,56 +5845,87 @@
 			(pins
 				(pin
 					(num "1")
-					(name "DECRF")
+					(name "SDO/SA0")
 					(type "bidirectional")
 				)
 				(pin
 					(num "2")
+					(name "SDx")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "SCx")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "INT1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "VDDIO")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
 					(name "GND")
 					(type "bidirectional")
 				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C30_4.7uF_25V_VBAT")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "4.7uF_25V_VBAT")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
 				(pin
-					(num "1")
-					(name "VBAT")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
+					(num "7")
 					(name "GND")
 					(type "bidirectional")
 				)
+				(pin
+					(num "8")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "INT2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "10")
+					(name "OCS_Aux")
+					(type "bidirectional")
+				)
+				(pin
+					(num "11")
+					(name "SDO_Aux")
+					(type "bidirectional")
+				)
+				(pin
+					(num "12")
+					(name "~{CS}")
+					(type "bidirectional")
+				)
+				(pin
+					(num "13")
+					(name "SCL/SPC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "14")
+					(name "SDA/SDI")
+					(type "bidirectional")
+				)
 			)
 		)
 		(libpart
 			(lib "HKS")
-			(part "C31_1uF_25V_VBUSOUT")
+			(part "L_V")
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "L")
 				(field
-					(name "Value") "1uF_25V_VBUSOUT")
+					(name "Value") "L")
 				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
+					(name "Footprint")
+				)
 				(field
 					(name "Datasheet")
 				)
@@ -6046,500 +5936,27 @@
 			(pins
 				(pin
 					(num "1")
-					(name "VBUSOUT")
-					(type "bidirectional")
+					(name "")
+					(type "passive")
 				)
 				(pin
 					(num "2")
-					(name "GND")
-					(type "bidirectional")
+					(name "")
+					(type "passive")
 				)
 			)
 		)
 		(libpart
 			(lib "HKS")
-			(part "C32_1uF_25V_VDD_A19")
+			(part "MMC5603NJ")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "1uF_25V_VDD_A19")
+					(name "Value") "MMC5603NJ")
 				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
+					(name "Footprint")
 				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C33_1uF_25V_VDD_B8")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "1uF_25V_VDD_B8")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C34_4.7uF_25V_VBUSOUT")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "4.7uF_25V_VBUSOUT")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VBUSOUT")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C35_10uF_10V_PVDD1")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "10uF_10V_PVDD1")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VSYS")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C36_10uF_10V_PVDD2")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "10uF_10V_PVDD2")
-				(field
-					(name "Footprint") "HKS:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VSYS")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C3_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C4_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C5_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C6_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C7_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C8_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "C9_100nF_10V")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100nF_10V")
-				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "D1_ESD5Z5.0T1G")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "ESD5Z5.0T1G")
-				(field
-					(name "Footprint") "HKS:D_SOD-523")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VBUS_5V")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "D2_BAT54WS")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "BAT54WS")
-				(field
-					(name "Footprint") "HKS:D_SOD-323")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "PMIC_SHPHLD")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "BTN_USER_N_P1.06")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "FID1_Fiducial_1mm")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "Fiducial_1mm")
-				(field
-					(name "Footprint") "HKS:Fiducial_1mm_Mask2mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "FID2_Fiducial_1mm")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "Fiducial_1mm")
-				(field
-					(name "Footprint") "HKS:Fiducial_1mm_Mask2mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "FID3_Fiducial_1mm")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "Fiducial_1mm")
-				(field
-					(name "Footprint") "HKS:Fiducial_1mm_Mask2mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "J1_USB4105-GF-A")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "TYPE-C-31-M-12")
-				(field
-					(name "Footprint") "HKS:USB_C_Receptacle_HRO_TYPE-C-31-M-12")
 				(field
 					(name "Datasheet")
 				)
@@ -6550,1613 +5967,56 @@
 			(pins
 				(pin
 					(num "A1")
-					(name "GND")
+					(name "VSA/GND")
 					(type "bidirectional")
 				)
 				(pin
-					(num "A4")
-					(name "VBUS_5V")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A5")
-					(name "USB_CC1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A6")
-					(name "USB_D_P")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A7")
-					(name "USB_D_N")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A8")
-					(name "PA8")
+					(num "A2")
+					(name "SCL")
 					(type "bidirectional")
 				)
 				(pin
 					(num "B1")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B4")
-					(name "VBUS_5V")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B5")
-					(name "USB_CC2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B6")
-					(name "USB_D_P")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B7")
-					(name "USB_D_N")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B8")
-					(name "PB8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "S1")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "S2")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "S3")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "S4")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "J2_TC2050-IDC-NL")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "TC2050-IDC-NL")
-				(field
-					(name "Footprint") "HKS:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "SWDIO")
-					(type "bidirectional")
-				)
-				(pin
-					(num "3")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "4")
-					(name "SWDCLK")
-					(type "bidirectional")
-				)
-				(pin
-					(num "5")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "6")
-					(name "P6")
-					(type "bidirectional")
-				)
-				(pin
-					(num "7")
-					(name "P7")
-					(type "bidirectional")
-				)
-				(pin
-					(num "8")
-					(name "P8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "9")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "10")
-					(name "NRESET")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "L1_2.2uH_DFE201610E-2R2M")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "2.2uH_MWTC201608S2R2MT")
-				(field
-					(name "Footprint") "HKS:L_2016_2016Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "SW1_BUCK1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "L2_2.2uH_DFE201610E-2R2M")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "2.2uH_MWTC201608S2R2MT")
-				(field
-					(name "Footprint") "HKS:L_2016_2016Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "SW2_BUCK2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "VDD_3V0")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "L3_10uH_LQM18DN100M70L")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "10uH_MPH160809S100MT")
-				(field
-					(name "Footprint") "HKS:L_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "NRF_DCCD")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "DECD")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "L4_10uH_LQM18DN100M70L")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "10uH_MPH160809S100MT")
-				(field
-					(name "Footprint") "HKS:L_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "NRF_DCC")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "DECR")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "L5_2.7nH_LQW15AN2N7C00D")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "2.7nH_LQG15HN2N7S02D")
-				(field
-					(name "Footprint") "HKS:L_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "RF_MATCH_MID")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "L6_3.3nH_LQW15AN3N3C00D")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "3.3nH_LQG15HS3N3S02D")
-				(field
-					(name "Footprint") "HKS:L_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "RF_MATCH_MID")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "RF_ANT_FEED")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "LD1_LTST-C191KGKT")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "LTST-C191KGKT")
-				(field
-					(name "Footprint") "HKS:LED_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "LED_G_CATHODE")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "LED_G_ANODE")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "LD2_LTST-C191KRKT")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "LTST-C191KRKT")
-				(field
-					(name "Footprint") "HKS:LED_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "LED_R_CATHODE")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "LED_R_ANODE")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "MH1_M1.4_Boss")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "M1.4_Boss")
-				(field
-					(name "Footprint") "HKS:MountingHole_1.5mm_M1.4")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "MH2_M1.4_Boss")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "M1.4_Boss")
-				(field
-					(name "Footprint") "HKS:MountingHole_1.5mm_M1.4")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "MH3_M1.4_Boss")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "M1.4_Boss")
-				(field
-					(name "Footprint") "HKS:MountingHole_1.5mm_M1.4")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "MH4_M1.4_Boss")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "M1.4_Boss")
-				(field
-					(name "Footprint") "HKS:MountingHole_1.5mm_M1.4")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "Q1_DMG1024UV-7")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "DMG1024UV-7")
-				(field
-					(name "Footprint") "HKS:SOT-563")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "LED_G_GATE_P1.07")
-					(type "bidirectional")
-				)
-				(pin
-					(num "3")
-					(name "LED_R_CATHODE")
-					(type "bidirectional")
-				)
-				(pin
-					(num "4")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "5")
-					(name "LED_R_GATE_P1.08")
-					(type "bidirectional")
-				)
-				(pin
-					(num "6")
-					(name "LED_G_CATHODE")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R11_10k_CS_FLASH")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "10k_CS_FLASH")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "QSPI_CS_N_P0.18")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R12_100k_GATE_G")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100k_GATE_G")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "LED_G_GATE_P1.07")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R13_100k_GATE_R")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100k_GATE_R")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "LED_R_GATE_P1.08")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R14_100k_BTN_PU")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "100k_BTN_PU")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "BTN_USER_N_P1.06")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R18_1k_LED_G")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "1k_LED_G")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_3V0")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "LED_G_ANODE")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R19_1k_LED_R")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "1k_LED_R")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_3V0")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "LED_R_ANODE")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R1_47k_1%_VSET1")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "47k_1%_VSET1")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "PMIC_VSET1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R2_150k_1%_VSET2")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "150k_1%_VSET2")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "PMIC_VSET2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R3_5.1k_1%_CC1")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "5.1k_1%_CC1")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "USB_CC1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R4_5.1k_1%_CC2")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "5.1k_1%_CC2")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "USB_CC2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R5_4.7k_I2C0_SDA")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "4.7k_I2C0_SDA")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "I2C0_SDA_1V8_P1.02")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R6_4.7k_I2C0_SCL")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "4.7k_I2C0_SCL")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "I2C0_SCL_1V8_P1.03")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R7_4.7k_I2C2_SDA")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "4.7k_I2C2_SDA")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "I2C2_PMIC_SDA_P0.23")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R8_4.7k_I2C2_SCL")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "4.7k_I2C2_SCL")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "I2C2_PMIC_SCL_P0.24")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "R9_10k_CS_IMU")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "10k_CS_IMU")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "SPI4_CS_IMU_N_P0.11")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "RT1_10k_NTC_DNI")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "10k_NTC_DNI")
-				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "PMIC_NTC")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "SW1_SKRPABE010")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "SKRPABE010")
-				(field
-					(name "Footprint") "HKS:SW_SPST_EVPAW")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "PMIC_SHPHLD")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "PMIC_SHPHLD")
-					(type "bidirectional")
-				)
-				(pin
-					(num "3")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "4")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "U10_TPD4E05U06DQAR")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "TPD4E05U06DQAR")
-				(field
-					(name "Footprint") "HKS:USON-10_2.5x1.0mm_P0.5mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "USB_D_P")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "USB_D_N")
-					(type "bidirectional")
-				)
-				(pin
-					(num "3")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "4")
-					(name "USB_CC1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "5")
-					(name "USB_CC2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "6")
-					(name "USB_CC2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "7")
-					(name "USB_CC1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "8")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "9")
-					(name "USB_D_N")
-					(type "bidirectional")
-				)
-				(pin
-					(num "10")
-					(name "USB_D_P")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "U1_nRF5340-QKAA")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "nRF5340-QKAA")
-				(field
-					(name "Footprint") "HKS:Nordic_AQFN-94-1EP_7x7mm_P0.4mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "A5")
-					(name "VBUSOUT")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A13")
-					(name "DECA")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A15")
-					(name "DECD")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A17")
-					(name "PA17")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A19")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A21")
-					(name "NRF_DCC")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A23")
-					(name "DECN")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A25")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "A27")
-					(name "DECR")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AA1")
-					(name "PAA1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AA31")
-					(name "SWDIO")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AB2")
-					(name "ADXL_INT1_P0.06")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AC1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AC31")
-					(name "NRESET")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AD2")
-					(name "ADXL_INT2_P0.07")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AE1")
-					(name "I2C0_SDA_1V8_P1.02")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AE31")
-					(name "PAE31")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AF2")
-					(name "I2C0_SCL_1V8_P1.03")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AG1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AG31")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AH2")
-					(name "SPI4_SCK_P0.08")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AJ1")
-					(name "SPI4_MOSI_P0.09")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AJ31")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK2")
-					(name "SPI4_MISO_P0.10")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK4")
-					(name "SPI4_CS_IMU_N_P0.11")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK6")
-					(name "PAK6")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK8")
-					(name "QSPI_IO1_MISO_P0.14")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK10")
-					(name "QSPI_IO2_WP_P0.15")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK12")
-					(name "QSPI_SCK_P0.17")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK14")
-					(name "QSPI_CS_N_P0.18")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK16")
-					(name "SPI1_MOSI_P0.20")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK18")
-					(name "SPI1_CS_HIGHG_N_P0.22")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK20")
-					(name "I2C2_PMIC_SDA_P0.23")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK22")
-					(name "PMIC_INT_P1.05")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK24")
-					(name "LED_G_GATE_P1.07")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK26")
-					(name "PAK26")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK28")
-					(name "PAK28")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AK30")
-					(name "PAK30")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL3")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL5")
-					(name "QSPI_IO0_MOSI_P0.13")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL7")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL9")
-					(name "QSPI_IO3_HOLD_P0.16")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL11")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL13")
-					(name "SPI1_SCK_P0.19")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL15")
-					(name "SPI1_MISO_P0.21")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL17")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL19")
-					(name "BARO_INT_P1.04")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL21")
-					(name "BTN_USER_N_P1.06")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL23")
-					(name "LED_R_GATE_P1.08")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL25")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL27")
-					(name "I2C2_PMIC_SCL_P0.24")
-					(type "bidirectional")
-				)
-				(pin
-					(num "AL29")
-					(name "PAL29")
+					(name "VDD")
 					(type "bidirectional")
 				)
 				(pin
 					(num "B2")
-					(name "USB_D_P")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B4")
-					(name "USB_D_N")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B6")
-					(name "DECUSB")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B8")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B10")
-					(name "NRF_DCCD")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B12")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B14")
-					(name "PB14")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B16")
-					(name "PB16")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B18")
-					(name "PB18")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B20")
-					(name "PB20")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B22")
-					(name "PB22")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B24")
-					(name "PB24")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B26")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B28")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "B30")
-					(name "HFXO_XC2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "C31")
-					(name "HFXO_XC1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "D2")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E31")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "EP")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "F2")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G1")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "G31")
-					(name "DECRF")
-					(type "bidirectional")
-				)
-				(pin
-					(num "H2")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "J1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "J31")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "K2")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "L31")
-					(name "RF_ANT_OUT")
-					(type "bidirectional")
-				)
-				(pin
-					(num "M2")
-					(name "PM2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "N1")
-					(name "LFXO_XL1_P0.00")
-					(type "bidirectional")
-				)
-				(pin
-					(num "N31")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "P2")
-					(name "P1.01_SPARE")
-					(type "bidirectional")
-				)
-				(pin
-					(num "R1")
-					(name "LFXO_XL2_P0.01")
-					(type "bidirectional")
-				)
-				(pin
-					(num "R31")
-					(name "PR31")
-					(type "bidirectional")
-				)
-				(pin
-					(num "T2")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "U1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "U31")
-					(name "PU31")
-					(type "bidirectional")
-				)
-				(pin
-					(num "V2")
-					(name "IMU_INT1_P0.04")
-					(type "bidirectional")
-				)
-				(pin
-					(num "W1")
-					(name "PW1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "W31")
-					(name "SWDCLK")
-					(type "bidirectional")
-				)
-				(pin
-					(num "Y2")
-					(name "IMU_INT2_P0.05")
+					(name "SDA")
 					(type "bidirectional")
 				)
 			)
 		)
 		(libpart
 			(lib "HKS")
-			(part "U2_NPM1300-CAAA-R7")
+			(part "MountingHole")
+			(fields
+				(field
+					(name "Reference") "MH")
+				(field
+					(name "Value") "M1.4_Boss")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "NPM1300-CAAA-R7")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
 					(name "Value") "NPM1300-CAAA-R7")
 				(field
-					(name "Footprint") "HKS:Nordic_WLCSP-35_2.4x3.1mm_P0.4mm")
+					(name "Footprint")
+				)
 				(field
 					(name "Datasheet")
 				)
@@ -8297,7 +6157,7 @@
 				)
 				(pin
 					(num "D6")
-					(name "GPIO0")
+					(name "GPIO0/INT")
 					(type "bidirectional")
 				)
 				(pin
@@ -8344,14 +6204,15 @@
 		)
 		(libpart
 			(lib "HKS")
-			(part "U3_LSM6DSOXTR")
+			(part "Q_Dual_NMOS_DMG1024UV")
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "Q")
 				(field
-					(name "Value") "LSM6DSOXTR")
+					(name "Value") "DMG1024UV-7")
 				(field
-					(name "Footprint") "HKS:LGA-14_2.5x3.0mm_P0.5mm")
+					(name "Footprint")
+				)
 				(field
 					(name "Datasheet")
 				)
@@ -8362,86 +6223,354 @@
 			(pins
 				(pin
 					(num "1")
-					(name "SPI4_MISO_P0.10")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "G")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "G")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "R_H")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "R_PU")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "SW_Push_4Pin")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SKRPABE010")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "4")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "TC2050-IDC-NL")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "TC2050-IDC-NL")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
 					(type "bidirectional")
 				)
 				(pin
 					(num "2")
-					(name "VDD_1V8")
+					(name "SWDIO")
 					(type "bidirectional")
 				)
 				(pin
 					(num "3")
-					(name "VDD_1V8")
+					(name "GND")
 					(type "bidirectional")
 				)
 				(pin
 					(num "4")
-					(name "IMU_INT1_P0.04")
+					(name "SWDCLK")
 					(type "bidirectional")
 				)
 				(pin
 					(num "5")
-					(name "VDD_1V8")
+					(name "GND")
 					(type "bidirectional")
 				)
 				(pin
 					(num "6")
-					(name "GND")
+					(name "NC")
 					(type "bidirectional")
 				)
 				(pin
 					(num "7")
-					(name "GND")
+					(name "NC")
 					(type "bidirectional")
 				)
 				(pin
 					(num "8")
-					(name "VDD_1V8")
+					(name "NC")
 					(type "bidirectional")
 				)
 				(pin
 					(num "9")
-					(name "IMU_INT2_P0.05")
+					(name "GND")
 					(type "bidirectional")
 				)
 				(pin
 					(num "10")
-					(name "P10")
-					(type "bidirectional")
-				)
-				(pin
-					(num "11")
-					(name "P11")
-					(type "bidirectional")
-				)
-				(pin
-					(num "12")
-					(name "SPI4_CS_IMU_N_P0.11")
-					(type "bidirectional")
-				)
-				(pin
-					(num "13")
-					(name "SPI4_SCK_P0.08")
-					(type "bidirectional")
-				)
-				(pin
-					(num "14")
-					(name "SPI4_MOSI_P0.09")
+					(name "~{RESET}")
 					(type "bidirectional")
 				)
 			)
 		)
 		(libpart
 			(lib "HKS")
-			(part "U5_MMC5603NJ")
+			(part "TPD4E05U06DQAR")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "MMC5603NJ")
+					(name "Value") "TPD4E05U06DQAR")
 				(field
-					(name "Footprint") "HKS:MEMSIC_WLCSP-4_0.8x0.8mm_P0.4mm")
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "D1+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "D1-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "D2+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "D2-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "D2-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "D2+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "D1-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "10")
+					(name "D1+")
+					(type "bidirectional")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "Thermistor_NTC")
+			(fields
+				(field
+					(name "Reference") "RT")
+				(field
+					(name "Value") "10k NTC")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "HKS")
+			(part "USB_C_TYPE-C-31-M-12")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "TYPE-C-31-M-12")
+				(field
+					(name "Footprint")
+				)
 				(field
 					(name "Datasheet")
 				)
@@ -8452,106 +6581,97 @@
 			(pins
 				(pin
 					(num "A1")
-					(name "VSA")
+					(name "GND")
 					(type "bidirectional")
 				)
 				(pin
-					(num "A2")
-					(name "SCL")
+					(num "A4")
+					(name "VBUS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A5")
+					(name "CC1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A6")
+					(name "D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A7")
+					(name "D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A8")
+					(name "SBU1")
 					(type "bidirectional")
 				)
 				(pin
 					(num "B1")
-					(name "VDD")
+					(name "GND")
 					(type "bidirectional")
 				)
 				(pin
-					(num "B2")
-					(name "SDA")
+					(num "B4")
+					(name "VBUS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B5")
+					(name "CC2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B6")
+					(name "D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B7")
+					(name "D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B8")
+					(name "SBU2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "S1")
+					(name "SHLD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "S2")
+					(name "SHLD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "S3")
+					(name "SHLD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "S4")
+					(name "SHLD")
 					(type "bidirectional")
 				)
 			)
 		)
 		(libpart
 			(lib "HKS")
-			(part "U6_LPS22HHTR")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "LPS22HHTR")
-				(field
-					(name "Footprint") "HKS:LGA-10_2.0x2.0mm_P0.5mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "I2C0_SCL_1V8_P1.03")
-					(type "bidirectional")
-				)
-				(pin
-					(num "3")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "4")
-					(name "I2C0_SDA_1V8_P1.02")
-					(type "bidirectional")
-				)
-				(pin
-					(num "5")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "6")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "7")
-					(name "BARO_INT_P1.04")
-					(type "bidirectional")
-				)
-				(pin
-					(num "8")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "9")
-					(name "GND")
-					(type "bidirectional")
-				)
-				(pin
-					(num "10")
-					(name "VDD_1V8")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "U7_W25N01GWZEIG")
+			(part "W25N01GWZEIG")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
 					(name "Value") "W25N01GWZEIG")
 				(field
-					(name "Footprint") "HKS:WSON-8-1EP_8x6mm_P1.27mm")
+					(name "Footprint")
+				)
 				(field
 					(name "Datasheet")
 				)
@@ -8562,17 +6682,17 @@
 			(pins
 				(pin
 					(num "1")
-					(name "QSPI_CS_N_P0.18")
+					(name "~{CS}")
 					(type "bidirectional")
 				)
 				(pin
 					(num "2")
-					(name "QSPI_IO1_MISO_P0.14")
+					(name "DO/IO1")
 					(type "bidirectional")
 				)
 				(pin
 					(num "3")
-					(name "QSPI_IO2_WP_P0.15")
+					(name "~{WP}/IO2")
 					(type "bidirectional")
 				)
 				(pin
@@ -8582,41 +6702,42 @@
 				)
 				(pin
 					(num "5")
-					(name "QSPI_IO0_MOSI_P0.13")
+					(name "DI/IO0")
 					(type "bidirectional")
 				)
 				(pin
 					(num "6")
-					(name "QSPI_SCK_P0.17")
+					(name "CLK")
 					(type "bidirectional")
 				)
 				(pin
 					(num "7")
-					(name "QSPI_IO3_HOLD_P0.16")
+					(name "~{HOLD}/IO3")
 					(type "bidirectional")
 				)
 				(pin
 					(num "8")
-					(name "VDD_1V8")
+					(name "VCC")
 					(type "bidirectional")
 				)
 				(pin
 					(num "9")
-					(name "GND")
+					(name "EP")
 					(type "bidirectional")
 				)
 			)
 		)
 		(libpart
 			(lib "HKS")
-			(part "Y1_NX2016SA-32MHz")
+			(part "nRF5340-QKAA")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "NX2016SA-32MHz")
+					(name "Value") "nRF5340-QKAA")
 				(field
-					(name "Footprint") "HKS:Crystal_SMD_2016-4Pin_2.0x1.6mm")
+					(name "Footprint")
+				)
 				(field
 					(name "Datasheet")
 				)
@@ -8626,53 +6747,478 @@
 			)
 			(pins
 				(pin
-					(num "1")
-					(name "HFXO_XC1")
+					(num "A5")
+					(name "VBUS")
 					(type "bidirectional")
 				)
 				(pin
-					(num "2")
-					(name "GND")
+					(num "A13")
+					(name "DECA")
 					(type "bidirectional")
 				)
 				(pin
-					(num "3")
-					(name "HFXO_XC2")
+					(num "A15")
+					(name "DECD")
 					(type "bidirectional")
 				)
 				(pin
-					(num "4")
-					(name "GND")
-					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "Y2_FC-12M-32.768K-20ppm")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "CM8V-T1A-32.768KHZ-9PF-20PPM-TA-QC")
-				(field
-					(name "Footprint") "HKS:Crystal_SMD_2012-2Pin_2.0x1.2mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "LFXO_XL1_P0.00")
+					(num "A17")
+					(name "NC")
 					(type "bidirectional")
 				)
 				(pin
-					(num "2")
-					(name "LFXO_XL2_P0.01")
+					(num "A19")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A21")
+					(name "DCC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A23")
+					(name "DECN")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A25")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "A27")
+					(name "DECR")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AA1")
+					(name "P0.03/NFC2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AA31")
+					(name "SWDIO")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AB2")
+					(name "P0.06/NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AC1")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AC31")
+					(name "~{RESET}")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AD2")
+					(name "P0.07/NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AE1")
+					(name "P1.02/I2C0_SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AE31")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AF2")
+					(name "P1.03/I2C0_SCL")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AG1")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AG31")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AH2")
+					(name "P0.08/SPI4_SCK")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AJ1")
+					(name "P0.09/SPI4_MOSI")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AJ31")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK2")
+					(name "P0.10/SPI4_MISO")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK4")
+					(name "P0.11/IMU_~{CS}")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK6")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK8")
+					(name "P0.14/QSPI_IO1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK10")
+					(name "P0.15/QSPI_IO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK12")
+					(name "P0.17/QSPI_SCK")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK14")
+					(name "P0.18/QSPI_~{CS}")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK16")
+					(name "P0.20/NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK18")
+					(name "P0.22/NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK20")
+					(name "P0.23/I2C2_SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK22")
+					(name "P1.05/PMIC_INT")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK24")
+					(name "P1.07/LED_G")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK26")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK28")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AK30")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL3")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL5")
+					(name "P0.13/QSPI_IO0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL7")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL9")
+					(name "P0.16/QSPI_IO3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL11")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL13")
+					(name "P0.19/NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL15")
+					(name "P0.21/NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL17")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL19")
+					(name "P1.04/BARO_INT")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL21")
+					(name "P1.06/BTN_USER_N")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL23")
+					(name "P1.08/LED_R")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL25")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL27")
+					(name "P0.24/I2C2_SCL")
+					(type "bidirectional")
+				)
+				(pin
+					(num "AL29")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B2")
+					(name "D+")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B4")
+					(name "D-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B6")
+					(name "DECUSB")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B8")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B10")
+					(name "DCCD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B12")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B14")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B16")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B18")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B20")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B22")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B24")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B26")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B28")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "B30")
+					(name "XC2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "C1")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "C31")
+					(name "XC1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "D2")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "E1")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "E31")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "EP")
+					(name "VSS_EP")
+					(type "bidirectional")
+				)
+				(pin
+					(num "F2")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "G1")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "G31")
+					(name "DECRF")
+					(type "bidirectional")
+				)
+				(pin
+					(num "H2")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "J1")
+					(name "DCCH")
+					(type "bidirectional")
+				)
+				(pin
+					(num "J31")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "K2")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "L1")
+					(name "VDDH")
+					(type "bidirectional")
+				)
+				(pin
+					(num "L31")
+					(name "ANT")
+					(type "bidirectional")
+				)
+				(pin
+					(num "M2")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "N1")
+					(name "P0.00/XL1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "N31")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "P2")
+					(name "P1.01/NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "R1")
+					(name "P0.01/XL2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "R31")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "T2")
+					(name "VSS")
+					(type "bidirectional")
+				)
+				(pin
+					(num "U1")
+					(name "VDD")
+					(type "bidirectional")
+				)
+				(pin
+					(num "U31")
+					(name "NC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "V2")
+					(name "P0.04/IMU_INT1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "W1")
+					(name "P0.02/NFC1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "W31")
+					(name "SWDCLK")
+					(type "bidirectional")
+				)
+				(pin
+					(num "Y2")
+					(name "P0.05/IMU_INT2")
 					(type "bidirectional")
 				)
 			)
@@ -8692,13 +7238,13 @@
 			(node
 				(ref "U1")
 				(pin "AL19")
-				(pinfunction "BARO_INT_P1.04_AL19")
+				(pinfunction "P1.04/BARO_INT_AL19")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U6")
 				(pin "7")
-				(pinfunction "BARO_INT_P1.04_7")
+				(pinfunction "INT_DRDY_7")
 				(pintype "bidirectional")
 			)
 		)
@@ -8709,19 +7255,18 @@
 			(node
 				(ref "D2")
 				(pin "2")
-				(pinfunction "BTN_USER_N_P1.06_2")
-				(pintype "bidirectional")
+				(pinfunction "A_2")
+				(pintype "passive")
 			)
 			(node
 				(ref "R14")
 				(pin "1")
-				(pinfunction "BTN_USER_N_P1.06_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "AL21")
-				(pinfunction "BTN_USER_N_P1.06_AL21")
+				(pinfunction "P1.06/BTN_USER_N_AL21")
 				(pintype "bidirectional")
 			)
 		)
@@ -8732,8 +7277,7 @@
 			(node
 				(ref "C26")
 				(pin "1")
-				(pinfunction "DECA_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -8749,14 +7293,12 @@
 			(node
 				(ref "C24")
 				(pin "1")
-				(pinfunction "DECD_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "L3")
 				(pin "2")
-				(pinfunction "DECD_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -8772,8 +7314,7 @@
 			(node
 				(ref "C1")
 				(pin "1")
-				(pinfunction "DECN_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -8789,14 +7330,12 @@
 			(node
 				(ref "C25")
 				(pin "1")
-				(pinfunction "DECR_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "L4")
 				(pin "2")
-				(pinfunction "DECR_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -8812,8 +7351,7 @@
 			(node
 				(ref "C2")
 				(pin "1")
-				(pinfunction "DECRF_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -8829,8 +7367,7 @@
 			(node
 				(ref "C22")
 				(pin "1")
-				(pinfunction "DECUSB_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -8846,206 +7383,174 @@
 			(node
 				(ref "BT1")
 				(pin "3")
-				(pinfunction "GND_3")
-				(pintype "bidirectional")
+				(pinfunction "GND-_3")
+				(pintype "passive")
 			)
 			(node
 				(ref "C1")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C10")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C11")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C12")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C13")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C15")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C16")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C19")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C2")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C20")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C21")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C22")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C23")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C24")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C25")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C26")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C28")
 				(pin "1")
-				(pinfunction "GND_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C29")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C3")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C30")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C31")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C32")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C33")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C34")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C35")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C36")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C4")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C5")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C6")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C7")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C8")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C9")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "D1")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pinfunction "A_2")
+				(pintype "passive")
 			)
 			(node
 				(ref "J1")
@@ -9062,25 +7567,25 @@
 			(node
 				(ref "J1")
 				(pin "S1")
-				(pinfunction "GND_S1")
+				(pinfunction "SHLD_S1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "J1")
 				(pin "S2")
-				(pinfunction "GND_S2")
+				(pinfunction "SHLD_S2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "J1")
 				(pin "S3")
-				(pinfunction "GND_S3")
+				(pinfunction "SHLD_S3")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "J1")
 				(pin "S4")
-				(pinfunction "GND_S4")
+				(pinfunction "SHLD_S4")
 				(pintype "bidirectional")
 			)
 			(node
@@ -9104,145 +7609,137 @@
 			(node
 				(ref "L5")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "Q1")
 				(pin "1")
-				(pinfunction "GND_1")
-				(pintype "bidirectional")
+				(pinfunction "S_1")
+				(pintype "passive")
 			)
 			(node
 				(ref "Q1")
 				(pin "4")
-				(pinfunction "GND_4")
-				(pintype "bidirectional")
+				(pinfunction "S_4")
+				(pintype "passive")
 			)
 			(node
 				(ref "R1")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R12")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R13")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R2")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R3")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R4")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "RT1")
 				(pin "2")
-				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "SW1")
 				(pin "3")
-				(pinfunction "GND_3")
-				(pintype "bidirectional")
+				(pinfunction "3_3")
+				(pintype "passive")
 			)
 			(node
 				(ref "SW1")
 				(pin "4")
-				(pinfunction "GND_4")
-				(pintype "bidirectional")
+				(pinfunction "4_4")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "A25")
-				(pinfunction "GND_A25")
+				(pinfunction "VSS_A25")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "AG31")
-				(pinfunction "GND_AG31")
+				(pinfunction "VSS_AG31")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "B12")
-				(pinfunction "GND_B12")
+				(pinfunction "VSS_B12")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "B26")
-				(pinfunction "GND_B26")
+				(pinfunction "VSS_B26")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "D2")
-				(pinfunction "GND_D2")
+				(pinfunction "VSS_D2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "EP")
-				(pinfunction "GND_EP")
+				(pinfunction "VSS_EP_EP")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "F2")
-				(pinfunction "GND_F2")
+				(pinfunction "VSS_F2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "G1")
-				(pinfunction "GND_G1")
+				(pinfunction "VSS_G1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "H2")
-				(pinfunction "GND_H2")
+				(pinfunction "VSS_H2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "J31")
-				(pinfunction "GND_J31")
+				(pinfunction "VSS_J31")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "K2")
-				(pinfunction "GND_K2")
+				(pinfunction "VSS_K2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "T2")
-				(pinfunction "GND_T2")
+				(pinfunction "VSS_T2")
 				(pintype "bidirectional")
 			)
 			(node
@@ -9290,13 +7787,13 @@
 			(node
 				(ref "U5")
 				(pin "A1")
-				(pinfunction "VSA_A1")
+				(pinfunction "VSA/GND_A1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U6")
 				(pin "3")
-				(pinfunction "GND_3")
+				(pinfunction "RES_3")
 				(pintype "bidirectional")
 			)
 			(node
@@ -9320,20 +7817,20 @@
 			(node
 				(ref "U7")
 				(pin "9")
-				(pinfunction "GND_9")
+				(pinfunction "EP_9")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "Y1")
 				(pin "2")
 				(pinfunction "GND_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "Y1")
 				(pin "4")
 				(pinfunction "GND_4")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9343,14 +7840,14 @@
 			(node
 				(ref "U1")
 				(pin "C31")
-				(pinfunction "HFXO_XC1_C31")
+				(pinfunction "XC1_C31")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "Y1")
 				(pin "1")
-				(pinfunction "HFXO_XC1_1")
-				(pintype "bidirectional")
+				(pinfunction "X1_1")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9360,14 +7857,14 @@
 			(node
 				(ref "U1")
 				(pin "B30")
-				(pinfunction "HFXO_XC2_B30")
+				(pinfunction "XC2_B30")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "Y1")
 				(pin "3")
-				(pinfunction "HFXO_XC2_3")
-				(pintype "bidirectional")
+				(pinfunction "X2_3")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9377,13 +7874,12 @@
 			(node
 				(ref "R6")
 				(pin "1")
-				(pinfunction "I2C0_SCL_1V8_P1.03_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "AF2")
-				(pinfunction "I2C0_SCL_1V8_P1.03_AF2")
+				(pinfunction "P1.03/I2C0_SCL_AF2")
 				(pintype "bidirectional")
 			)
 			(node
@@ -9395,7 +7891,7 @@
 			(node
 				(ref "U6")
 				(pin "2")
-				(pinfunction "I2C0_SCL_1V8_P1.03_2")
+				(pinfunction "SCL/SPC_2")
 				(pintype "bidirectional")
 			)
 		)
@@ -9406,13 +7902,12 @@
 			(node
 				(ref "R5")
 				(pin "1")
-				(pinfunction "I2C0_SDA_1V8_P1.02_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "AE1")
-				(pinfunction "I2C0_SDA_1V8_P1.02_AE1")
+				(pinfunction "P1.02/I2C0_SDA_AE1")
 				(pintype "bidirectional")
 			)
 			(node
@@ -9424,7 +7919,7 @@
 			(node
 				(ref "U6")
 				(pin "4")
-				(pinfunction "I2C0_SDA_1V8_P1.02_4")
+				(pinfunction "SDA/SDI_4")
 				(pintype "bidirectional")
 			)
 		)
@@ -9435,13 +7930,12 @@
 			(node
 				(ref "R8")
 				(pin "1")
-				(pinfunction "I2C2_PMIC_SCL_P0.24_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "AL27")
-				(pinfunction "I2C2_PMIC_SCL_P0.24_AL27")
+				(pinfunction "P0.24/I2C2_SCL_AL27")
 				(pintype "bidirectional")
 			)
 			(node
@@ -9458,13 +7952,12 @@
 			(node
 				(ref "R7")
 				(pin "1")
-				(pinfunction "I2C2_PMIC_SDA_P0.23_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "AK20")
-				(pinfunction "I2C2_PMIC_SDA_P0.23_AK20")
+				(pinfunction "P0.23/I2C2_SDA_AK20")
 				(pintype "bidirectional")
 			)
 			(node
@@ -9481,13 +7974,13 @@
 			(node
 				(ref "U1")
 				(pin "V2")
-				(pinfunction "IMU_INT1_P0.04_V2")
+				(pinfunction "P0.04/IMU_INT1_V2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U3")
 				(pin "4")
-				(pinfunction "IMU_INT1_P0.04_4")
+				(pinfunction "INT1_4")
 				(pintype "bidirectional")
 			)
 		)
@@ -9498,13 +7991,13 @@
 			(node
 				(ref "U1")
 				(pin "Y2")
-				(pinfunction "IMU_INT2_P0.05_Y2")
+				(pinfunction "P0.05/IMU_INT2_Y2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U3")
 				(pin "9")
-				(pinfunction "IMU_INT2_P0.05_9")
+				(pinfunction "INT2_9")
 				(pintype "bidirectional")
 			)
 		)
@@ -9515,14 +8008,13 @@
 			(node
 				(ref "LD1")
 				(pin "2")
-				(pinfunction "LED_G_ANODE_2")
-				(pintype "bidirectional")
+				(pinfunction "A_2")
+				(pintype "passive")
 			)
 			(node
 				(ref "R18")
 				(pin "2")
-				(pinfunction "LED_G_ANODE_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9532,14 +8024,14 @@
 			(node
 				(ref "LD1")
 				(pin "1")
-				(pinfunction "LED_G_CATHODE_1")
-				(pintype "bidirectional")
+				(pinfunction "K_1")
+				(pintype "passive")
 			)
 			(node
 				(ref "Q1")
 				(pin "6")
-				(pinfunction "LED_G_CATHODE_6")
-				(pintype "bidirectional")
+				(pinfunction "D_6")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9549,19 +8041,18 @@
 			(node
 				(ref "Q1")
 				(pin "2")
-				(pinfunction "LED_G_GATE_P1.07_2")
-				(pintype "bidirectional")
+				(pinfunction "G_2")
+				(pintype "passive")
 			)
 			(node
 				(ref "R12")
 				(pin "1")
-				(pinfunction "LED_G_GATE_P1.07_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "AK24")
-				(pinfunction "LED_G_GATE_P1.07_AK24")
+				(pinfunction "P1.07/LED_G_AK24")
 				(pintype "bidirectional")
 			)
 		)
@@ -9572,14 +8063,13 @@
 			(node
 				(ref "LD2")
 				(pin "2")
-				(pinfunction "LED_R_ANODE_2")
-				(pintype "bidirectional")
+				(pinfunction "A_2")
+				(pintype "passive")
 			)
 			(node
 				(ref "R19")
 				(pin "2")
-				(pinfunction "LED_R_ANODE_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9589,14 +8079,14 @@
 			(node
 				(ref "LD2")
 				(pin "1")
-				(pinfunction "LED_R_CATHODE_1")
-				(pintype "bidirectional")
+				(pinfunction "K_1")
+				(pintype "passive")
 			)
 			(node
 				(ref "Q1")
 				(pin "3")
-				(pinfunction "LED_R_CATHODE_3")
-				(pintype "bidirectional")
+				(pinfunction "D_3")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9606,19 +8096,18 @@
 			(node
 				(ref "Q1")
 				(pin "5")
-				(pinfunction "LED_R_GATE_P1.08_5")
-				(pintype "bidirectional")
+				(pinfunction "G_5")
+				(pintype "passive")
 			)
 			(node
 				(ref "R13")
 				(pin "1")
-				(pinfunction "LED_R_GATE_P1.08_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "AL23")
-				(pinfunction "LED_R_GATE_P1.08_AL23")
+				(pinfunction "P1.08/LED_R_AL23")
 				(pintype "bidirectional")
 			)
 		)
@@ -9629,14 +8118,13 @@
 			(node
 				(ref "U1")
 				(pin "N1")
-				(pinfunction "LFXO_XL1_P0.00_N1")
+				(pinfunction "P0.00/XL1_N1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "Y2")
 				(pin "1")
-				(pinfunction "LFXO_XL1_P0.00_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9646,14 +8134,13 @@
 			(node
 				(ref "U1")
 				(pin "R1")
-				(pinfunction "LFXO_XL2_P0.01_R1")
+				(pinfunction "P0.01/XL2_R1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "Y2")
 				(pin "2")
-				(pinfunction "LFXO_XL2_P0.01_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9663,13 +8150,13 @@
 			(node
 				(ref "J2")
 				(pin "10")
-				(pinfunction "NRESET_10")
+				(pinfunction "~{RESET}_10")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "AC31")
-				(pinfunction "NRESET_AC31")
+				(pinfunction "~{RESET}_AC31")
 				(pintype "bidirectional")
 			)
 		)
@@ -9680,13 +8167,12 @@
 			(node
 				(ref "L4")
 				(pin "1")
-				(pinfunction "NRF_DCC_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "A21")
-				(pinfunction "NRF_DCC_A21")
+				(pinfunction "DCC_A21")
 				(pintype "bidirectional")
 			)
 		)
@@ -9697,13 +8183,12 @@
 			(node
 				(ref "L3")
 				(pin "1")
-				(pinfunction "NRF_DCCD_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "B10")
-				(pinfunction "NRF_DCCD_B10")
+				(pinfunction "DCCD_B10")
 				(pintype "bidirectional")
 			)
 		)
@@ -9714,13 +8199,13 @@
 			(node
 				(ref "U1")
 				(pin "AK22")
-				(pinfunction "PMIC_INT_P1.05_AK22")
+				(pinfunction "P1.05/PMIC_INT_AK22")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U2")
 				(pin "D6")
-				(pinfunction "GPIO0_D6")
+				(pinfunction "GPIO0/INT_D6")
 				(pintype "bidirectional")
 			)
 		)
@@ -9731,14 +8216,13 @@
 			(node
 				(ref "BT1")
 				(pin "2")
-				(pinfunction "PMIC_NTC_2")
-				(pintype "bidirectional")
+				(pinfunction "NTC_2")
+				(pintype "passive")
 			)
 			(node
 				(ref "RT1")
 				(pin "1")
-				(pinfunction "PMIC_NTC_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U2")
@@ -9754,20 +8238,20 @@
 			(node
 				(ref "D2")
 				(pin "1")
-				(pinfunction "PMIC_SHPHLD_1")
-				(pintype "bidirectional")
+				(pinfunction "K_1")
+				(pintype "passive")
 			)
 			(node
 				(ref "SW1")
 				(pin "1")
-				(pinfunction "PMIC_SHPHLD_1")
-				(pintype "bidirectional")
+				(pinfunction "1_1")
+				(pintype "passive")
 			)
 			(node
 				(ref "SW1")
 				(pin "2")
-				(pinfunction "PMIC_SHPHLD_2")
-				(pintype "bidirectional")
+				(pinfunction "2_2")
+				(pintype "passive")
 			)
 			(node
 				(ref "U2")
@@ -9783,8 +8267,7 @@
 			(node
 				(ref "R1")
 				(pin "1")
-				(pinfunction "PMIC_VSET1_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U2")
@@ -9800,8 +8283,7 @@
 			(node
 				(ref "R2")
 				(pin "1")
-				(pinfunction "PMIC_VSET2_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U2")
@@ -9817,19 +8299,18 @@
 			(node
 				(ref "R11")
 				(pin "1")
-				(pinfunction "QSPI_CS_N_P0.18_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "AK14")
-				(pinfunction "QSPI_CS_N_P0.18_AK14")
+				(pinfunction "P0.18/QSPI_~{CS}_AK14")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U7")
 				(pin "1")
-				(pinfunction "QSPI_CS_N_P0.18_1")
+				(pinfunction "~{CS}_1")
 				(pintype "bidirectional")
 			)
 		)
@@ -9840,13 +8321,13 @@
 			(node
 				(ref "U1")
 				(pin "AL5")
-				(pinfunction "QSPI_IO0_MOSI_P0.13_AL5")
+				(pinfunction "P0.13/QSPI_IO0_AL5")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U7")
 				(pin "5")
-				(pinfunction "QSPI_IO0_MOSI_P0.13_5")
+				(pinfunction "DI/IO0_5")
 				(pintype "bidirectional")
 			)
 		)
@@ -9857,13 +8338,13 @@
 			(node
 				(ref "U1")
 				(pin "AK8")
-				(pinfunction "QSPI_IO1_MISO_P0.14_AK8")
+				(pinfunction "P0.14/QSPI_IO1_AK8")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U7")
 				(pin "2")
-				(pinfunction "QSPI_IO1_MISO_P0.14_2")
+				(pinfunction "DO/IO1_2")
 				(pintype "bidirectional")
 			)
 		)
@@ -9874,13 +8355,13 @@
 			(node
 				(ref "U1")
 				(pin "AK10")
-				(pinfunction "QSPI_IO2_WP_P0.15_AK10")
+				(pinfunction "P0.15/QSPI_IO2_AK10")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U7")
 				(pin "3")
-				(pinfunction "QSPI_IO2_WP_P0.15_3")
+				(pinfunction "~{WP}/IO2_3")
 				(pintype "bidirectional")
 			)
 		)
@@ -9891,13 +8372,13 @@
 			(node
 				(ref "U1")
 				(pin "AL9")
-				(pinfunction "QSPI_IO3_HOLD_P0.16_AL9")
+				(pinfunction "P0.16/QSPI_IO3_AL9")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U7")
 				(pin "7")
-				(pinfunction "QSPI_IO3_HOLD_P0.16_7")
+				(pinfunction "~{HOLD}/IO3_7")
 				(pintype "bidirectional")
 			)
 		)
@@ -9908,13 +8389,13 @@
 			(node
 				(ref "U1")
 				(pin "AK12")
-				(pinfunction "QSPI_SCK_P0.17_AK12")
+				(pinfunction "P0.17/QSPI_SCK_AK12")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U7")
 				(pin "6")
-				(pinfunction "QSPI_SCK_P0.17_6")
+				(pinfunction "CLK_6")
 				(pintype "bidirectional")
 			)
 		)
@@ -9925,14 +8406,13 @@
 			(node
 				(ref "A1")
 				(pin "1")
-				(pinfunction "RF_ANT_FEED_1")
-				(pintype "bidirectional")
+				(pinfunction "FEED_1")
+				(pintype "passive")
 			)
 			(node
 				(ref "L6")
 				(pin "2")
-				(pinfunction "RF_ANT_FEED_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9942,19 +8422,17 @@
 			(node
 				(ref "C27")
 				(pin "1")
-				(pinfunction "RF_ANT_OUT_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C28")
 				(pin "2")
-				(pinfunction "RF_ANT_OUT_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "L31")
-				(pinfunction "RF_ANT_OUT_L31")
+				(pinfunction "ANT_L31")
 				(pintype "bidirectional")
 			)
 		)
@@ -9965,20 +8443,17 @@
 			(node
 				(ref "C27")
 				(pin "2")
-				(pinfunction "RF_MATCH_MID_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "L5")
 				(pin "1")
-				(pinfunction "RF_MATCH_MID_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "L6")
 				(pin "1")
-				(pinfunction "RF_MATCH_MID_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 		)
 		(net
@@ -9988,19 +8463,18 @@
 			(node
 				(ref "R9")
 				(pin "1")
-				(pinfunction "SPI4_CS_IMU_N_P0.11_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "AK4")
-				(pinfunction "SPI4_CS_IMU_N_P0.11_AK4")
+				(pinfunction "P0.11/IMU_~{CS}_AK4")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U3")
 				(pin "12")
-				(pinfunction "SPI4_CS_IMU_N_P0.11_12")
+				(pinfunction "~{CS}_12")
 				(pintype "bidirectional")
 			)
 		)
@@ -10011,13 +8485,13 @@
 			(node
 				(ref "U1")
 				(pin "AK2")
-				(pinfunction "SPI4_MISO_P0.10_AK2")
+				(pinfunction "P0.10/SPI4_MISO_AK2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U3")
 				(pin "1")
-				(pinfunction "SPI4_MISO_P0.10_1")
+				(pinfunction "SDO/SA0_1")
 				(pintype "bidirectional")
 			)
 		)
@@ -10028,13 +8502,13 @@
 			(node
 				(ref "U1")
 				(pin "AJ1")
-				(pinfunction "SPI4_MOSI_P0.09_AJ1")
+				(pinfunction "P0.09/SPI4_MOSI_AJ1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U3")
 				(pin "14")
-				(pinfunction "SPI4_MOSI_P0.09_14")
+				(pinfunction "SDA/SDI_14")
 				(pintype "bidirectional")
 			)
 		)
@@ -10045,13 +8519,13 @@
 			(node
 				(ref "U1")
 				(pin "AH2")
-				(pinfunction "SPI4_SCK_P0.08_AH2")
+				(pinfunction "P0.08/SPI4_SCK_AH2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U3")
 				(pin "13")
-				(pinfunction "SPI4_SCK_P0.08_13")
+				(pinfunction "SCL/SPC_13")
 				(pintype "bidirectional")
 			)
 		)
@@ -10062,8 +8536,7 @@
 			(node
 				(ref "L1")
 				(pin "1")
-				(pinfunction "SW1_BUCK1_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U2")
@@ -10079,8 +8552,7 @@
 			(node
 				(ref "L2")
 				(pin "1")
-				(pinfunction "SW2_BUCK2_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U2")
@@ -10130,25 +8602,24 @@
 			(node
 				(ref "J1")
 				(pin "A5")
-				(pinfunction "USB_CC1_A5")
+				(pinfunction "CC1_A5")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "R3")
 				(pin "1")
-				(pinfunction "USB_CC1_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U10")
 				(pin "4")
-				(pinfunction "USB_CC1_4")
+				(pinfunction "D2+_4")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U10")
 				(pin "7")
-				(pinfunction "USB_CC1_7")
+				(pinfunction "D2+_7")
 				(pintype "bidirectional")
 			)
 		)
@@ -10159,25 +8630,24 @@
 			(node
 				(ref "J1")
 				(pin "B5")
-				(pinfunction "USB_CC2_B5")
+				(pinfunction "CC2_B5")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "R4")
 				(pin "1")
-				(pinfunction "USB_CC2_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U10")
 				(pin "5")
-				(pinfunction "USB_CC2_5")
+				(pinfunction "D2-_5")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U10")
 				(pin "6")
-				(pinfunction "USB_CC2_6")
+				(pinfunction "D2-_6")
 				(pintype "bidirectional")
 			)
 		)
@@ -10188,31 +8658,31 @@
 			(node
 				(ref "J1")
 				(pin "A7")
-				(pinfunction "USB_D_N_A7")
+				(pinfunction "D-_A7")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "J1")
 				(pin "B7")
-				(pinfunction "USB_D_N_B7")
+				(pinfunction "D-_B7")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "B4")
-				(pinfunction "USB_D_N_B4")
+				(pinfunction "D-_B4")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U10")
 				(pin "2")
-				(pinfunction "USB_D_N_2")
+				(pinfunction "D1-_2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U10")
 				(pin "9")
-				(pinfunction "USB_D_N_9")
+				(pinfunction "D1-_9")
 				(pintype "bidirectional")
 			)
 		)
@@ -10223,31 +8693,31 @@
 			(node
 				(ref "J1")
 				(pin "A6")
-				(pinfunction "USB_D_P_A6")
+				(pinfunction "D+_A6")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "J1")
 				(pin "B6")
-				(pinfunction "USB_D_P_B6")
+				(pinfunction "D+_B6")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "B2")
-				(pinfunction "USB_D_P_B2")
+				(pinfunction "D+_B2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U10")
 				(pin "1")
-				(pinfunction "USB_D_P_1")
+				(pinfunction "D1+_1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U10")
 				(pin "10")
-				(pinfunction "USB_D_P_10")
+				(pinfunction "D1+_10")
 				(pintype "bidirectional")
 			)
 		)
@@ -10258,14 +8728,13 @@
 			(node
 				(ref "BT1")
 				(pin "1")
-				(pinfunction "VBAT_1")
-				(pintype "bidirectional")
+				(pinfunction "VBAT+_1")
+				(pintype "passive")
 			)
 			(node
 				(ref "C30")
 				(pin "1")
-				(pinfunction "VBAT_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U2")
@@ -10287,19 +8756,17 @@
 			(node
 				(ref "C31")
 				(pin "1")
-				(pinfunction "VBUSOUT_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C34")
 				(pin "1")
-				(pinfunction "VBUSOUT_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "A5")
-				(pinfunction "VBUSOUT_A5")
+				(pinfunction "VBUS_A5")
 				(pintype "bidirectional")
 			)
 			(node
@@ -10316,25 +8783,24 @@
 			(node
 				(ref "C19")
 				(pin "1")
-				(pinfunction "VBUS_5V_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "D1")
 				(pin "1")
-				(pinfunction "VBUS_5V_1")
-				(pintype "bidirectional")
+				(pinfunction "K_1")
+				(pintype "passive")
 			)
 			(node
 				(ref "J1")
 				(pin "A4")
-				(pinfunction "VBUS_5V_A4")
+				(pinfunction "VBUS_A4")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "J1")
 				(pin "B4")
-				(pinfunction "VBUS_5V_B4")
+				(pinfunction "VBUS_B4")
 				(pintype "bidirectional")
 			)
 			(node
@@ -10357,259 +8823,235 @@
 			(node
 				(ref "C10")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C11")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C12")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C13")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C15")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C20")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C23")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C3")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C32")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C33")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C4")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C5")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C6")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C7")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C8")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C9")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "J2")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
+				(pinfunction "VDD_1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "L1")
 				(pin "2")
-				(pinfunction "VDD_1V8_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R11")
 				(pin "2")
-				(pinfunction "VDD_1V8_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R14")
 				(pin "2")
-				(pinfunction "VDD_1V8_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R5")
 				(pin "2")
-				(pinfunction "VDD_1V8_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R6")
 				(pin "2")
-				(pinfunction "VDD_1V8_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R7")
 				(pin "2")
-				(pinfunction "VDD_1V8_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R8")
 				(pin "2")
-				(pinfunction "VDD_1V8_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R9")
 				(pin "2")
-				(pinfunction "VDD_1V8_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
 				(pin "A19")
-				(pinfunction "VDD_1V8_A19")
+				(pinfunction "VDD_A19")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "AC1")
-				(pinfunction "VDD_1V8_AC1")
+				(pinfunction "VDD_AC1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "AG1")
-				(pinfunction "VDD_1V8_AG1")
+				(pinfunction "VDD_AG1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "AJ31")
-				(pinfunction "VDD_1V8_AJ31")
+				(pinfunction "VDD_AJ31")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "AL11")
-				(pinfunction "VDD_1V8_AL11")
+				(pinfunction "VDD_AL11")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "AL17")
-				(pinfunction "VDD_1V8_AL17")
+				(pinfunction "VDD_AL17")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "AL25")
-				(pinfunction "VDD_1V8_AL25")
+				(pinfunction "VDD_AL25")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "AL3")
-				(pinfunction "VDD_1V8_AL3")
+				(pinfunction "VDD_AL3")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "AL7")
-				(pinfunction "VDD_1V8_AL7")
+				(pinfunction "VDD_AL7")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "B28")
-				(pinfunction "VDD_1V8_B28")
+				(pinfunction "VDD_B28")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "B8")
-				(pinfunction "VDD_1V8_B8")
+				(pinfunction "VDD_B8")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "C1")
-				(pinfunction "VDD_1V8_C1")
+				(pinfunction "VDD_C1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "E1")
-				(pinfunction "VDD_1V8_E1")
+				(pinfunction "VDD_E1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "E31")
-				(pinfunction "VDD_1V8_E31")
+				(pinfunction "VDD_E31")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "J1")
-				(pinfunction "VDD_1V8_J1")
+				(pinfunction "DCCH_J1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "L1")
-				(pinfunction "VDD_1V8_L1")
+				(pinfunction "VDDH_L1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "N31")
-				(pinfunction "VDD_1V8_N31")
+				(pinfunction "VDD_N31")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U1")
 				(pin "U1")
-				(pinfunction "VDD_1V8_U1")
+				(pinfunction "VDD_U1")
 				(pintype "bidirectional")
 			)
 			(node
@@ -10627,25 +9069,25 @@
 			(node
 				(ref "U3")
 				(pin "2")
-				(pinfunction "VDD_1V8_2")
+				(pinfunction "SDx_2")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U3")
 				(pin "3")
-				(pinfunction "VDD_1V8_3")
+				(pinfunction "SCx_3")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U3")
 				(pin "5")
-				(pinfunction "VDD_1V8_5")
+				(pinfunction "VDDIO_5")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U3")
 				(pin "8")
-				(pinfunction "VDD_1V8_8")
+				(pinfunction "VDD_8")
 				(pintype "bidirectional")
 			)
 			(node
@@ -10657,31 +9099,31 @@
 			(node
 				(ref "U6")
 				(pin "1")
-				(pinfunction "VDD_1V8_1")
+				(pinfunction "VDD_IO_1")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U6")
 				(pin "10")
-				(pinfunction "VDD_1V8_10")
+				(pinfunction "VDD_10")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U6")
 				(pin "5")
-				(pinfunction "VDD_1V8_5")
+				(pinfunction "SDO/SA0_5")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U6")
 				(pin "6")
-				(pinfunction "VDD_1V8_6")
+				(pinfunction "~{CS}_6")
 				(pintype "bidirectional")
 			)
 			(node
 				(ref "U7")
 				(pin "8")
-				(pinfunction "VDD_1V8_8")
+				(pinfunction "VCC_8")
 				(pintype "bidirectional")
 			)
 		)
@@ -10692,32 +9134,27 @@
 			(node
 				(ref "C16")
 				(pin "1")
-				(pinfunction "VDD_3V0_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C21")
 				(pin "1")
-				(pinfunction "VDD_3V0_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "L2")
 				(pin "2")
-				(pinfunction "VDD_3V0_2")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R18")
 				(pin "1")
-				(pinfunction "VDD_3V0_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "R19")
 				(pin "1")
-				(pinfunction "VDD_3V0_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U2")
@@ -10733,20 +9170,17 @@
 			(node
 				(ref "C29")
 				(pin "1")
-				(pinfunction "VSYS_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C35")
 				(pin "1")
-				(pinfunction "VSYS_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "C36")
 				(pin "1")
-				(pinfunction "VSYS_1")
-				(pintype "bidirectional")
+				(pintype "passive")
 			)
 			(node
 				(ref "U2")
@@ -10769,342 +9203,342 @@
 		)
 		(net
 			(code "61")
-			(name "unconnected-(A1-ANCHOR_NC-Pad2)")
+			(name "unconnected-(A1-NC-Pad2)")
 			(class "Default")
 			(node
 				(ref "A1")
 				(pin "2")
-				(pinfunction "ANCHOR_NC_2")
-				(pintype "bidirectional+no_connect")
+				(pinfunction "NC_2")
+				(pintype "passive+no_connect")
 			)
 		)
 		(net
 			(code "62")
-			(name "unconnected-(J1-PA8-PadA8)")
+			(name "unconnected-(J1-SBU1-PadA8)")
 			(class "Default")
 			(node
 				(ref "J1")
 				(pin "A8")
-				(pinfunction "PA8_A8")
+				(pinfunction "SBU1_A8")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "63")
-			(name "unconnected-(J1-PB8-PadB8)")
+			(name "unconnected-(J1-SBU2-PadB8)")
 			(class "Default")
 			(node
 				(ref "J1")
 				(pin "B8")
-				(pinfunction "PB8_B8")
+				(pinfunction "SBU2_B8")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "64")
-			(name "unconnected-(J2-P6-Pad6)")
+			(name "unconnected-(J2-NC-Pad6)")
 			(class "Default")
 			(node
 				(ref "J2")
 				(pin "6")
-				(pinfunction "P6_6")
+				(pinfunction "NC_6")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "65")
-			(name "unconnected-(J2-P7-Pad7)")
+			(name "unconnected-(J2-NC-Pad7)")
 			(class "Default")
 			(node
 				(ref "J2")
 				(pin "7")
-				(pinfunction "P7_7")
+				(pinfunction "NC_7")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "66")
-			(name "unconnected-(J2-P8-Pad8)")
+			(name "unconnected-(J2-NC-Pad8)")
 			(class "Default")
 			(node
 				(ref "J2")
 				(pin "8")
-				(pinfunction "P8_8")
+				(pinfunction "NC_8")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "67")
-			(name "unconnected-(U1-ADXL_INT1_P0.06-PadAB2)")
+			(name "unconnected-(U1C-NC-PadA17)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AB2")
-				(pinfunction "ADXL_INT1_P0.06_AB2")
+				(pin "A17")
+				(pinfunction "NC_A17")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "68")
-			(name "unconnected-(U1-ADXL_INT2_P0.07-PadAD2)")
+			(name "unconnected-(U1C-NC-PadAE31)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AD2")
-				(pinfunction "ADXL_INT2_P0.07_AD2")
+				(pin "AE31")
+				(pinfunction "NC_AE31")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "69")
-			(name "unconnected-(U1-P1.01_SPARE-PadP2)")
+			(name "unconnected-(U1C-NC-PadAK6)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "P2")
-				(pinfunction "P1.01_SPARE_P2")
+				(pin "AK6")
+				(pinfunction "NC_AK6")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "70")
-			(name "unconnected-(U1-PA17-PadA17)")
+			(name "unconnected-(U1C-NC-PadAK26)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "A17")
-				(pinfunction "PA17_A17")
+				(pin "AK26")
+				(pinfunction "NC_AK26")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "71")
-			(name "unconnected-(U1-PAA1-PadAA1)")
+			(name "unconnected-(U1C-NC-PadAK28)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AA1")
-				(pinfunction "PAA1_AA1")
+				(pin "AK28")
+				(pinfunction "NC_AK28")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "72")
-			(name "unconnected-(U1-PAE31-PadAE31)")
+			(name "unconnected-(U1C-NC-PadAK30)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AE31")
-				(pinfunction "PAE31_AE31")
+				(pin "AK30")
+				(pinfunction "NC_AK30")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "73")
-			(name "unconnected-(U1-PAK6-PadAK6)")
+			(name "unconnected-(U1C-NC-PadAL29)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AK6")
-				(pinfunction "PAK6_AK6")
+				(pin "AL29")
+				(pinfunction "NC_AL29")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "74")
-			(name "unconnected-(U1-PAK26-PadAK26)")
+			(name "unconnected-(U1C-NC-PadB14)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AK26")
-				(pinfunction "PAK26_AK26")
+				(pin "B14")
+				(pinfunction "NC_B14")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "75")
-			(name "unconnected-(U1-PAK28-PadAK28)")
+			(name "unconnected-(U1C-NC-PadB16)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AK28")
-				(pinfunction "PAK28_AK28")
+				(pin "B16")
+				(pinfunction "NC_B16")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "76")
-			(name "unconnected-(U1-PAK30-PadAK30)")
+			(name "unconnected-(U1C-NC-PadB18)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AK30")
-				(pinfunction "PAK30_AK30")
+				(pin "B18")
+				(pinfunction "NC_B18")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "77")
-			(name "unconnected-(U1-PAL29-PadAL29)")
+			(name "unconnected-(U1C-NC-PadB20)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AL29")
-				(pinfunction "PAL29_AL29")
+				(pin "B20")
+				(pinfunction "NC_B20")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "78")
-			(name "unconnected-(U1-PB14-PadB14)")
+			(name "unconnected-(U1C-NC-PadB22)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "B14")
-				(pinfunction "PB14_B14")
+				(pin "B22")
+				(pinfunction "NC_B22")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "79")
-			(name "unconnected-(U1-PB16-PadB16)")
+			(name "unconnected-(U1C-NC-PadB24)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "B16")
-				(pinfunction "PB16_B16")
+				(pin "B24")
+				(pinfunction "NC_B24")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "80")
-			(name "unconnected-(U1-PB18-PadB18)")
+			(name "unconnected-(U1C-NC-PadM2)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "B18")
-				(pinfunction "PB18_B18")
+				(pin "M2")
+				(pinfunction "NC_M2")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "81")
-			(name "unconnected-(U1-PB20-PadB20)")
+			(name "unconnected-(U1C-NC-PadR31)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "B20")
-				(pinfunction "PB20_B20")
+				(pin "R31")
+				(pinfunction "NC_R31")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "82")
-			(name "unconnected-(U1-PB22-PadB22)")
+			(name "unconnected-(U1C-NC-PadU31)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "B22")
-				(pinfunction "PB22_B22")
+				(pin "U31")
+				(pinfunction "NC_U31")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "83")
-			(name "unconnected-(U1-PB24-PadB24)")
+			(name "unconnected-(U1C-P0.02{slash}NFC1-PadW1)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "B24")
-				(pinfunction "PB24_B24")
+				(pin "W1")
+				(pinfunction "P0.02/NFC1_W1")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "84")
-			(name "unconnected-(U1-PM2-PadM2)")
+			(name "unconnected-(U1C-P0.03{slash}NFC2-PadAA1)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "M2")
-				(pinfunction "PM2_M2")
+				(pin "AA1")
+				(pinfunction "P0.03/NFC2_AA1")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "85")
-			(name "unconnected-(U1-PR31-PadR31)")
+			(name "unconnected-(U1C-P0.06{slash}NC-PadAB2)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "R31")
-				(pinfunction "PR31_R31")
+				(pin "AB2")
+				(pinfunction "P0.06/NC_AB2")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "86")
-			(name "unconnected-(U1-PU31-PadU31)")
+			(name "unconnected-(U1C-P0.07{slash}NC-PadAD2)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "U31")
-				(pinfunction "PU31_U31")
+				(pin "AD2")
+				(pinfunction "P0.07/NC_AD2")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "87")
-			(name "unconnected-(U1-PW1-PadW1)")
+			(name "unconnected-(U1C-P0.19{slash}NC-PadAL13)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "W1")
-				(pinfunction "PW1_W1")
+				(pin "AL13")
+				(pinfunction "P0.19/NC_AL13")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "88")
-			(name "unconnected-(U1-SPI1_CS_HIGHG_N_P0.22-PadAK18)")
+			(name "unconnected-(U1C-P0.20{slash}NC-PadAK16)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AK18")
-				(pinfunction "SPI1_CS_HIGHG_N_P0.22_AK18")
+				(pin "AK16")
+				(pinfunction "P0.20/NC_AK16")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "89")
-			(name "unconnected-(U1-SPI1_MISO_P0.21-PadAL15)")
+			(name "unconnected-(U1C-P0.21{slash}NC-PadAL15)")
 			(class "Default")
 			(node
 				(ref "U1")
 				(pin "AL15")
-				(pinfunction "SPI1_MISO_P0.21_AL15")
+				(pinfunction "P0.21/NC_AL15")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "90")
-			(name "unconnected-(U1-SPI1_MOSI_P0.20-PadAK16)")
+			(name "unconnected-(U1C-P0.22{slash}NC-PadAK18)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AK16")
-				(pinfunction "SPI1_MOSI_P0.20_AK16")
+				(pin "AK18")
+				(pinfunction "P0.22/NC_AK18")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "91")
-			(name "unconnected-(U1-SPI1_SCK_P0.19-PadAL13)")
+			(name "unconnected-(U1C-P1.01{slash}NC-PadP2)")
 			(class "Default")
 			(node
 				(ref "U1")
-				(pin "AL13")
-				(pinfunction "SPI1_SCK_P0.19_AL13")
+				(pin "P2")
+				(pinfunction "P1.01/NC_P2")
 				(pintype "bidirectional+no_connect")
 			)
 		)
@@ -11242,23 +9676,23 @@
 		)
 		(net
 			(code "104")
-			(name "unconnected-(U3-P10-Pad10)")
+			(name "unconnected-(U3-OCS_Aux-Pad10)")
 			(class "Default")
 			(node
 				(ref "U3")
 				(pin "10")
-				(pinfunction "P10_10")
+				(pinfunction "OCS_Aux_10")
 				(pintype "bidirectional+no_connect")
 			)
 		)
 		(net
 			(code "105")
-			(name "unconnected-(U3-P11-Pad11)")
+			(name "unconnected-(U3-SDO_Aux-Pad11)")
 			(class "Default")
 			(node
 				(ref "U3")
 				(pin "11")
-				(pinfunction "P11_11")
+				(pinfunction "SDO_Aux_11")
 				(pintype "bidirectional+no_connect")
 			)
 		)

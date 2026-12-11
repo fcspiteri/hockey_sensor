@@ -7,21 +7,43 @@ This guide walks through safe initial hardware bring-up, rail verification, firm
 
 ---
 
-## 0. Required Equipment & Critical Warnings
+## 0. Required Equipment, Bring-Up BOM & Critical Warnings
 
-### Equipment
-- **SWD Debugger with 1.8 V Level Shifting:** Segger J-Link BASE/EDU/PLUS (with `VTref` connected) or an **nRF5340-DK** (`P19` Debug Out with `VTG` sense).
-- **Programming Cable:** Tag-Connect **TC2050-IDC-NL** (10-pin, 1.27 mm pitch, no-legs pogo cable) + 10-pin Cortex-M adapter for `J2`.
-- **Digital Multimeter (DMM):** Continuity / resistance mode + DC voltage mode.
-- **USB-C Cable & Host Computer (macOS/Linux/Windows):** Preferably through a USB current meter or current-limited USB hub for first power-on.
-- **LiPo Battery (Phase 6 only):** 3.7 V nominal `450 mAh` (`502535`) single-cell LiPo with integrated protection PCB and **10 kΩ (`B ≈ 3380 K`) NTC thermistor** (3-wire: `+VBAT`, `NTC`, `GND`).
-- **Host Toolchain:** Nordic **nRF Connect SDK (NCS)** (`west`, `nrfjprog` / `nrfutil`), Python 3.11+ (`bleak` for native BLE).
+The recommended bring-up setup replaces the ~\$1,070 J-Link BASE + Tag-Connect + bench-tool baseline with a **~\$102–\$110** kit centered on the **Nordic `nRF54L15-DK`** (`P19` Debug Out). It gives you an official SEGGER J-Link OB debugger with native `1.8–3.6 V` level shifting, full dual-core `nRF5340` APPROTECT recovery, `nrfutil` / `west flash` support, SEGGER RTT live logging, and VS Code step-debugging.
+
+### Core Bring-Up Equipment BOM
+
+| Item | Recommended Part / Spec | Approx. Cost | Where to Buy / Part Numbers | Role in Bring-Up |
+|---|---|---:|---|---|
+| **SWD Debugger (`1.8 V`-Safe)** | **Nordic `nRF54L15-DK`** (onboard SEGGER J-Link OB on `P19` Debug Out; native `1.8–3.6 V` level shifting via `SWD0_VTG` + auto-select via `P19.3 SWD0_SELECT`) | ~\$39 | [Nordic](https://www.nordicsemi.com/Products/Development-hardware/nRF54L15-DK) · [DigiKey `1490-NRF54L15-DK-ND`](https://www.digikey.com/en/products/result?keywords=1490-NRF54L15-DK-ND) · [Mouser `949-NRF54L15-DK`](https://www.mouser.com/c/?q=949-NRF54L15-DK) | Unlocks `APPROTECT`, flashes `merged_domains.hex`, provides SEGGER RTT logs & VS Code debug |
+| **SWD Ribbon Cable** | **Adafruit `#1675`** 10-pin 2×5 Socket-Socket `1.27 mm` IDC Cable (`150 mm`) | ~\$2.95 | [Adafruit `#1675`](https://www.adafruit.com/product/1675) · [DigiKey `1528-2009-ND`](https://www.digikey.com/en/products/result?keywords=1528-2009-ND) | Plugs into `nRF54L15-DK` `P19`; cut one end to `<= 6 cm` and solder 5 wires to `J2` (or pair with `#2743` breakout below) |
+| **SWD Breakout *(optional)*** | **Adafruit `#2743`** SWD 2×5 `1.27 mm` Cable Breakout Board | ~\$2.95 | [Adafruit `#2743`](https://www.adafruit.com/product/2743) · [DigiKey `1528-2743-ND`](https://www.digikey.com/en/products/result?keywords=1528-2743-ND) | Lets you keep the `#1675` ribbon uncut and run short (`<= 5 cm`) `30 AWG` wires from the breakout to `J2` |
+| **Hookup Wire & Strain Relief** | **`30 AWG` Kynar wire-wrap wire** + **`10 mm` Kapton polyimide tape** | ~\$8–\$12 | [Adafruit `#4730`](https://www.adafruit.com/product/4730) · [DigiKey Jonard 30 AWG](https://www.digikey.com/en/products/result?keywords=Jonard+30+AWG+Kynar) · [Amazon Kapton Tape](https://www.amazon.com/s?k=kapton+polyimide+tape+10mm) | Low-mass pigtail wires soldered to `J2` pads; Kapton tape prevents pad lift |
+| **Digital Multimeter (DMM)** | Auto-ranging DMM with `Ω` + `±10 mV` DCV accuracy (**ANENG AN8008** or **UNI-T UT136B+ / UT33D+**) | ~\$20–\$30 | [Amazon ANENG AN8008](https://www.amazon.com/s?k=ANENG+AN8008+multimeter) · [Amazon UNI-T UT136B+](https://www.amazon.com/s?k=UNI-T+UT136B+multimeter) | Phase 1 short checks (`Ω`), Phase 2 rail checks (`1.80 V` / `3.00 V`), Phase 6 battery & NTC checks |
+| **Fine Needle-Tip DMM Probes** | Sharp needle-point test leads (`4 mm` shrouded banana plugs) | ~\$6–\$12 | [DigiKey Needle Probes](https://www.digikey.com/en/products/result?keywords=needle+probe+test+leads) · [Amazon Needle Test Leads](https://www.amazon.com/s?k=sharp+needle+tip+multimeter+test+leads) | Required to probe `0402`/`0603` capacitors (`C19`, `C20`, `C21`, `C31`) safely without shorting adjacent pads |
+| **USB-C Inline Power Meter** | **Adafruit `#6271`** Mini OLED USB-C Power Analyzer *(or generic `KWS-MX23`)* | ~\$14.95 | [Adafruit `#6271`](https://www.adafruit.com/product/6271) · [DigiKey `1528-6271-ND`](https://www.digikey.com/en/products/result?keywords=1528-6271-ND) | Monitors live USB draw in Phase 2 (`10–25 mA` blank) and Phase 6 (`230–260 mA` charging) |
+| **Sacrificial USB 2.0 Hub** | Basic 4-port USB 2.0 hub (unpowered or cheap powered hub) | ~\$6–\$8 | [Amazon Basic USB 2.0 Hub](https://www.amazon.com/s?k=basic+USB+2.0+4-port+hub) | Protects your host computer's USB-C port during first power-on smoke testing |
+| **Visual Inspection Optic** | **10×–20× Achromatic Triplet Jeweler's Loupe** *(or entry USB digital microscope ~\$30)* | ~\$15–\$30 | [Amazon 10× Triplet Loupe](https://www.amazon.com/s?k=10x+triplet+jewelers+loupe) · [Amazon USB Microscope](https://www.amazon.com/s?k=USB+digital+microscope+SMD+soldering) | Phase 1 inspection of `0402` joints, `J1` USB-C pins, `U1` aQFN-94, `A1`, `Y1`/`Y2`, and `LD1`/`LD2` polarity |
+| **LiPo Battery (Phase 6 only)** | **`502535` `3.7 V` `450 mAh`** single-cell LiPo with integrated protection PCM + **`10 kΩ` (`B ≈ 3380 K`) 3-wire NTC** (`+VBAT`, `NTC`, `GND`) | ~\$6–\$10 | [Amazon 502535 3-wire NTC LiPo](https://www.amazon.com/s?k=502535+3.7V+450mAh+3+wire+NTC+LiPo) | Phase 6 battery, JEITA charging, fuel-gauge, and Ship Mode verification *(for room-temp bench bring-up only, a 2-wire `3.7 V` cell + temporary `10 kΩ` resistor across `BT1.2–BT1.3` works, but a cell-mounted NTC is mandatory for rink/field use)* |
+
+> [!TIP]
+> **Single-Order Consolidation:** `nRF54L15-DK` (`1490-NRF54L15-DK-ND`), SWD ribbon (`1528-2009-ND`), SWD breakout (`1528-2743-ND`), USB-C meter (`1528-6271-ND`), `30 AWG` wire, and needle DMM probes can all be placed in a single DigiKey cart to minimize shipping cost.
+
+### Optional / Scaling Equipment & Host Toolchain
+
+| Item | Notes | Approx. Cost | Where to Buy |
+|---|---|---:|---|
+| **Tag-Connect `TC2050-IDC-NL-050-ALL`** + 3D-printed clip | Recommended only if flashing **5+ boards** without soldering `J2` wires. Connects directly to `nRF54L15-DK` `P19` (`1.27 mm` pitch, all 10 pins wired straight through — no adapter needed). Avoid standard `TC2050-IDC-NL` (`2.54 mm` end) unless paired with `TC2050-ARM2010`. | ~\$60–\$70 | [Tag-Connect `TC2050-IDC-NL-050-ALL`](https://www.tag-connect.com/product/tc2050-idc-nl-050-all) · [Printables TC2050 Clip](https://www.printables.com/search/models?q=TC2050+clip) |
+| **Fine-Tip Soldering Iron** *(if not on bench)* | Needed to solder `J2` bring-up pigtail and `BT1` battery leads (**Pinecil V2** USB-C PD iron) | ~\$26–\$35 | [Pine64 Pinecil V2](https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/) |
+| **Host Software Toolchain** | Nordic **nRF Connect SDK (NCS v2.6–v3.x)** (`west`, `nrfutil` with `device` command; legacy `nrfjprog` optional), **SEGGER J-Link Software** (RTT Viewer), **Python 3.11+** (`bleak` for native BLE) | Free | [Nordic nRF Connect SDK](https://www.nordicsemi.com/Products/Development-software/nRF-Connect-SDK) · [nRF Util](https://www.nordicsemi.com/Products/Development-tools/nRF-Util) |
 
 > [!CAUTION]
-> **1.8 V Logic Domain Only!**
+> **1.8 V Logic Domain Only (`AbsMax = 2.1 V`)!**
 > All MCU and debug pins on `J2` operate at **`1.8 V`** (`VDD_1V8`), **NOT 3.3 V**.
-> - **Do NOT** connect a fixed 3.3 V ST-Link, DAP-Link, or USB-UART adapter to `J2` or any GPIO.
-> - Confirm your J-Link or nRF5340-DK senses target voltage from `J2.1` (`VDD_1V8`) and drives `SWDIO`/`SWDCLK`/`NRESET` at `1.8 V`.
+> - **Recommended (`nRF54L15-DK` `P19`):** Natively senses `J2.1` (`VDD_1V8`) on `SWD0_VTG` (`P19.1`) and automatically activates external Debug Out when `J2.3` (`GND`) pulls `P19.3` (`SWD0_SELECT`) LOW.
+> - **Do NOT** connect fixed `3.3 V` probes (`Raspberry Pi Debug Probe`, `ST-Link V2` clones, `nRF52840-DK`, `J-Link EDU Mini V1 Micro-USB`, or generic `3.3 V` USB-UART/DAP-Link adapters) to `J2` or any GPIO.
+> - **Warning on `nRF5340-DK`:** Unlike `nRF54L15-DK`, an unmodified `nRF5340-DK` runs its debug domain at **`3.0 V`** by default and requires solder-bridge modification (e.g., `SB19` / matching `VDD` to `1.8 V`) before connecting `P19` to a `1.8 V` board.
+> - **Warning on `J-Link EDU Mini`:** Only **V2 (USB-C)** supports `1.8 V`; **V1 (Micro-USB)** is fixed `3.3 V`.
 > - **Do NOT** attach the LiPo battery to `BT1` until **Phase 6** (after rails, flashing, and USB-only bring-up pass).
 
 ---
@@ -30,9 +52,9 @@ This guide walks through safe initial hardware bring-up, rail verification, firm
 
 Before applying any power:
 
-1. **Microscope / Loupe Visual Check:**
+1. **Loupe / Microscope Visual Check:**
    - Inspect `U1` (`nRF5340-QKAA`), `U2` (`NPM1300-CAAA-R7` WLCSP-35), `U3` (`LSM6DSOXTR`), `U5` (`MMC5603NJ` WLCSP-4), `U6` (`LPS22HHTR`), `U7` (`W25N01GWZEIG`), and `J1` (USB-C) for solder bridges, tombstoning, or shifted packages.
-   - Verify `A1` (2.4 GHz chip antenna `2450AT18B100`), `Y1` (32 MHz crystal), and `Y2` (32.768 kHz crystal) orientation and clean fillets.
+   - Verify `A1` (2.4 GHz chip antenna `RFANT3216120A5T`), `Y1` (32 MHz crystal), and `Y2` (32.768 kHz crystal) orientation and clean fillets.
    - Verify `LD1` (Green, `(138.80, 113.00)`) and `LD2` (Red, `(138.80, 114.60)`): **Pin 1 = Cathode (left)**, **Pin 2 = Anode (right)**.
    - Confirm `BT1` pads are clean and unpopulated (no battery connected yet).
 
@@ -56,7 +78,7 @@ Before applying any power:
 ## 2. Phase 2 — First Power-On (USB-C Only, No Battery)
 
 1. Leave `BT1` **disconnected**.
-2. Plug a USB-C cable into `J1` (ideally through a USB current meter).
+2. Plug a USB-C cable into `J1` through your **sacrificial USB 2.0 hub** and **inline USB-C current meter**.
 3. **Check Input Current:** A blank `nRF5340` board powered from USB should draw **`< 35 mA`** (typically `10–25 mA`). If current spikes `> 100 mA` or any IC warms up immediately, unplug immediately.
 4. **Verify Power Rails (DMM DC Volts, Black probe on `J2.3` GND):**
 
@@ -65,7 +87,7 @@ Before applying any power:
 | `/VBUS_5V` | `C19.1` | `5.00 V` | `4.75 – 5.25 V` | USB-C VBUS input |
 | `/VBUSOUT` | `C31.1` / `C34.1` | `4.95 V` | `4.65 – 5.25 V` | NPM1300 VBUS switch output |
 | `/VSYS` | `C29.1` | `~4.2 – 5.0 V` | `3.60 – 5.25 V` | System rail powered from VBUS |
-| `/VDD_1V8` | `C20.1` / `J2.1` | **`1.80 V`** | **`1.75 – 1.85 V`** | `BUCK1` main logic & sensor rail (`R1=240 kΩ`) |
+| `/VDD_1V8` | `C20.1` / `J2.1` | **`1.80 V`** | **`1.75 – 1.85 V`** | `BUCK1` main logic & sensor rail (`R1=47 kΩ`) |
 | `/VDD_3V0` | `C21.1` | **`3.00 V`** | **`2.90 – 3.10 V`** | `BUCK2` LED rail (`R2=150 kΩ`, POR-enabled until FW gates it) |
 | `/NRESET` | `J2.10` | **`1.80 V`** | **`1.70 – 1.85 V`** | Released (HIGH) |
 
@@ -98,32 +120,45 @@ The build outputs `build/zephyr/merged_domains.hex` (containing both the Applica
 
 ## 4. Phase 4 — SWD Connection, Unlock & Flashing
 
-### `J2` Tag-Connect Pinout (`(125.20, 83.10)` Top Side)
+### `J2` Tag-Connect Pinout (`(125.20, 83.10)` Top Side) → `nRF54L15-DK` `P19`
 
-| `J2` Pin | Net | Function |
-|---|---|---|
-| `1` | `/VDD_1V8` | Target voltage sense (`VTref = 1.8 V`) |
-| `2` | `/SWDIO` | SWD Bidirectional Data |
-| `3` | `/GND` | Ground |
-| `4` | `/SWDCLK` | SWD Clock |
-| `5` | `/GND` | Ground |
-| `6–8` | `NC` | Not connected |
-| `9` | `/GND` | Ground |
-| `10` | `/NRESET` | Active-low MCU Reset |
+| `J2` Pin | Net | Function | `nRF54L15-DK` `P19` Pin / Role | Required for 5-Wire Pigtail? |
+|---|---|---|---|---|
+| `1` | `/VDD_1V8` | Target voltage sense (`VTref = 1.8 V`) | `P19.1` (`SWD0_VTG`, sense input) | **Yes** |
+| `2` | `/SWDIO` | SWD Bidirectional Data | `P19.2` (`SWD0_SWDIO`) | **Yes** |
+| `3` | `/GND` | Ground | `P19.3` (`SWD0_SELECT` — pulling LOW activates Debug Out) | **Yes** |
+| `4` | `/SWDCLK` | SWD Clock | `P19.4` (`SWD0_SWDCLK`) | **Yes** |
+| `5` | `/GND` | Ground | `P19.5` (`GND`) | Optional (tie `P19.3`+`P19.5` or wire `J2.3`→`P19.3`) |
+| `6–8` | `NC` | Not connected | `P19.6–P19.8` | No |
+| `9` | `/GND` | Ground | `P19.9` (`GND` / `GNDDetect`) | No |
+| `10` | `/NRESET` | Active-low MCU Reset | `P19.10` (`SWD0_RESET`) | **Yes** |
+
+### Step 4.0 — Wire `nRF54L15-DK` `P19` to `J2`
+
+- **Method A (Recommended Low-Cost — Soldered 5-Wire Pigtail):**
+  1. Cut one end of **Adafruit `#1675`** (`1.27 mm` 10-pin IDC ribbon) to **`<= 6 cm`** total length (or plug an uncut ribbon into **Adafruit `#2743`** breakout and run `<= 5 cm` `30 AWG` Kynar wires). Keep SWD wires short because `1.8 V` logic has tighter noise margins than `3.3 V`.
+  2. Tin the 5 bare ENIG pads on `J2` (`1`, `2`, `3`, `4`, `10`) and solder the matching `P19` conductors (`1` `VTG`, `2` `SWDIO`, `3` `GND/SWD0_SELECT`, `4` `SWDCLK`, `10` `NRESET`).
+  3. **Strain-relieve immediately** with Kapton tape across the PCB edge so flexing the cable never rips the `0.787 mm` `J2` pads off the board.
+  4. Buzz out `J2.1` (`VDD_1V8`) to `J2.3` (`GND`) with your DMM before applying power to verify there are no solder shorts.
+  5. **Power Sequencing:** Power the Hockey Sensor board via USB-C (`J1`) **first**, confirm `J2.1 = 1.80 V`, then plug the ribbon into `nRF54L15-DK` `P19` (with the DK powered over its USB-C port). Never dual-power the target from both USB-C and a DK power pin.
+- **Method B (Multi-Board Flashing — Tag-Connect):**
+  - Plug **`TC2050-IDC-NL-050-ALL`** directly into `nRF54L15-DK` `P19` (no adapter needed) and clamp onto `J2` using a 3D-printed retaining clip.
 
 ### Step 4.1 — Connect & Recover Virgin `nRF5340`
 Factory-fresh `nRF5340` chips ship with **APPROTECT enabled** on both cores. Recover **Network Core first**, then **Application Core**:
 
 ```bash
-# 1. Confirm J-Link sees target at ~1.8 V
-nrfjprog --ids
+# 1. Confirm nRF54L15-DK J-Link OB is detected (with target powered at 1.8 V on P19)
+nrfutil device list
 
 # 2. Unlock Network Core (BLE controller) FIRST
-nrfjprog --family NRF53 --coprocessor CP_NETWORK --recover
+nrfutil device recover --core Network
 
 # 3. Unlock Application Core SECOND
-nrfjprog --family NRF53 --coprocessor CP_APPLICATION --recover
+nrfutil device recover --core Application
 ```
+
+*(Legacy `nrfjprog` fallback if using an older NCS install: `nrfjprog --ids`, then `nrfjprog --family NRF53 --coprocessor CP_NETWORK --recover`, then `nrfjprog --family NRF53 --coprocessor CP_APPLICATION --recover`.)*
 
 ### Step 4.2 — Flash Both Cores & Reset
 
@@ -131,15 +166,18 @@ nrfjprog --family NRF53 --coprocessor CP_APPLICATION --recover
 # Option A: via west (from firmware/app)
 west flash
 
-# Option B: directly with nrfjprog using merged_domains.hex
-nrfjprog --family NRF53 --program build/zephyr/merged_domains.hex --chiperase --verify --reset
+# Option B: directly with nrfutil using merged_domains.hex
+nrfutil device program --firmware build/zephyr/merged_domains.hex \
+  --options chip_erase_mode=ERASE_ALL,verify=VERIFY_READ --reset
 ```
+
+*(Legacy `nrfjprog` fallback: `nrfjprog --family NRF53 --program build/zephyr/merged_domains.hex --chiperase --verify --reset`.)*
 
 ---
 
 ## 5. Phase 5 — Initial Functional Bring-Up (USB-Only, No Battery)
 
-After `nrfjprog --reset`, remove the Tag-Connect pogo cable and verify each subsystem:
+After resetting, unplug the SWD cable from `nRF54L15-DK` `P19` (you can desolder the `J2` pigtail once Phase 5 passes, or leave it strain-relieved until Phase 6 passes) and verify each subsystem:
 
 1. **LED Boot Status (`LD1` Green, `LD2` Red):**
    - **Solid Amber** (`LD1` + `LD2` ON): **PASS** — `W25N01GWZEIG` NAND JEDEC ID (`0xEF 0xBA 0x21`) verified, flash log mounted, idle & ready.
@@ -193,10 +231,10 @@ Only proceed once Phases 1–5 pass completely.
 
 | Symptom | Likely Cause | Check / Fix |
 |---|---|---|
-| `VDD_1V8` is `0 V` with USB plugged in | `U2` solder bridge/open, or `U2` in Ship Mode/thermal shutdown | Check `VBUS_5V` (`C19.1`) and `VSYS` (`C29.1`); press `SW1` briefly; inspect `U2` WLCSP-35 solder balls & `R1=240 kΩ` |
-| `nrfjprog` cannot connect | `VTref` missing, 3.3 V probe mismatch, or `APPROTECT` locked | Verify `J2.1 = 1.80 V`, use 1.8 V-capable J-Link, run `--coprocessor CP_NETWORK --recover` before `CP_APPLICATION` |
+| `VDD_1V8` is `0 V` with USB plugged in | `U2` solder bridge/open, or `U2` in Ship Mode/thermal shutdown | Check `VBUS_5V` (`C19.1`) and `VSYS` (`C29.1`); press `SW1` briefly; inspect `U2` WLCSP-35 solder balls & `R1=47 kΩ` |
+| `nrfutil` / `nrfjprog` cannot connect | `VTref` missing, `SWD0_SELECT` not grounded, wire too long, or `APPROTECT` locked | Verify `J2.1 = 1.80 V`, `J2.3` ties `P19.3` (`SWD0_SELECT`) to `GND`, SWD wires `<= 6 cm`, use `nRF54L15-DK` `P19` (or `1.8 V` J-Link), and recover `Network` before `Application` |
 | **1 Hz Red Blink** after flashing | `U7` (`W25N01GWZEIG`) init failed | Verify `U7` orientation/EP solder, `SPIM3` pins (`P0.13/14/17/18`), `/WP` (`P0.15`) & `/HOLD` (`P0.16`) at `1.8 V` |
-| USB doesn't enumerate | `J1` D+/D- bridge, `D1` ESD short, or `Y1` 32 MHz HFXO not oscillating | Inspect `J1`, `D1`, `R11`/`R12`, and `Y1` solder joints; confirm `CONFIG_SOC_HFXO_CAP_INTERNAL=y` |
-| BLE doesn't advertise | Network Core `hci_ipc` not flashed or `Y2`/`A1` RF issue | Ensure `merged_domains.hex` (both cores) was flashed and `CP_NETWORK` was recovered |
+| USB doesn't enumerate | `J1` D+/D- bridge, `D1` ESD short, `R3`/`R4` `CC` fault, or `Y1` 32 MHz HFXO not oscillating | Inspect `J1`, `D1`, `R3`/`R4` (`5.1 kΩ` `CC1`/`CC2`), and `Y1` solder joints; confirm `CONFIG_SOC_HFXO_CAP_INTERNAL=y` |
+| BLE doesn't advertise | Network Core `hci_ipc` not flashed or `Y2`/`A1` RF issue | Ensure `merged_domains.hex` (both cores) was flashed and `Network` core was recovered |
 | `NTC_FAULT` set / won't charge | Missing or wrong-value NTC on `BT1.2` | Confirm `~10 kΩ` between `BT1.2` and `BT1.3` at `25 °C` |
-| Mag or Baro reads zero / `FRESH` bit clear | `TWIM0` (`P1.02`/`P1.03`) pull-up or `U5`/`U6` solder fault | Verify `1.8 V` on `I2C0_SDA`/`I2C0_SCL` (`R3`/`R4`), check `U5` (`0x30`) WLCSP-4 and `U6` (`0x5D`) HLGA-10 fillets |
+| Mag or Baro reads zero / `FRESH` bit clear | `TWIM0` (`P1.02`/`P1.03`) pull-up or `U5`/`U6` solder fault | Verify `1.8 V` on `I2C0_SDA`/`I2C0_SCL` (`R5`/`R6`, `4.7 kΩ`), check `U5` (`0x30`) WLCSP-4 and `U6` (`0x5D`) HLGA-10 fillets |

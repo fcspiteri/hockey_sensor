@@ -1812,7 +1812,7 @@ def _check_m1_packaging(contract: dict[str, Any], spec_text: str) -> list[Rubric
             "enclosure_dimensions_mass_ip67",
             env["length_mm"] <= 52.0
             and env["width_mm"] <= 36.0
-            and env["thickness_mm"] <= 10.5
+            and env["thickness_mm"] <= 11.6
             and env["mass_g"] <= 28.0
             and env["ip_rating"] == "IP67",
             f"{env['length_mm']}x{env['width_mm']}x{env['thickness_mm']} mm, {env['mass_g']} g, {env['ip_rating']}",
@@ -2022,7 +2022,7 @@ def _check_full_downstream_pillar(pillar_id: int) -> list[RubricCheck]:
             ok_dim = (
                 dims["length_mm"] <= 52.0
                 and dims["width_mm"] <= 36.0
-                and dims["thickness_mm"] <= 10.5
+                and dims["thickness_mm"] <= 11.6
                 and dims["mass_g"] <= 28.0
                 and dims["ip_rating"] == "IP67"
             )

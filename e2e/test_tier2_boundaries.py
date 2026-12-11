@@ -34,7 +34,7 @@ class TestF1Boundaries(unittest.TestCase):
         c = self.contract
         for token in (
             str(c["constants"]["gravity_mps2"]),
-            "52.0 × 36.0 × 10.5 mm",
+            "52.0 × 36.0 × 11.6 mm",
             "24 g",
             "450 mAh",
             "998",
@@ -363,9 +363,9 @@ class TestF6Boundaries(unittest.TestCase):
         m2 = helpers.require_m2()
         raw = helpers.load_json_strict(m2["dimensions"])
         dims = helpers.extract_mechanical_dims(raw)
-        self.assertLessEqual(dims["thickness_mm"], 10.5)
+        self.assertLessEqual(dims["thickness_mm"], 11.6)
         if "tolerance_stackup_z_mm" in raw:
-            self.assertLessEqual(float(raw["tolerance_stackup_z_mm"]["nominal_total_mm"]), 10.5)
+            self.assertLessEqual(float(raw["tolerance_stackup_z_mm"]["nominal_total_mm"]), 11.6)
 
     def test_f6_t2_02_battery_footprint_fits_inside_enclosure(self) -> None:
         m2 = helpers.require_m2()

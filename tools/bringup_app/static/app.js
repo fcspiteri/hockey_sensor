@@ -47,7 +47,7 @@ const PMIC_BITS = [
 ];
 
 const MILESTONES = [
-  { id: "vis_solder", label: "Phase 1: Microscope check passed on U1–U7, J1, Y1, Y2, A1, and LD1/LD2 polarity (K=Left, A=Right)." },
+  { id: "vis_solder", label: "Phase 1: Loupe / microscope check passed on U1–U7, J1, Y1, Y2, A1 (RFANT3216120A5T), and LD1/LD2 polarity (K=Left, A=Right)." },
   { id: "swd_unlock", label: "Phase 4: Recovered CP_NETWORK then CP_APPLICATION at 1.8 V and flashed merged_domains.hex." },
   { id: "led_amber", label: "Phase 5: Boot LED is Solid Amber (confirms W25N01GWZEIG NAND JEDEC 0xEF 0xBA 0x21 passed)." },
   { id: "usb_enum", label: "Phase 5: USB CDC-ACM enumerated cleanly as 'hockey_sensor' on host." },

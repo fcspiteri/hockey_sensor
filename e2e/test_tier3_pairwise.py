@@ -240,7 +240,7 @@ class TestTier3Pairwise(unittest.TestCase):
         self.assertIn("NTC", schem)
         self.assertIn("ePTFE", enc)
         dims = helpers.extract_mechanical_dims(helpers.load_json_strict(m2["dimensions"]))
-        self.assertLessEqual(dims["thickness_mm"], 10.5)
+        self.assertLessEqual(dims["thickness_mm"], 11.6)
 
     def test_p12_multi_session_ring_and_corrupt_chunk_retry(self) -> None:
         """P12: F7 x F8 x F10 — Corrupt chunk injection triggers retry and yields bit-exact .hks."""

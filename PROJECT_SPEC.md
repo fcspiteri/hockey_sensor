@@ -15,7 +15,7 @@
 |---|---|---|
 | **R1.1** | Tracked Player Metrics (5) | **Speed** (`m/s`), **Acceleration** (`m/s^2`, `0–15 g`), **On-Ice 2D Position** (`(x, y)` in rink frame `W`), **Shift Length** (`s`), **Distance Skated** (`m`) |
 | **R1.2** | Anchor-Free Indoor Operation | `gps_enabled = false`, `external_anchors_enabled = false`; all sensing on-chest (`nRF5340-QKAA` + 9-DOF + high-g + baro) |
-| **R2.1** | Under-Jersey Low-Profile Packaging | `52.0 × 36.0 × 10.5 mm`, `~24 g` (`<= 28 g` max), `IP67` chamfered PC+ABS + Shore 70A TPU overmold, worn in compression shirt pocket or 25 mm chest strap |
+| **R2.1** | Under-Jersey Low-Profile Packaging | `52.0 × 36.0 × 11.6 mm`, `~24 g` (`<= 28 g` max), `IP67` chamfered PC+ABS + Shore 70A TPU overmold, worn in compression shirt pocket or 25 mm chest strap |
 | **R2.2** | Cold-Rated Battery Life (`>= 2 h`) | `450 mAh` `502535` LiPo derated to `65%` (`292.5 mAh`) at `0 °C` + aging: **`234.3 h`** nominal (`1.249 mA`), **`91.3 h`** worst-case (`3.205 mA`) (`45.6×` margin) |
 | **R2.3** | Post-Session Download | `W25N01JW` `128 MiB` (`1 Gbit`) SLC NAND (`6.76 h` nominal / `4.54 h` high-g continuous); USB 2.0 FS CDC-ACM primary (`~59.5 s` / 2h log) + BLE 5.3 2M PHY secondary (`~5.16 min` / 2h log) |
 
@@ -42,7 +42,7 @@ The system splits cleanly into three decoupled domains bridged by `INTERFACE_CON
 | **Magnetometer** | `MMC5983MA` | `±800 µT` (`±8 G`), 18-bit centered (`16384 counts/G` = `0.006103515625 uT/LSB`), auto SET/RESET degaussing, `50 Hz` ODR, `~0.35 mA` | High dynamic range resists saturation near rink dasher-board steel; integrated SET/RESET cancels residual magnetization |
 | **Barometer** | `BMP581` | `30–125 kPa`, 24-bit `(signed, 24, 6)` (`1/64 Pa/LSB` = `0.015625 Pa/LSB`), `< 0.1 Pa` RMS noise, `25 Hz` ODR, `~45 µA` | Resolves `0.2–0.5 m` vertical step-over / bench-sit elevation cues (`2.4–6.0 Pa` delta) behind hydrophobic `ePTFE` vent |
 | **Telemetry Flash** | `W25N01JW` | `1 Gbit` (`128 MiB` / `134,217,728 B`) `1.8 V` SLC QSPI NAND, `1,024` blocks × `64` pages × `2,048 B` (+ `64 B` ECC), `t_PP ≈ 250 µs` | On-die ECC + SLC endurance (`100k` P/E cycles); stores `6.76 h` nominal (`998` usable `128 KiB` blocks) |
-| **Battery** | `502535` LiPo | `3.7 V` nominal (`1.665 Wh`), `450 mAh`, integrated PCM + `10k Ω` (`B=3380 K`) NTC | Thin `5.0 × 25 × 35 mm` pouch fits flat inside `10.5 mm` enclosure; NTC enforces safe cold charging |
+| **Battery** | `502535` LiPo | `3.7 V` nominal (`1.665 Wh`), `450 mAh`, integrated PCM + `10k Ω` (`B=3380 K`) NTC | Thin `5.0 × 25 × 35 mm` pouch fits flat inside `11.6 mm` enclosure; NTC enforces safe cold charging |
 
 ### 3.2 `nRF5340-QKAA` Bus & Interrupt Map (`1.8 V` Unified Domain)
 | Peripheral | Protocol / Clock | Slave Device(s) | Address / CS | Dedicated Signals |
@@ -119,11 +119,11 @@ Sliding `1.0 s` window (`0.25 s` step) computes stride-band power $P_{\text{stri
 
 ## 6. Low-Profile Under-Jersey Mechanical & Environmental Packaging
 
-- **Envelope & Mass**: **`52.0 × 36.0 × 10.5 mm`** (chamfered rounded-rectangle profile, `R3` corner fillets, `R2` chest-facing bevel), **`~24 g`** (`<= 28 g` max) — thinner and lighter than a standard hockey puck (`76 × 25 mm`, `170 g`).
+- **Envelope & Mass**: **`52.0 × 36.0 × 11.6 mm`** (chamfered rounded-rectangle profile, `R3` corner fillets, `R2` chest-facing bevel), **`~24 g`** (`<= 28 g` max) — thinner and lighter than a standard hockey puck (`76 × 25 mm`, `170 g`).
 - **Construction**: Rigid `PC+ABS` internal chassis encapsulated in Shore `70A` `TPU` impact-absorbing overmold; ultrasonic weld or laser-welded perimeter seal achieving **`IP67`** (sweat, ice melt, locker-room washdown resistant).
-- **Barometer Port**: Recessed `BMP581` acoustic/pressure port protected by an `IP67` oleophobic/hydrophobic **`ePTFE` membrane** (`Gore` / `Donaldson` vent) preventing sweat or melted ice blockage.
+- **Barometer Port**: Recessed `LPS22HHTR` acoustic/pressure port (`Ø2.5 mm` over non-contact `PC+ABS` baffle) protected by an `IP67` oleophobic/hydrophobic **`ePTFE` membrane** (`Gore` / `Donaldson` vent) preventing sweat or melted ice blockage.
 - **Retention**: Dual-compatible with (a) sewn sternum pocket inside compression base-layer shirt (recommended; minimizes garment bounce) or (b) `25 mm` flat elastic sternum chest strap with anti-slip silicone grip under shoulder pads and jersey. Zero sharp edges or exposed metal fasteners.
-- **User Interface**: Flush single tactile dome button (`SHPHLD` wake/start/stop/event mark) + recessed dual-color status LED + IP67 waterproof `USB-C` receptacle with captive TPU plug.
+- **User Interface**: Lower-right flush tactile dome button (`SW1` `SKRPABE010` `SHPHLD` wake/start/stop/event mark) + dual-channel clear `PC` status LED light pipe (`LD1/LD2`) + top-mount `TYPE-C-31-M-12` `USB-C` receptacle sealed to **`IP67`** via captive Shore `70A` `TPU` dual-lip interference plug & internal silicone neck cuff.
 
 ---
 

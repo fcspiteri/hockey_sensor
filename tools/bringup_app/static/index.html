@@ -59,7 +59,7 @@
         <div class="alert alert-danger" role="note">
           <strong>1.8 V Logic Only — Read Before Probing:</strong>
           <code>J2.1</code> (<code>/VDD_1V8</code>) and all SWD pins run at <strong>1.8 V</strong>.
-          Use a 1.8 V-capable J-Link or nRF5340-DK with <code>VTref</code> sensed from <code>J2.1</code>.
+          Use an <strong>nRF54L15-DK</strong> (<code>P19</code> Debug Out, native 1.8–3.6 V) or a verified 1.8 V-capable J-Link with <code>VTref</code> sensed from <code>J2.1</code> and <code>J2.3</code> (<code>GND</code>) pulling <code>P19.3 SWD0_SELECT</code> low.
           Keep LiPo <code>BT1</code> <strong>disconnected</strong> until Phases 1–5 pass.
         </div>
 
@@ -82,7 +82,7 @@
             </div>
             <div class="field">
               <label for="board-notes">Bench Notes</label>
-              <input type="text" id="board-notes" name="notes" placeholder="e.g. Batch #1 PCBA, J-Link EDU Mini @ 1.8V">
+              <input type="text" id="board-notes" name="notes" placeholder="e.g. Batch #1 PCBA, nRF54L15-DK P19 @ 1.8V">
             </div>
           </form>
         </section>
@@ -128,19 +128,20 @@ west build -p always -b nrf5340dk_nrf5340_cpuapp -- \
 
             <div class="cmd-block">
               <div class="cmd-head">
-                <span>2. Recover Both Cores &amp; Flash (J2 Tag-Connect @ 1.8 V)</span>
+                <span>2. Recover Both Cores &amp; Flash (nRF54L15-DK P19 → J2 @ 1.8 V)</span>
                 <button type="button" class="btn btn-sm btn-copy" data-copy-target="cmd-flash">Copy</button>
               </div>
-              <pre id="cmd-flash"><code>nrfjprog --ids
-nrfjprog --family NRF53 --coprocessor CP_NETWORK --recover
-nrfjprog --family NRF53 --coprocessor CP_APPLICATION --recover
-nrfjprog --family NRF53 --program build/zephyr/merged_domains.hex --chiperase --verify --reset</code></pre>
+              <pre id="cmd-flash"><code>nrfutil device list
+nrfutil device recover --core Network
+nrfutil device recover --core Application
+nrfutil device program --firmware build/zephyr/merged_domains.hex \
+  --options chip_erase_mode=ERASE_ALL,verify=VERIFY_READ --reset</code></pre>
             </div>
 
             <div class="pinout-mini">
               <h3>J2 Tag-Connect (125.20, 83.10) &amp; BT1 (122.50, 115.50)</h3>
               <ul>
-                <li><code>J2.1</code> /VDD_1V8 · <code>J2.2</code> /SWDIO · <code>J2.3,5,9</code> /GND · <code>J2.4</code> /SWDCLK · <code>J2.10</code> /NRESET</li>
+                <li><code>J2.1</code> /VDD_1V8 · <code>J2.2</code> /SWDIO · <code>J2.3</code> /GND (P19 SWD0_SELECT) · <code>J2.4</code> /SWDCLK · <code>J2.10</code> /NRESET</li>
                 <li><code>BT1.1</code> /VBAT (+) · <code>BT1.2</code> /PMIC_NTC (10 kΩ) · <code>BT1.3</code> /GND (-)</li>
               </ul>
             </div>

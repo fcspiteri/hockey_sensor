@@ -331,7 +331,7 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         z_nom = sum(x["nominal_mm"] for x in layers)
         z_wc_max = sum(x["nominal_mm"] + x["plus_tol_mm"] for x in layers)
         z_rss_max = z_nom + math.sqrt(sum(x["plus_tol_mm"] ** 2 for x in layers))
-        self.assertAlmostEqual(z_nom, 10.5, places=3)
+        self.assertAlmostEqual(z_nom, 11.6, places=3)
         self.assertAlmostEqual(z_rss_max, self.me_dims["tolerance_stackup_z_mm"]["rss_max_mm"], places=2)
         self.assertAlmostEqual(z_wc_max, self.me_dims["tolerance_stackup_z_mm"]["worst_case_max_mm"], places=2)
         self.assertLessEqual(z_wc_max, 12.0)
@@ -340,7 +340,7 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         self.assertEqual(ei["ip_rating"], hw_env["ip_rating"])
         self.assertGreaterEqual(ei["impact_survivability_g"], 200.0)
         self.assertIn("ePTFE", ei["barometer_vent"]["membrane_material"])
-        self.assertEqual(ei["barometer_vent"]["sensor"], "LPS22DFTR")
+        self.assertEqual(ei["barometer_vent"]["sensor"], "LPS22HHTR")
 
         # Frame S rotation matrix R_BS verification
         canonical_r_bs = self.contract["coordinate_frames"]["frames"]["S"]["canonical_R_BS"]
