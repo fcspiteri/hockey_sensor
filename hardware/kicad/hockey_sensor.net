@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/frankspiteri/Documents/hockey_sensor/hardware/kicad/hockey_sensor.kicad_sch")
-		(date "2026-12-10T21:21:43")
+		(date "2026-12-14T21:22:31")
 		(tool "Eeschema 10.0.8")
 		(textvar
 			(name "BOARD_DIMS") "38.0 x 28.0 x 0.80 mm (4-Layer FR4 ENIG)")
@@ -1580,14 +1580,14 @@
 		(comp
 			(ref "C28")
 			(value "0.8pF (DNI)")
-			(footprint "HKS:C_0402_1005Metric")
+			(footprint "HKS:C_0402_1005Metric_NoPaste")
 			(fields
 				(field
 					(name "MPN") "GRM1555C1HR80WA01D")
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
+					(name "Footprint") "HKS:C_0402_1005Metric_NoPaste")
 				(field
 					(name "Datasheet")
 				)
@@ -4220,14 +4220,14 @@
 		(comp
 			(ref "RT1")
 			(value "10k NTC (DNI)")
-			(footprint "HKS:R_0402_1005Metric")
+			(footprint "HKS:R_0402_1005Metric_NoPaste")
 			(fields
 				(field
 					(name "MPN") "NCU15XH103F60RC")
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "Footprint") "HKS:R_0402_1005Metric")
+					(name "Footprint") "HKS:R_0402_1005Metric_NoPaste")
 				(field
 					(name "Datasheet")
 				)
