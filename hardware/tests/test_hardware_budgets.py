@@ -129,7 +129,8 @@ class TestHardwareFilesAndPinmux(unittest.TestCase):
         # SPIM4 dedicated high-speed P0.08..P0.11, isolated from SPIM1
         spim4_pins = {v["pin"] for v in buses["SPIM4"]["pins"].values()}
         self.assertTrue(spim4_pins.issubset({"P0.08", "P0.09", "P0.10", "P0.11", "P0.12"}))
-        self.assertEqual(buses["SPIM4"]["clock_hz"], 10_000_000)
+        self.assertEqual(buses["SPIM4"]["clock_hz"], 8_000_000)
+        self.assertEqual(buses["SPIM4"]["max_slave_clock_hz"], 10_000_000)
         self.assertEqual(buses["SPIM4"]["devices"][0]["part_number"], "LSM6DSOXTR")
 
         # ADXL372 isolated on SPIM1 <= 10 MHz
@@ -220,14 +221,16 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
             "TYPE-C-31-M-12",
             "RFANT3216120A5T",
             "CM8V-T1A-32.768KHZ-9PF-20PPM-TA-QC",
-            "502535-450mAh-LiPo",
+            "402025-200mAh-LiPo",
             "SKRPABE010",
             "LQM18DN100M70L",
-            "LQG15HN2N7S02D",
-            "LQG15HS3N3S02D",
+            "GRM1555C1HR80WA01D",
+            "LQG15HS2N2S02D",
+            "LQG15HS6N8J02D",
+            "0402WGF2201TCE",
             "BAT54WS-7-F",
             "GRM188R61E475KE11D",
-            "CL10A106KP8NNNC",
+            "CL10A106MA8NRNC",
             "CL05A105KA5NQNC",
             "0402B222K500NT",
             "DMG1024UV-7",
@@ -301,7 +304,7 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         ee_non_batt = sum(r["total_mass_g"] for r in self.ee_rows if r["subsystem_key"] != "battery")
         ee_batt = sum(r["total_mass_g"] for r in self.ee_rows if r["subsystem_key"] == "battery")
         self.assertAlmostEqual(ee_non_batt, 3.770, places=3)
-        self.assertAlmostEqual(ee_batt, 9.2, places=3)
+        self.assertAlmostEqual(ee_batt, 4.200, places=3)
 
         me_by_scope: dict[str, float] = {}
         for r in self.me_rows:
@@ -311,9 +314,9 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
         self.assertAlmostEqual(me_by_scope["pod_battery"], ee_batt, places=3)
         self.assertAlmostEqual(me_by_scope["pod_me"], 11.0, places=3)
         pod_mass = me_by_scope["pod_ee"] + me_by_scope["pod_battery"] + me_by_scope["pod_me"]
-        self.assertAlmostEqual(pod_mass, 23.970, places=3)
+        self.assertAlmostEqual(pod_mass, 18.970, places=3)
         self.assertLessEqual(pod_mass, 28.0)
-        self.assertAlmostEqual(pod_mass + me_by_scope["accessory_strap"], 38.470, places=3)
+        self.assertAlmostEqual(pod_mass + me_by_scope["accessory_strap"], 33.470, places=3)
         self.assertLessEqual(pod_mass + me_by_scope["accessory_strap"], 40.0)
 
     def test_mechanical_envelope_stackup_environmental_and_frame_s(self) -> None:
@@ -353,7 +356,7 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
             self.assertIn(axis, markings)
 
         batt_comp = self.me_dims["battery_compartment_mm"]
-        self.assertGreaterEqual(batt_comp["cavity_inner_mm"][2], 5.6)
+        self.assertGreaterEqual(batt_comp["cavity_inner_mm"][2], 4.6)
         for s_val, c_val in zip(batt_comp["cell_max_swollen_mm"], batt_comp["cavity_inner_mm"]):
             self.assertLess(s_val, c_val)
 
@@ -371,13 +374,13 @@ class TestPowerAndStorageBudgetCalculator(unittest.TestCase):
         self.assertTrue(report["checks"]["passed"])
         self.assertEqual(report["checks"]["failures"], [])
 
-        # Cold-derated capacity & multi-mode runtimes
-        self.assertAlmostEqual(report["battery"]["usable_capacity_add_mah"], 292.5, places=3)
-        self.assertAlmostEqual(report["battery"]["usable_capacity_mul_mah"], 306.0, places=3)
+        # Cold-derated capacity & multi-mode runtimes (402025 200 mAh LiPo)
+        self.assertAlmostEqual(report["battery"]["usable_capacity_add_mah"], 130.0, places=3)
+        self.assertAlmostEqual(report["battery"]["usable_capacity_mul_mah"], 136.0, places=3)
         self.assertGreaterEqual(report["operating_modes"]["nominal_play"]["runtime_add_h"], 2.0)
         self.assertGreaterEqual(report["operating_modes"]["worst_case_logging"]["runtime_add_h"], 2.0)
-        self.assertGreater(report["operating_modes"]["nominal_play"]["runtime_add_h"], 100.0)
-        self.assertGreater(report["operating_modes"]["worst_case_logging"]["runtime_add_h"], 50.0)
+        self.assertGreater(report["operating_modes"]["nominal_play"]["runtime_add_h"], 80.0)
+        self.assertGreater(report["operating_modes"]["worst_case_logging"]["runtime_add_h"], 30.0)
         self.assertLess(report["operating_modes"]["ble_2m_bulk_offload"]["offload_pct_usable_cap"], 1.0)
         self.assertEqual(report["operating_modes"]["usb_fs_bulk_offload"]["net_battery_drain_ma"], 0.0)
 
@@ -388,7 +391,7 @@ class TestPowerAndStorageBudgetCalculator(unittest.TestCase):
         self.assertGreater(sag["uvlo_margin_wc_mv"], 500.0)
         self.assertGreater(sag["uvlo_margin_transient_mv"], 500.0)
 
-        # W25N01JW NAND ring & retention
+        # W25N01GWZEIG NAND ring & retention
         nand = report["nand_storage"]
         self.assertEqual(nand["usable_ring_bytes"], 130_809_856)
         self.assertAlmostEqual(nand["nominal_burst_3200hz"]["bytes_per_sec"], 5484.5333, places=3)
@@ -412,9 +415,9 @@ class TestPowerAndStorageBudgetCalculator(unittest.TestCase):
             b_path = tmp / "ee_bom.csv"
             d_path = tmp / "me_dims.json"
 
-            # 1. Halve battery capacity_mah (450 -> 225) and double primary IMU i_nom_ma
+            # 1. Halve battery capacity_mah (200 -> 100) and double primary IMU i_nom_ma
             mut_contract = copy.deepcopy(base_contract)
-            mut_contract["hardware_abstraction"]["battery"]["capacity_mah"] = 225.0
+            mut_contract["hardware_abstraction"]["battery"]["capacity_mah"] = 100.0
             c_path.write_text(json.dumps(mut_contract), encoding="utf-8")
             d_path.write_text(json.dumps(base_dims), encoding="utf-8")
 
@@ -456,7 +459,7 @@ class TestPowerAndStorageBudgetCalculator(unittest.TestCase):
 
             self.assertEqual(proc_mut.returncode, 0, msg=proc_mut.stderr)
             rep_mut = json.loads(proc_mut.stdout)
-            self.assertAlmostEqual(rep_mut["battery"]["usable_capacity_add_mah"], 146.25, places=3)
+            self.assertAlmostEqual(rep_mut["battery"]["usable_capacity_add_mah"], 65.0, places=3)
             self.assertAlmostEqual(rep_mut["rails_ma"]["nominal"]["1.8"], base_1v8_nom + 0.550, places=3)
             # Runtime must recalculate deterministically (strictly < 50% of baseline when cap halved & IMU doubled)
             self.assertLess(

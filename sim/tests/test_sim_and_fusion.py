@@ -22,9 +22,11 @@ from docs.validate_contract import (
 from sim import DEFAULT_CONTRACT_PATH, REPO_ROOT, load_contract
 from sim.cli import main as cli_main
 from sim.downloader import (
+    BleNusTransport,
     CmdId,
     DeviceCommandError,
     DownloadClient,
+    LoopbackBleNusBackend,
     SimulatedDeviceTransport,
     StatusCode,
 )
@@ -51,6 +53,7 @@ from sim.flash_codec import (
     crc32_ieee,
     decode_hks_session,
     encode_hks_session,
+    pack_calibration_payload,
 )
 from sim.fusion_pipeline import AblationConfig, run_fusion
 from sim.physics_sim import SimConfig, simulate_session
@@ -471,6 +474,45 @@ class TestCli(unittest.TestCase):
             )
             self.assertTrue((e2e_dir / "analytics_report.json").exists())
             self.assertTrue((e2e_dir / "e2e_summary.json").exists())
+
+
+class TestBleNusTransport(unittest.TestCase):
+    def test_ble_nus_full_session_download_247_and_23_mtu(self) -> None:
+        sim_res = simulate_session(SimConfig(rink_preset="CUSTOM", duration_s=30.0, num_shifts=1, seed=7))
+        for mtu in (247, 23):
+            sim_dev = SimulatedDeviceTransport([sim_res.hks_bytes])
+            backend = LoopbackBleNusBackend(sim_dev, mtu_size=mtu)
+            transport = BleNusTransport(backend=backend, timeout_s=2.0)
+            try:
+                client = DownloadClient(transport, record_trace=True)
+                status = client.get_device_status()
+                self.assertGreater(status.vbatt_mv, 3000)
+
+                # Exercise multi-MTU outbound write (>288 B SET_FACTORY_CAL)
+                cal = CalibrationBlock()
+                cal_bytes = pack_calibration_payload(cal, recompute_crc=True)
+                echoed_crc = client.set_factory_cal(cal_bytes)
+                self.assertEqual(echoed_crc, cal.compute_crc32())
+
+                sessions = client.list_sessions()
+                self.assertEqual(len(sessions), 1)
+                dl = client.download_session(
+                    sessions[0].session_id,
+                    chunk_size=4096,
+                    verify=True,
+                    delete_after=True,
+                    strict_decode=True,
+                )
+                self.assertEqual(dl.raw_bytes, sim_res.hks_bytes)
+                self.assertEqual(dl.verified_status, 1)
+                self.assertEqual(dl.hash_mode, 2)
+                self.assertGreater(dl.deleted_freed_bytes or 0, 0)
+                max_att = mtu - 3
+                self.assertTrue(all(n <= max_att for n in backend.write_chunks_seen))
+                self.assertTrue(all(n <= max_att for n in backend.notify_chunks_seen))
+                self.assertGreater(len(backend.notify_chunks_seen), 10)
+            finally:
+                transport.close()
 
 
 if __name__ == "__main__":

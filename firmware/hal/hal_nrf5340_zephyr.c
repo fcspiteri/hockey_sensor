@@ -33,6 +33,7 @@
 #define LSM6DSOX_REG_CTRL1_XL      0x10u
 #define LSM6DSOX_REG_CTRL2_G       0x11u
 #define LSM6DSOX_REG_CTRL3_C       0x12u
+#define LSM6DSOX_REG_CTRL4_C       0x13u /* bit2 = I2C_disable (required w/ CTRL9_XL I3C_disable) */
 #define LSM6DSOX_REG_CTRL9_XL      0x18u
 #define LSM6DSOX_REG_OUT_TEMP_L    0x20u
 #define LSM6DSOX_REG_FIFO_STATUS1  0x3Au
@@ -54,6 +55,7 @@
 #define HKS_MMC5603NJ_ADDR7        0x30u
 #define MMC5603_REG_XOUT0          0x00u /* 9-byte burst 0x00..0x08 (20-bit X/Y/Z) */
 #define MMC5603_REG_STATUS1        0x18u
+#define MMC5603_STATUS1_MEAS_M_DONE 0x40u /* bit6: Meas_m_done (U5_MMC5603NJ.pdf p. 8) */
 #define MMC5603_REG_ODR            0x1Au
 #define MMC5603_REG_INT_CTRL0      0x1Bu
 #define MMC5603_REG_INT_CTRL1      0x1Cu
@@ -62,17 +64,21 @@
 #define MMC5603_PRODUCT_ID_VAL     0x10u
 #define MMC5603_ODR_50HZ           0x32u /* 50 Hz continuous ODR */
 #define MMC5603_CTRL0_CMM_AUTOSR   0xA0u /* Cmm_freq_en (bit7) | Auto_SR_en (bit5) */
-#define MMC5603_CTRL1_BW00         0x00u /* BW=00 (6.6 ms, max ODR 75 Hz w/ Auto_SR, 1.5 mG typ noise) */
+#define MMC5603_CTRL1_BW10         0x02u /* BW=10 (2.0 ms, ~0.65 mA @ 50 Hz, 3.0 mG RMS; U5 pp. 5, 15) */
 #define MMC5603_CTRL2_CMM_PRDSET   0x18u /* Cmm_en (bit4) | En_prd_set (bit3), Prd_set=000 */
 
-/* U6: LPS22HHTR Barometer (TWIM0 @ 0x5D, U6_LPS22HHTR.pdf pp. 42-45) */
+/* U6: LPS22HHTR Barometer (TWIM0 @ 0x5D, U6_LPS22HHTR.pdf pp. 42-46) */
 #define HKS_LPS22HH_ADDR7          0x5Du
+#define LPS22HH_REG_IF_CTRL        0x0Eu /* bit1 = I3C_DISABLE (U6_LPS22HHTR.pdf p. 42) */
+#define LPS22HH_IF_CTRL_I3C_DIS    0x02u
 #define LPS22HH_REG_WHO_AM_I       0x0Fu
 #define LPS22HH_WHO_AM_I_VAL       0xB3u
 #define LPS22HH_REG_CTRL_REG1      0x10u
-#define LPS22HH_REG_CTRL_REG2      0x11u /* IF_ADD_INC=1 by default */
+#define LPS22HH_REG_CTRL_REG2      0x11u
 #define LPS22HH_REG_PRESS_OUT_XL   0x28u /* 0x28..0x2C: 24-bit pressure + 16-bit temp */
-#define LPS22HH_CTRL1_25HZ_BDU     0x32u /* ODR[2:0]=011 (25 Hz) | BDU=1 */
+#define LPS22HH_CTRL1_POWERDOWN    0x00u /* Power-down required before setting LOW_NOISE_EN (p. 46) */
+#define LPS22HH_CTRL2_IFINC_LN     0x12u /* IF_ADD_INC=1 (bit4) | LOW_NOISE_EN=1 (bit1) */
+#define LPS22HH_CTRL1_25HZ_LPF_BDU 0x3Eu /* ODR=011 (25 Hz) | EN_LPFP=1 | LPFP_CFG=1 (ODR/20) | BDU=1 -> 0.65 Pa RMS */
 
 /* U2: NPM1300-CAAA-R7 PMIC (TWIM2 @ 0x6B, U2_nPM1300-QEAA.pdf) */
 #define HKS_NPM1300_ADDR7          0x6Bu
@@ -87,6 +93,7 @@
 #define NPM1300_BCHG_ISETLSB       0x09u /* BCHGISETLSB (0x0309): (ICHG/2)&1 (2 mA step) */
 #define NPM1300_BCHG_VTERM         0x0Cu /* BCHGVTERM (0x030C): 0x08 = 4.20 V */
 #define NPM1300_BCHG_VTERMR        0x0Du /* BCHGVTERMR (0x030D): 0x06 = 4.10 V */
+#define NPM1300_BCHG_NTCSTATUS     0x32u /* NTCSTATUS (0x0332): bit0=NTCCOLD, bit3=NTCHOT (p. 44) */
 #define NPM1300_BCHG_CHGSTATUS     0x34u /* BCHGCHARGESTATUS (0x0334): bit0 = BATTERYDETECTED */
 #define NPM1300_BCHG_CONFIG        0x3Cu /* BCHGCONFIG (0x033C): bit0 = DISABLECHARGEWARM */
 #define NPM1300_BUCK_BASE          0x04u
@@ -96,12 +103,16 @@
 #define NPM1300_ADC_TASK_VBAT      0x00u /* TASKVBATMEASURE (0x0500) */
 #define NPM1300_ADC_TASK_NTC       0x01u /* TASKNTCMEASURE (0x0501) */
 #define NPM1300_ADC_NTCRSEL        0x0Au /* ADCNTCRSEL (0x050A): 0x01 = 10 kOhm NTC */
+#define NPM1300_ADC_TASK_AUTOTIM   0x0Cu /* TASKAUTOTIMUPDATE (0x050C): enable auto NTC/die temp (p. 98, 105) */
 #define NPM1300_ADC_VBAT_MSB       0x11u /* ADCVBATRESULTMSB (0x0511..0x0515) */
 #define NPM1300_GPIO_BASE          0x06u
 #define NPM1300_GPIO_MODE0         0x00u /* GPIOMODE[0] (0x0600): 0x05 = GPOIRQ active-HIGH PP */
 #define NPM1300_GPIO_PDEN0         0x0Fu /* GPIOPDEN[0] (0x060F): 0x00 = pull-down disabled */
 #define NPM1300_SHIP_BASE          0x0Bu
+#define NPM1300_SHIP_TASK_STROBE   0x01u /* TASKSHPHLDCFGSTROBE (0x0B01): 0x01 = latch SHPHLDCONFIG */
 #define NPM1300_SHIP_TASK_ENTER    0x02u /* TASKENTERSHIPMODE (0x0B02): 0x01 = enter Ship Mode */
+#define NPM1300_SHIP_SHPHLD_CFG    0x04u /* SHPHLDCONFIG (0x0B04): 0x03 = 96 ms wake press */
+#define NPM1300_SHIP_SHPHLD_STAT   0x05u /* SHPHLDSTATUS (0x0B05): bit0 = 1 HIGH (released), 0 LOW */
 
 /* U7: W25N01GWZEIG 1-bit SPI NAND opcodes & status registers (U7_W25N01GWZEIG.pdf pp. 16-29) */
 #define NAND_CMD_RESET             0xFFu
@@ -161,6 +172,10 @@ static const struct device *const g_cdc_dev  = DEVICE_DT_GET(DT_NODELABEL(cdc_ac
 #define PIN_LED_GREEN    7u /* P1.07 (LD1 Green -> Q1A G1) */
 #define PIN_LED_RED      8u /* P1.08 (LD2 Red -> Q1B G2) */
 
+/* Dedicated mutex serializing all TWIM2 (U2 nPM1300) transactions and static state
+ * across main() (LED/PMIC poll/VBUS ILIM/Ship Mode) and ble_proto_tx_thread (GET_DEVICE_STATUS). */
+K_MUTEX_DEFINE(g_pmic_i2c_mutex);
+
 RING_BUF_DECLARE(g_usb_rx_rb, 2048);
 static bool g_usb_irq_init = false;
 static bool g_imu_init_done = false;
@@ -172,7 +187,6 @@ static bool g_highg_present = false;
 static bool g_gpio_init_done = false;
 static bool g_buck2_enabled = true; /* R2=150k starts BUCK2 ON at 3.0 V on POR */
 static uint8_t g_led_mask = 0u;
-static bool g_vbus_was_present = false;
 
 /* Persistent LSM6DSOXTR FIFO pairing accumulator across calls */
 static hks_imu_sample_t g_imu_cur;
@@ -212,7 +226,8 @@ static void ensure_gpio_init(void) {
         (void)gpio_pin_configure(g_gpio1, PIN_BARO_INT, GPIO_INPUT);
         /* P1.05 PMIC_INT: active-HIGH push-pull GPOIRQ from U2 GPIO0 (NO pull-up -> 0 uA idle leak) */
         (void)gpio_pin_configure(g_gpio1, PIN_PMIC_INT, GPIO_INPUT);
-        (void)gpio_pin_configure(g_gpio1, PIN_BTN_USER_N, GPIO_INPUT | GPIO_PULL_UP);
+        /* P1.06 BTN_USER_N: external R14 = 100 kOhm pull-up fitted -> no internal pull-up (saves ~124 uA held) */
+        (void)gpio_pin_configure(g_gpio1, PIN_BTN_USER_N, GPIO_INPUT);
         (void)gpio_pin_configure(g_gpio1, PIN_LED_GREEN, GPIO_OUTPUT_INACTIVE);
         (void)gpio_pin_configure(g_gpio1, PIN_LED_RED, GPIO_OUTPUT_INACTIVE);
     }
@@ -330,6 +345,7 @@ int hks_hal_imu_read_fifo(hks_imu_sample_t *out, size_t max_samples,
         }
 
         const uint8_t cfg_c9[2]  = { LSM6DSOX_REG_CTRL9_XL,   0x02u }; /* I3C_disable=1 */
+        const uint8_t cfg_c4[2]  = { LSM6DSOX_REG_CTRL4_C,    0x04u }; /* I2C_disable=1 (disconnects CS PU; p. 17, 41) */
         const uint8_t cfg_c3[2]  = { LSM6DSOX_REG_CTRL3_C,    0x44u }; /* BDU=1, IF_INC=1 */
         const uint8_t cfg_xl[2]  = { LSM6DSOX_REG_CTRL1_XL,   0x54u }; /* 208 Hz +-16g (0.488 mg/LSB) */
         const uint8_t cfg_g[2]   = { LSM6DSOX_REG_CTRL2_G,    0x5Cu }; /* 208 Hz +-2000dps (70 mdps/LSB) */
@@ -337,6 +353,7 @@ int hks_hal_imu_read_fifo(hks_imu_sample_t *out, size_t max_samples,
         const uint8_t cfg_ff4[2] = { LSM6DSOX_REG_FIFO_CTRL4, 0x06u }; /* Continuous FIFO mode */
         uint8_t rx[2];
         if (hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_c9,  rx, 2u) != 0 ||
+            hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_c4,  rx, 2u) != 0 ||
             hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_c3,  rx, 2u) != 0 ||
             hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_xl,  rx, 2u) != 0 ||
             hks_hal_spi_xfer(HKS_SPI_BUS_SPIM4_IMU, cfg_g,   rx, 2u) != 0 ||
@@ -385,14 +402,10 @@ int hks_hal_imu_read_fifo(hks_imu_sample_t *out, size_t max_samples,
         int16_t y = (int16_t)((uint16_t)frx[4] | ((uint16_t)frx[5] << 8));
         int16_t z = (int16_t)((uint16_t)frx[6] | ((uint16_t)frx[7] << 8));
         if (tag == LSM6DSOX_FIFO_TAG_GYRO) {
-            g_imu_cur.gx = x;
-            g_imu_cur.gy = y;
-            g_imu_cur.gz = z;
+            hks_remap_lsm6dsox_to_frame_s(x, y, z, &g_imu_cur.gx, &g_imu_cur.gy, &g_imu_cur.gz);
             g_imu_has_gyro = true;
         } else if (tag == LSM6DSOX_FIFO_TAG_ACCEL) {
-            g_imu_cur.ax = x;
-            g_imu_cur.ay = y;
-            g_imu_cur.az = z;
+            hks_remap_lsm6dsox_to_frame_s(x, y, z, &g_imu_cur.ax, &g_imu_cur.ay, &g_imu_cur.az);
             g_imu_has_accel = true;
         }
         if (g_imu_has_gyro && g_imu_has_accel) {
@@ -448,8 +461,8 @@ int hks_hal_mag_read(int32_t *mx_raw, int32_t *my_raw, int32_t *mz_raw, bool *se
             prod_id != MMC5603_PRODUCT_ID_VAL) {
             return -1;
         }
-        /* Configure MMC5603NJ 50 Hz continuous mode with Automatic SET/RESET & periodic set */
-        const uint8_t cfg_c1[2]  = { MMC5603_REG_INT_CTRL1, MMC5603_CTRL1_BW00 };
+        /* Configure MMC5603NJ 50 Hz continuous mode, BW=10 (2.0 ms, ~0.65 mA), Auto SET/RESET */
+        const uint8_t cfg_c1[2]  = { MMC5603_REG_INT_CTRL1, MMC5603_CTRL1_BW10 };
         const uint8_t cfg_odr[2] = { MMC5603_REG_ODR,       MMC5603_ODR_50HZ };
         const uint8_t cfg_c0[2]  = { MMC5603_REG_INT_CTRL0, MMC5603_CTRL0_CMM_AUTOSR };
         const uint8_t cfg_c2[2]  = { MMC5603_REG_INT_CTRL2, MMC5603_CTRL2_CMM_PRDSET };
@@ -458,6 +471,18 @@ int hks_hal_mag_read(int32_t *mx_raw, int32_t *my_raw, int32_t *mz_raw, bool *se
             hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_MMC5603NJ_ADDR7, cfg_c0,  2u, NULL, 0u) != 0 ||
             hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_MMC5603NJ_ADDR7, cfg_c2,  2u, NULL, 0u) != 0) {
             return -1;
+        }
+        /* Wait t_TM >= 2.0 ms (BW=10) & poll STATUS1.Meas_m_done (bit6) before reading first sample */
+        k_usleep(2500);
+        const uint8_t st_reg = MMC5603_REG_STATUS1;
+        for (int tries = 0; tries < 10; tries++) {
+            uint8_t st = 0u;
+            if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_MMC5603NJ_ADDR7,
+                                       &st_reg, 1u, &st, 1u) == 0 &&
+                (st & MMC5603_STATUS1_MEAS_M_DONE) != 0u) {
+                break;
+            }
+            k_usleep(500);
         }
         g_mag_init_done = true;
     }
@@ -468,13 +493,17 @@ int hks_hal_mag_read(int32_t *mx_raw, int32_t *my_raw, int32_t *mz_raw, bool *se
                                &reg, 1u, rx, sizeof(rx)) != 0) {
         return -1;
     }
-    /* 20-bit centered signed counts [-524288, +524287] @ 16384 counts/G = 100/16384 uT/LSB (+/-30 G) */
+    /* 20-bit centered signed counts [-524288, +524287] @ 16384 counts/G = 100/16384 uT/LSB (+/-30 G)
+     * Remapped from U5 package axes (rot=0 deg) into canonical right-handed PCB Frame S. */
     uint32_t ux = ((uint32_t)rx[0] << 12) | ((uint32_t)rx[1] << 4) | ((uint32_t)(rx[6] >> 4) & 0x0Fu);
     uint32_t uy = ((uint32_t)rx[2] << 12) | ((uint32_t)rx[3] << 4) | ((uint32_t)(rx[7] >> 4) & 0x0Fu);
     uint32_t uz = ((uint32_t)rx[4] << 12) | ((uint32_t)rx[5] << 4) | ((uint32_t)(rx[8] >> 4) & 0x0Fu);
-    if (mx_raw != NULL) *mx_raw = (int32_t)ux - 524288;
-    if (my_raw != NULL) *my_raw = (int32_t)uy - 524288;
-    if (mz_raw != NULL) *mz_raw = (int32_t)uz - 524288;
+    int32_t sx = 0, sy = 0, sz = 0;
+    hks_remap_mmc5603_to_frame_s((int32_t)ux - 524288, (int32_t)uy - 524288, (int32_t)uz - 524288,
+                                 &sx, &sy, &sz);
+    if (mx_raw != NULL) *mx_raw = sx;
+    if (my_raw != NULL) *my_raw = sy;
+    if (mz_raw != NULL) *mz_raw = sz;
     if (set_reset_done != NULL) *set_reset_done = true;
     return 0;
 }
@@ -489,10 +518,16 @@ int hks_hal_baro_read(uint32_t *pressure_pa_x64, int16_t *temp_c_x100) {
             who_am_i != LPS22HH_WHO_AM_I_VAL) {
             return -1;
         }
-        /* CTRL_REG1 (0x10) = 0x32: ODR=011 (25 Hz) + BDU=1 (CTRL_REG2.IF_ADD_INC=1 default) */
-        const uint8_t cfg1[2] = { LPS22HH_REG_CTRL_REG1, LPS22HH_CTRL1_25HZ_BDU };
-        if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_LPS22HH_ADDR7,
-                                   cfg1, 2u, NULL, 0u) != 0) {
+        /* Per U6_LPS22HHTR.pdf pp. 42-46: disable I3C (IF_CTRL=0x02), enter power-down (ODR=000)
+         * before setting LOW_NOISE_EN, then enable ODR=25 Hz + ODR/20 LPF + BDU=1 -> 0.65 Pa RMS. */
+        const uint8_t cfg_if[2] = { LPS22HH_REG_IF_CTRL,   LPS22HH_IF_CTRL_I3C_DIS };
+        const uint8_t cfg_pd[2] = { LPS22HH_REG_CTRL_REG1, LPS22HH_CTRL1_POWERDOWN };
+        const uint8_t cfg2[2]   = { LPS22HH_REG_CTRL_REG2, LPS22HH_CTRL2_IFINC_LN };
+        const uint8_t cfg1[2]   = { LPS22HH_REG_CTRL_REG1, LPS22HH_CTRL1_25HZ_LPF_BDU };
+        if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_LPS22HH_ADDR7, cfg_if, 2u, NULL, 0u) != 0 ||
+            hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_LPS22HH_ADDR7, cfg_pd, 2u, NULL, 0u) != 0 ||
+            hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_LPS22HH_ADDR7, cfg2,   2u, NULL, 0u) != 0 ||
+            hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM0_SENS, HKS_LPS22HH_ADDR7, cfg1,   2u, NULL, 0u) != 0) {
             return -1;
         }
         g_baro_init_done = true;
@@ -520,12 +555,12 @@ static int pmic_write_reg(uint8_t base, uint8_t off, uint8_t val) {
                                   buf, sizeof(buf), NULL, 0u);
 }
 
-static void pmic_set_buck2(bool enable) {
+static void pmic_set_buck2_locked(bool enable) {
     if (enable) {
         if (!g_buck2_enabled) {
             if (pmic_write_reg(NPM1300_BUCK_BASE, NPM1300_BUCK2_ENASET, 0x01u) == 0) {
                 g_buck2_enabled = true;
-                k_usleep(1000); /* Allow ~1 ms BUCK2 3.0 V soft-start before driving LEDs */
+                k_usleep(1500); /* >= 1.2 ms t_STRT (U2_nPM1300-QEAA.pdf p. 49 Table 22) */
             }
         }
     } else {
@@ -537,7 +572,7 @@ static void pmic_set_buck2(bool enable) {
     }
 }
 
-int hks_hal_pmic_set_vbus_ilim_ma(uint16_t ma) {
+static int pmic_set_vbus_ilim_ma_locked(uint16_t ma) {
     /* Per U2_nPM1300-QEAA.pdf Table 6.1.8.2 (p. 24):
      * 0x01 = 100 mA, 0x02 = 200 mA, ..., 0x05 = 500 mA, ..., 0x0F = 1500 mA (0x00 = 500MA0). */
     uint8_t code;
@@ -554,8 +589,31 @@ int hks_hal_pmic_set_vbus_ilim_ma(uint16_t ma) {
     return pmic_write_reg(NPM1300_VBUSIN_BASE, NPM1300_VBUSIN_TASK_ILIM, 0x01u);
 }
 
+int hks_hal_pmic_set_vbus_ilim_ma(uint16_t ma) {
+    (void)k_mutex_lock(&g_pmic_i2c_mutex, K_FOREVER);
+    int rc = pmic_set_vbus_ilim_ma_locked(ma);
+    (void)k_mutex_unlock(&g_pmic_i2c_mutex);
+    return rc;
+}
+
 int hks_hal_pmic_enter_ship_mode(void) {
-    return pmic_write_reg(NPM1300_SHIP_BASE, NPM1300_SHIP_TASK_ENTER, 0x01u);
+    /* Per U2_nPM1300-QEAA.pdf pp. 117-120:
+     * 1) VBUS must be absent/disconnected before entering Ship Mode.
+     * 2) SHPHLDCONFIG (0x0B04) + TASKSHPHLDCFGSTROBE (0x0B01) must be strobed first.
+     * 3) Trigger TASKENTERSHIPMODE (0x0B02 = 0x01). */
+    (void)k_mutex_lock(&g_pmic_i2c_mutex, K_FOREVER);
+    const uint8_t vbus_reg[2] = { NPM1300_VBUSIN_BASE, NPM1300_VBUSIN_STATUS };
+    uint8_t vbus_st = 0u;
+    int rc = -1;
+    if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7,
+                               vbus_reg, sizeof(vbus_reg), &vbus_st, 1u) == 0 &&
+        (vbus_st & 0x01u) == 0u &&
+        pmic_write_reg(NPM1300_SHIP_BASE, NPM1300_SHIP_SHPHLD_CFG,  0x03u) == 0 &&
+        pmic_write_reg(NPM1300_SHIP_BASE, NPM1300_SHIP_TASK_STROBE, 0x01u) == 0) {
+        rc = pmic_write_reg(NPM1300_SHIP_BASE, NPM1300_SHIP_TASK_ENTER, 0x01u);
+    }
+    (void)k_mutex_unlock(&g_pmic_i2c_mutex);
+    return rc;
 }
 
 static int16_t npm1300_ntc_raw_to_c_x100(uint16_t ntc_raw, bool *ntc_fault) {
@@ -565,8 +623,8 @@ static int16_t npm1300_ntc_raw_to_c_x100(uint16_t ntc_raw, bool *ntc_fault) {
         }
         return 2000;
     }
-    /* 10 kOhm B=3380 K NTC ratiometric against 10 kOhm pull-up (ADCNTCRSEL=0x01) */
-    const float ratio = (float)ntc_raw / (float)(1023u - ntc_raw);
+    /* 10 kOhm B=3380 K NTC ratiometric against 10 kOhm pull-up (U2_nPM1300-QEAA.pdf p. 100: 1024 - ADC) */
+    const float ratio = (float)ntc_raw / (float)(1024u - ntc_raw);
     const float inv_t = (1.0f / 298.15f) + (logf(ratio) / 3380.0f);
     if (inv_t <= 0.0f) {
         if (ntc_fault != NULL) {
@@ -588,6 +646,7 @@ static int16_t npm1300_ntc_raw_to_c_x100(uint16_t ntc_raw, bool *ntc_fault) {
 
 int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
     ensure_gpio_init();
+    (void)k_mutex_lock(&g_pmic_i2c_mutex, K_FOREVER);
     if (!g_pmic_init_done) {
         /* 1) Configure GPIO0 as active-HIGH push-pull GPOIRQ with pull-down disabled (0 uA leak) */
         if (pmic_write_reg(NPM1300_GPIO_BASE, NPM1300_GPIO_PDEN0, 0x00u) != 0 ||
@@ -595,34 +654,38 @@ int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
             if (info != NULL) {
                 info->pmic_status = (uint8_t)HKS_PMIC_I2C_ERR;
             }
+            (void)k_mutex_unlock(&g_pmic_i2c_mutex);
             return -1;
         }
-        /* 2) Configure LiPo charger while disabled per U2_nPM1300-QEAA.pdf pp. 28-29, 36-46:
-         *    - 10 kOhm NTC (ADCNTCRSEL 0x050A = 0x01)
-         *    - ICHG = 224 mA (closest <= 225 mA 0.5 C in 2 mA steps: MSB=56=0x38, LSB=0x00)
+        /* 2) Configure LiPo charger while disabled per U2_nPM1300-QEAA.pdf pp. 28-29, 36-46, 98, 105:
+         *    - 10 kOhm NTC (ADCNTCRSEL 0x050A = 0x01) + TASKAUTOTIMUPDATE (0x050C = 0x01)
+         *    - ICHG = 100 mA (0.5 C for 402025 200 mAh LiPo: MSB=25=0x19, LSB=0x00)
          *    - VTERM = 4.20 V (0x030C = 0x08), VTERMR = 4.10 V (0x030D = 0x06)
          *    - DISABLECHARGEWARM = 1 (0x033C = 0x01, 0-45 degC JEITA)
          *    - Enable charger (BCHGENABLESET 0x0304 = 0x01) */
-        if (pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_ENABLECLR, 0x01u) != 0 ||
-            pmic_write_reg(NPM1300_ADC_BASE,      NPM1300_ADC_NTCRSEL,    0x01u) != 0 ||
-            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_ISETMSB,   0x38u) != 0 ||
-            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_ISETLSB,   0x00u) != 0 ||
-            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_VTERM,     0x08u) != 0 ||
-            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_VTERMR,    0x06u) != 0 ||
-            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_CONFIG,    0x01u) != 0 ||
-            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_ENABLESET, 0x01u) != 0) {
+        if (pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_ENABLECLR,  0x01u) != 0 ||
+            pmic_write_reg(NPM1300_ADC_BASE,      NPM1300_ADC_NTCRSEL,     0x01u) != 0 ||
+            pmic_write_reg(NPM1300_ADC_BASE,      NPM1300_ADC_TASK_AUTOTIM, 0x01u) != 0 ||
+            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_ISETMSB,    0x19u) != 0 ||
+            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_ISETLSB,    0x00u) != 0 ||
+            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_VTERM,      0x08u) != 0 ||
+            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_VTERMR,     0x06u) != 0 ||
+            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_CONFIG,     0x01u) != 0 ||
+            pmic_write_reg(NPM1300_BCHARGER_BASE, NPM1300_BCHG_ENABLESET,  0x01u) != 0) {
             if (info != NULL) {
                 info->pmic_status = (uint8_t)HKS_PMIC_I2C_ERR;
             }
+            (void)k_mutex_unlock(&g_pmic_i2c_mutex);
             return -1;
         }
         /* 3) Gate off BUCK2 (3.0 V LED-only rail) while both LD1 and LD2 are OFF */
         if ((g_led_mask & (uint8_t)(HKS_LED_GREEN | HKS_LED_AMBER | HKS_LED_RED)) == 0u) {
-            pmic_set_buck2(false);
+            pmic_set_buck2_locked(false);
         }
         g_pmic_init_done = true;
     }
     if (info == NULL) {
+        (void)k_mutex_unlock(&g_pmic_i2c_mutex);
         return -1;
     }
 
@@ -630,6 +693,7 @@ int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
     if (pmic_write_reg(NPM1300_ADC_BASE, NPM1300_ADC_TASK_VBAT, 0x01u) != 0 ||
         pmic_write_reg(NPM1300_ADC_BASE, NPM1300_ADC_TASK_NTC,  0x01u) != 0) {
         info->pmic_status = (uint8_t)HKS_PMIC_I2C_ERR;
+        (void)k_mutex_unlock(&g_pmic_i2c_mutex);
         return -1;
     }
     k_usleep(1000); /* Allow >=1 ms for nPM1300 ADC VBAT + NTC conversion */
@@ -640,16 +704,19 @@ int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
     if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7,
                                adc_reg, 2u, adc_rx, sizeof(adc_rx)) != 0) {
         info->pmic_status = (uint8_t)HKS_PMIC_I2C_ERR;
+        (void)k_mutex_unlock(&g_pmic_i2c_mutex);
         return -1;
     }
     uint16_t raw_v = (uint16_t)(((uint16_t)adc_rx[0] << 2) | (adc_rx[4] & 0x03u));
     uint16_t raw_ntc = (uint16_t)(((uint16_t)adc_rx[1] << 2) | ((adc_rx[4] >> 2) & 0x03u));
     uint16_t mv = (uint16_t)(((uint32_t)raw_v * 5000u) / 1023u);
 
-    /* Read VBUSINSTATUS (0x0207) and BCHGCHARGESTATUS (0x0334) */
+    /* Read VBUSINSTATUS (0x0207), NTCSTATUS (0x0332), and BCHGCHARGESTATUS (0x0334) */
     uint8_t vbus_reg[2] = { NPM1300_VBUSIN_BASE, NPM1300_VBUSIN_STATUS };
+    uint8_t ntc_reg[2]  = { NPM1300_BCHARGER_BASE, NPM1300_BCHG_NTCSTATUS };
     uint8_t chg_reg[2]  = { NPM1300_BCHARGER_BASE, NPM1300_BCHG_CHGSTATUS };
     uint8_t vbus_st = 0u;
+    uint8_t ntc_st = 0u;
     uint8_t chg_st = 0u;
     uint8_t status = 0u;
     bool vbus_present = false;
@@ -665,11 +732,14 @@ int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
         status |= (uint8_t)HKS_PMIC_I2C_ERR;
     }
 
-    /* Apply 500 mA VBUS input current limit on VBUS attach rising edge */
-    if (vbus_present && !g_vbus_was_present) {
-        (void)hks_hal_pmic_set_vbus_ilim_ma(500u);
+    if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7,
+                               ntc_reg, 2u, &ntc_st, 1u) == 0) {
+        if ((ntc_st & 0x09u) != 0u) { /* NTCCOLD (bit0) or NTCHOT (bit3) hardware JEITA inhibit */
+            status |= (uint8_t)HKS_PMIC_THERM_WARN;
+        }
+    } else {
+        status |= (uint8_t)HKS_PMIC_I2C_ERR;
     }
-    g_vbus_was_present = vbus_present;
 
     if (hks_hal_i2c_write_read(HKS_I2C_BUS_TWIM2_PMIC, HKS_NPM1300_ADDR7,
                                chg_reg, 2u, &chg_st, 1u) == 0) {
@@ -687,10 +757,15 @@ int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
         status |= (uint8_t)HKS_PMIC_I2C_ERR;
     }
 
-    /* Report actual measured vbatt_mv without spoofing 3900 mV; gate FG_VALID on BATTERYDETECTED */
+    /* Per U2_nPM1300-QEAA.pdf §6.2.1-6.2.2 (pp. 27-28, 45), BATTERYDETECTED (bit0) only asserts
+     * after VBUS is attached and charger battery-detection runs. On battery-only operation
+     * (!vbus_present), a valid VBAT ADC reading (>= 2.50 V) proves the battery is present so
+     * FG_VALID, SOC, and LOW_BATT auto-stop remain active off-USB; on USB-only bench bring-up
+     * without a cell (vbus_present && BATTERYDETECTED==0), FG_VALID remains cleanly cleared. */
     info->vbatt_mv = mv;
-    bool batt_detected = chg_ok && ((chg_st & 0x01u) != 0u);
-    if (batt_detected) {
+    bool batt_present = vbus_present ? (chg_ok && ((chg_st & 0x01u) != 0u))
+                                     : (mv >= 2500u && mv <= 4500u);
+    if (batt_present) {
         status |= (uint8_t)HKS_PMIC_FG_VALID;
         info->soc_pct_x10 = (info->vbatt_mv >= 4150u) ? 1000u :
                             (info->vbatt_mv <= 3300u) ? 0u :
@@ -699,7 +774,6 @@ int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
             status |= (uint8_t)HKS_PMIC_LOW_BATT;
         }
     } else {
-        /* Battery absent (e.g., USB-only bench bring-up): HKS_PMIC_FG_VALID stays cleared */
         info->soc_pct_x10 = 0u;
     }
 
@@ -712,6 +786,7 @@ int hks_hal_pmic_read(hks_hal_pmic_info_t *info) {
     }
 
     info->pmic_status = status;
+    (void)k_mutex_unlock(&g_pmic_i2c_mutex);
     return 0;
 }
 
@@ -893,12 +968,22 @@ size_t hks_hal_usb_cdc_write(const uint8_t *buf, size_t len) {
     if (!device_is_ready(g_cdc_dev) || buf == NULL || len == 0u) {
         return 0u;
     }
+    const int64_t t_start_ms = k_uptime_get();
+    int64_t t_progress_ms = t_start_ms;
     size_t sent = 0u;
     while (sent < len) {
+        if (!hks_hal_usb_vbus_connected()) {
+            break;
+        }
         int wr = uart_fifo_fill(g_cdc_dev, buf + sent, (int)(len - sent));
         if (wr > 0) {
             sent += (size_t)wr;
+            t_progress_ms = k_uptime_get();
         } else {
+            const int64_t now_ms = k_uptime_get();
+            if ((now_ms - t_progress_ms) >= 50 || (now_ms - t_start_ms) >= 250) {
+                break; /* Bounded non-deadlocking abort on stalled host or USB unplug */
+            }
             k_usleep(100);
         }
     }
@@ -923,7 +1008,6 @@ bool hks_hal_button_pressed(void) {
 
 void hks_hal_led_set(uint8_t color_mask) {
     ensure_gpio_init();
-    g_led_mask = color_mask;
     if (!device_is_ready(g_gpio1)) {
         return;
     }
@@ -933,15 +1017,18 @@ void hks_hal_led_set(uint8_t color_mask) {
                       ((color_mask & (uint8_t)HKS_LED_AMBER) != 0u);
     const bool any_on = g_on || r_on;
 
-    /* Gate BUCK2 (3.0 V LED-only rail) ON before lighting LEDs, OFF when both LD1 & LD2 are OFF */
+    /* Serialize BUCK2 (TWIM2) + LED state with PMIC mutex to prevent I2C2 race with BLE thread */
+    (void)k_mutex_lock(&g_pmic_i2c_mutex, K_FOREVER);
+    g_led_mask = color_mask;
     if (any_on) {
-        pmic_set_buck2(true);
+        pmic_set_buck2_locked(true);
     }
     (void)gpio_pin_set(g_gpio1, PIN_LED_GREEN, g_on ? 1 : 0);
     (void)gpio_pin_set(g_gpio1, PIN_LED_RED, r_on ? 1 : 0);
     if (!any_on) {
-        pmic_set_buck2(false);
+        pmic_set_buck2_locked(false);
     }
+    (void)k_mutex_unlock(&g_pmic_i2c_mutex);
 }
 
 #endif /* __ZEPHYR__ */

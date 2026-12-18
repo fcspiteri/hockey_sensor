@@ -386,7 +386,7 @@ nrfutil device program --firmware build/zephyr/merged_domains.hex \
               </p>
               <ul class="axis-list">
                 <li><strong><code>+X_S ↑ TOP</code></strong>: Along PCB toward top 2.4 GHz chip antenna <code>A1</code></li>
-                <li><strong><code>+Y_S → RIGHT</code></strong>: Rightward across PCB (toward <code>SW1</code> / <code>LD1</code> edge)</li>
+                <li><strong><code>+Y_S ← LEFT</code></strong>: Leftward across PCB (toward <code>J2</code> / <code>U5</code> edge; <code>SW1</code> / <code>LD1</code> sit on <code>-Y_S</code> right edge)</li>
                 <li><strong><code>+Z_S ⊙ OUT</code></strong>: Straight UP out of the top component face (<code>+X × +Y = +Z</code>)</li>
               </ul>
               <p class="muted">
@@ -394,27 +394,27 @@ nrfutil device program --firmware build/zephyr/merged_domains.hex \
               </p>
             </div>
 
-            <svg class="pcb-diagram" role="img" viewBox="0 0 220 260" aria-label="Rev 1.0 PCB Frame S coordinate axes: +X_S up toward antenna A1, +Y_S right toward SW1, +Z_S outward from top face">
+            <svg class="pcb-diagram" role="img" viewBox="0 0 220 260" aria-label="Rev 1.0 PCB Frame S coordinate axes: +X_S up toward antenna A1, +Y_S left away from SW1, +Z_S outward from top face">
               <title>Rev 1.0 PCB Frame S Coordinate Reference</title>
-              <rect x="42" y="28" width="118" height="196" rx="14" class="svg-pcb"/>
-              <rect x="112" y="36" width="38" height="18" rx="3" class="svg-ant"/>
-              <text x="131" y="49" text-anchor="middle" class="svg-label-sm">A1 RF</text>
-              <rect x="82" y="206" width="38" height="18" rx="3" class="svg-usb"/>
-              <text x="101" y="218" text-anchor="middle" class="svg-label-sm">USB-C</text>
-              <circle cx="148" cy="148" r="7" class="svg-sw"/>
-              <text x="135" y="168" text-anchor="middle" class="svg-label-sm">SW1</text>
+              <rect x="52" y="28" width="118" height="196" rx="14" class="svg-pcb"/>
+              <rect x="122" y="36" width="38" height="18" rx="3" class="svg-ant"/>
+              <text x="141" y="49" text-anchor="middle" class="svg-label-sm">A1 RF</text>
+              <rect x="92" y="206" width="38" height="18" rx="3" class="svg-usb"/>
+              <text x="111" y="218" text-anchor="middle" class="svg-label-sm">USB-C</text>
+              <circle cx="158" cy="148" r="7" class="svg-sw"/>
+              <text x="145" y="168" text-anchor="middle" class="svg-label-sm">SW1</text>
               <!-- +X_S up -->
-              <line x1="101" y1="126" x2="101" y2="68" class="svg-ax-x"/>
-              <polygon points="101,62 96,72 106,72" class="svg-ax-x-fill"/>
-              <text x="101" y="57" text-anchor="middle" class="svg-ax-x-txt">+X_S ↑</text>
-              <!-- +Y_S right -->
-              <line x1="101" y1="126" x2="156" y2="126" class="svg-ax-y"/>
-              <polygon points="162,126 152,121 152,131" class="svg-ax-y-fill"/>
-              <text x="188" y="130" text-anchor="middle" class="svg-ax-y-txt">+Y_S →</text>
+              <line x1="111" y1="126" x2="111" y2="68" class="svg-ax-x"/>
+              <polygon points="111,62 106,72 116,72" class="svg-ax-x-fill"/>
+              <text x="111" y="57" text-anchor="middle" class="svg-ax-x-txt">+X_S ↑</text>
+              <!-- +Y_S left (right-handed: +X up x +Y left = +Z out) -->
+              <line x1="111" y1="126" x2="56" y2="126" class="svg-ax-y"/>
+              <polygon points="50,126 60,121 60,131" class="svg-ax-y-fill"/>
+              <text x="24" y="130" text-anchor="middle" class="svg-ax-y-txt">+Y_S ←</text>
               <!-- +Z_S out -->
-              <circle cx="101" cy="126" r="9" class="svg-ax-z"/>
-              <circle cx="101" cy="126" r="3" class="svg-ax-z-dot"/>
-              <text x="72" y="148" text-anchor="middle" class="svg-ax-z-txt">+Z_S ⊙ OUT</text>
+              <circle cx="111" cy="126" r="9" class="svg-ax-z"/>
+              <circle cx="111" cy="126" r="3" class="svg-ax-z-dot"/>
+              <text x="142" y="148" text-anchor="middle" class="svg-ax-z-txt">+Z_S ⊙ OUT</text>
             </svg>
           </div>
         </section>

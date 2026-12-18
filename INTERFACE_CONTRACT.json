@@ -109,7 +109,7 @@
       "wire_type": "uint32 (1/64 Pa/LSB)",
       "analytics_type": "float64",
       "operating_range": [30000.0, 125000.0],
-      "tolerance": "0.015625 Pa/LSB (+/- 3.0 Pa relative, < 0.1 Pa RMS noise)"
+      "tolerance": "0.015625 Pa/LSB (+/- 3.0 Pa relative, 0.65 Pa RMS low-noise ODR/20)"
     },
     "temperature": {
       "unit": "degC",
@@ -157,7 +157,7 @@
       "length_mm": 52.0,
       "width_mm": 36.0,
       "thickness_mm": 11.6,
-      "mass_g": 24.0,
+      "mass_g": 19.0,
       "ip_rating": "IP67"
     },
     "mcu": {
@@ -173,10 +173,10 @@
       "jeita_ntc": true
     },
     "battery": {
-      "form_factor": "502535",
+      "form_factor": "402025",
       "chemistry": "LiPo",
       "nominal_v": 3.7,
-      "capacity_mah": 450.0
+      "capacity_mah": 200.0
     },
     "flash": {
       "part_number": "W25N01GWZEIG",
@@ -291,7 +291,7 @@
         "schema_ref": "#/schemas/calibration_block",
         "payload_bytes": 288,
         "struct_format": "<HHQ9f9f3f9f3f9f9f3f3f9fffI",
-        "description": "288 B payload (312 B frame): ICM & ADXL372 R_BS matrices, misalign/scale matrices, biases, mag hard/soft-iron, baseline norm/dip, CRC32"
+        "description": "288 B payload (312 B frame): Primary IMU (LSM6DSOXTR) & optional High-g (ADXL372) R_BS matrices, misalign/scale matrices, biases, mag hard/soft-iron, baseline norm/dip, CRC32"
       },
       "SESSION_FOOTER": {
         "msg_type_hex": "0x07",
@@ -1365,7 +1365,7 @@
       "session_id": 1001,
       "start_utc_ms": 1763852500000,
       "device_id": 102030405060708,
-      "imu_odr_hz": 200,
+      "imu_odr_hz": 208,
       "high_g_odr_hz": 3200,
       "mag_odr_hz": 50,
       "baro_odr_hz": 25,
@@ -1386,7 +1386,7 @@
       "seq": 1,
       "timestamp_us": 7200000000,
       "sample_count": 2,
-      "odr_hz": 200,
+      "odr_hz": 208,
       "temp_c_x100": 2150,
       "samples": [
         { "ax_i16": 2048, "ay_i16": 12, "az_i16": -4, "gx_i16": 15, "gy_i16": -8, "gz_i16": 42 },

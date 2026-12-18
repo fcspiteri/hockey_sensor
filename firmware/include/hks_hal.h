@@ -51,7 +51,48 @@ int hks_hal_i2c_write_read(hks_hal_i2c_bus_t bus, uint8_t addr7,
                            const uint8_t *tx, size_t tx_len,
                            uint8_t *rx, size_t rx_len);
 
-/* Sensor & PMIC typed read primitives (return 0 on success, <0 on error) */
+/* Sensor & PMIC typed read primitives (return 0 on success, <0 on error).
+ * All IMU and magnetometer readings are returned in canonical right-handed PCB Frame S:
+ *   +X_S = UP on F.Cu (-Y_kicad) = Player Superior (+Z_B)
+ *   +Y_S = LEFT on F.Cu (-X_kicad) = Player Right (-Y_B)
+ *   +Z_S = OUT of F.Cu (+Z_out) = Player Forward (+X_B)
+ *   det(R_BS) = +1, det(R_{S<-U3}) = +1, det(R_{S<-U5}) = +1. */
+
+static inline int16_t hks_neg_i16_sat(int16_t v) {
+    return (v == INT16_MIN) ? INT16_MAX : (int16_t)(-v);
+}
+
+static inline int32_t hks_neg_i32_mag_clamp(int32_t v) {
+    int32_t neg = -v;
+    if (neg > HKS_MAG_RAW_MAX) {
+        return HKS_MAG_RAW_MAX;
+    }
+    if (neg < HKS_MAG_RAW_MIN) {
+        return HKS_MAG_RAW_MIN;
+    }
+    return neg;
+}
+
+/* U3 (LSM6DSOXTR) placed at KiCad rot=0 deg (Pin 1 top-left, U3_LSM6DSOXTR.pdf p. 7 Fig. 4):
+ *   +X_U3 = +X_kicad = -Y_S,  +Y_U3 = -Y_kicad = +X_S,  +Z_U3 = +Z_out = +Z_S
+ * Proper SO(3) rotation (det = +1): sx = +raw_y, sy = -raw_x, sz = +raw_z. */
+static inline void hks_remap_lsm6dsox_to_frame_s(int16_t raw_x, int16_t raw_y, int16_t raw_z,
+                                                 int16_t *sx, int16_t *sy, int16_t *sz) {
+    if (sx != NULL) *sx = raw_y;
+    if (sy != NULL) *sy = hks_neg_i16_sat(raw_x);
+    if (sz != NULL) *sz = raw_z;
+}
+
+/* U5 (MMC5603NJ) placed at KiCad rot=0 deg (A1 top-left, U5_MMC5603NJ.pdf pp. 4, 17, 18):
+ *   +X_U5 = -X_kicad = +Y_S,  +Y_U5 = +Y_kicad = -X_S,  +Z_U5 = +Z_out = +Z_S
+ * Proper SO(3) rotation (det = +1): sx = -raw_y, sy = +raw_x, sz = +raw_z. */
+static inline void hks_remap_mmc5603_to_frame_s(int32_t raw_x, int32_t raw_y, int32_t raw_z,
+                                                int32_t *sx, int32_t *sy, int32_t *sz) {
+    if (sx != NULL) *sx = hks_neg_i32_mag_clamp(raw_y);
+    if (sy != NULL) *sy = raw_x;
+    if (sz != NULL) *sz = raw_z;
+}
+
 int  hks_hal_imu_read_fifo(hks_imu_sample_t *out, size_t max_samples,
                            size_t *out_count, int16_t *temp_c_x100);
 /* Returns true if U4 (ADXL372) is populated and responds on SPIM1; false when U4 is DNP */

@@ -66,9 +66,9 @@ def generate_plots(out_dirs: list[Path]) -> dict[str, float]:
     axes[0].plot(t_imu, a_imu[:, 0], label="ax (Sensor X)", alpha=0.85, lw=0.8)
     axes[0].plot(t_imu, a_imu[:, 1], label="ay (Sensor Y)", alpha=0.85, lw=0.8)
     axes[0].plot(t_imu, a_imu[:, 2], label="az (Sensor Z)", alpha=0.85, lw=0.8)
-    axes[0].axhline(16.0, color="r", ls="--", lw=0.9, label="±16 g ICM-42688-P Saturation Limit")
+    axes[0].axhline(16.0, color="r", ls="--", lw=0.9, label="±16 g LSM6DSOXTR Saturation Limit")
     axes[0].axhline(-16.0, color="r", ls="--", lw=0.9)
-    axes[0].set_ylabel("Primary Accel [g]\n(ICM-42688-P @ 200 Hz)")
+    axes[0].set_ylabel("Primary Accel [g]\n(LSM6DSOXTR @ 208 Hz)")
     axes[0].legend(loc="upper right", ncol=4, fontsize=8)
 
     if len(t_hg) > 0:
@@ -79,7 +79,7 @@ def generate_plots(out_dirs: list[Path]) -> dict[str, float]:
             color="#888888",
             alpha=0.55,
             lw=0.8,
-            label="ICM-42688-P ||a|| (clipped @ 16 g)",
+            label="LSM6DSOXTR ||a|| (clipped @ 16 g)",
         )
         axes[1].scatter(
             t_hg,
@@ -103,13 +103,13 @@ def generate_plots(out_dirs: list[Path]) -> dict[str, float]:
     axes[2].plot(t_imu, g_imu[:, 0], label="gx [deg/s]", alpha=0.85, lw=0.8)
     axes[2].plot(t_imu, g_imu[:, 1], label="gy [deg/s]", alpha=0.85, lw=0.8)
     axes[2].plot(t_imu, g_imu[:, 2], label="gz [deg/s]", alpha=0.85, lw=0.8)
-    axes[2].set_ylabel("Angular Rate [deg/s]\n(ICM-42688-P @ 200 Hz)")
+    axes[2].set_ylabel("Angular Rate [deg/s]\n(LSM6DSOXTR @ 208 Hz)")
     axes[2].legend(loc="upper right", ncol=3, fontsize=8)
 
     ax3 = axes[3]
     ax3_r = ax3.twinx()
-    l1 = ax3.plot(t_aux, p_aux - 101325.0, color="#2ca02c", lw=1.3, label="Baro ΔP (BMP581 - 101325 Pa)")
-    l2 = ax3_r.plot(t_aux, m_norm, color="#9467bd", lw=1.0, alpha=0.85, label="Mag ||B|| [µT] (MMC5983MA)")
+    l1 = ax3.plot(t_aux, p_aux - 101325.0, color="#2ca02c", lw=1.3, label="Baro ΔP (LPS22HHTR - 101325 Pa)")
+    l2 = ax3_r.plot(t_aux, m_norm, color="#9467bd", lw=1.0, alpha=0.85, label="Mag ||B|| [µT] (MMC5603NJ)")
     extra_handles = []
     if np.any(mag_anom):
         l3 = ax3_r.scatter(

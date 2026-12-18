@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/frankspiteri/Documents/hockey_sensor/hardware/kicad/hockey_sensor.kicad_sch")
-		(date "2026-12-14T21:22:31")
+		(date "2026-12-18T11:11:55")
 		(tool "Eeschema 10.0.8")
 		(textvar
 			(name "BOARD_DIMS") "38.0 x 28.0 x 0.80 mm (4-Layer FR4 ENIG)")
@@ -120,11 +120,11 @@
 		)
 		(comp
 			(ref "BT1")
-			(value "450mAh LiPo (DNP)")
+			(value "200mAh LiPo (DNP)")
 			(footprint "HKS:Battery_Pads_3Pin_VBAT_NTC_GND")
 			(fields
 				(field
-					(name "MPN") "502535-450mAh-LiPo")
+					(name "MPN") "402025-200mAh-LiPo")
 				(field
 					(name "Manufacturer") "Generic-LiPo")
 				(field
@@ -143,7 +143,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "502535-450mAh-LiPo")
+				(value "402025-200mAh-LiPo")
 			)
 			(property
 				(name "Manufacturer")
@@ -1115,11 +1115,11 @@
 		)
 		(comp
 			(ref "C20")
-			(value "10uF 10V")
+			(value "10uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "CL10A106KP8NNNC")
+					(name "MPN") "CL10A106MA8NRNC")
 				(field
 					(name "Manufacturer") "Samsung")
 				(field
@@ -1138,7 +1138,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "CL10A106KP8NNNC")
+				(value "CL10A106MA8NRNC")
 			)
 			(property
 				(name "Manufacturer")
@@ -1173,11 +1173,11 @@
 		)
 		(comp
 			(ref "C21")
-			(value "10uF 10V")
+			(value "10uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "CL10A106KP8NNNC")
+					(name "MPN") "CL10A106MA8NRNC")
 				(field
 					(name "Manufacturer") "Samsung")
 				(field
@@ -1196,7 +1196,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "CL10A106KP8NNNC")
+				(value "CL10A106MA8NRNC")
 			)
 			(property
 				(name "Manufacturer")
@@ -1521,15 +1521,15 @@
 		)
 		(comp
 			(ref "C27")
-			(value "1.2pF")
-			(footprint "HKS:C_0402_1005Metric")
+			(value "1.2pF (DNI)")
+			(footprint "HKS:C_0402_1005Metric_NoPaste")
 			(fields
 				(field
 					(name "MPN") "TCC0402COG1R2C500AT")
 				(field
 					(name "Manufacturer") "CCTC")
 				(field
-					(name "Footprint") "HKS:C_0402_1005Metric")
+					(name "Footprint") "HKS:C_0402_1005Metric_NoPaste")
 				(field
 					(name "Datasheet")
 				)
@@ -1539,7 +1539,7 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "C_H")
+				(part "C_SHUNT")
 				(description "")
 			)
 			(property
@@ -1558,6 +1558,12 @@
 				(name "Sheetfile")
 				(value "hockey_sensor.kicad_sch")
 			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "dnp")
+			)
 			(sheetpath
 				(names "/")
 				(tstamps "/")
@@ -1568,10 +1574,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -1579,15 +1585,15 @@
 		)
 		(comp
 			(ref "C28")
-			(value "0.8pF (DNI)")
-			(footprint "HKS:C_0402_1005Metric_NoPaste")
+			(value "0.8pF")
+			(footprint "HKS:C_0402_1005Metric")
 			(fields
 				(field
 					(name "MPN") "GRM1555C1HR80WA01D")
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "Footprint") "HKS:C_0402_1005Metric_NoPaste")
+					(name "Footprint") "HKS:C_0402_1005Metric")
 				(field
 					(name "Datasheet")
 				)
@@ -1616,12 +1622,6 @@
 				(name "Sheetfile")
 				(value "hockey_sensor.kicad_sch")
 			)
-			(property
-				(name "exclude_from_bom")
-			)
-			(property
-				(name "dnp")
-			)
 			(sheetpath
 				(names "/")
 				(tstamps "/")
@@ -1643,11 +1643,11 @@
 		)
 		(comp
 			(ref "C29")
-			(value "10uF 10V")
+			(value "10uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "CL10A106KP8NNNC")
+					(name "MPN") "CL10A106MA8NRNC")
 				(field
 					(name "Manufacturer") "Samsung")
 				(field
@@ -1666,7 +1666,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "CL10A106KP8NNNC")
+				(value "CL10A106MA8NRNC")
 			)
 			(property
 				(name "Manufacturer")
@@ -1991,11 +1991,11 @@
 		)
 		(comp
 			(ref "C35")
-			(value "10uF 10V")
+			(value "10uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "CL10A106KP8NNNC")
+					(name "MPN") "CL10A106MA8NRNC")
 				(field
 					(name "Manufacturer") "Samsung")
 				(field
@@ -2014,7 +2014,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "CL10A106KP8NNNC")
+				(value "CL10A106MA8NRNC")
 			)
 			(property
 				(name "Manufacturer")
@@ -2049,11 +2049,11 @@
 		)
 		(comp
 			(ref "C36")
-			(value "10uF 10V")
+			(value "10uF 25V")
 			(footprint "HKS:C_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "CL10A106KP8NNNC")
+					(name "MPN") "CL10A106MA8NRNC")
 				(field
 					(name "Manufacturer") "Samsung")
 				(field
@@ -2072,7 +2072,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "CL10A106KP8NNNC")
+				(value "CL10A106MA8NRNC")
 			)
 			(property
 				(name "Manufacturer")
@@ -2702,9 +2702,9 @@
 			(footprint "HKS:L_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "MPH160809S100MT")
+					(name "MPN") "LQM18DN100M70L")
 				(field
-					(name "Manufacturer") "Sunlord")
+					(name "Manufacturer") "Murata Electronics")
 				(field
 					(name "Footprint") "HKS:L_0603_1608Metric")
 				(field
@@ -2721,11 +2721,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "MPH160809S100MT")
+				(value "LQM18DN100M70L")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Sunlord")
+				(value "Murata Electronics")
 			)
 			(property
 				(name "Sheetname")
@@ -2760,9 +2760,9 @@
 			(footprint "HKS:L_0603_1608Metric")
 			(fields
 				(field
-					(name "MPN") "MPH160809S100MT")
+					(name "MPN") "LQM18DN100M70L")
 				(field
-					(name "Manufacturer") "Sunlord")
+					(name "Manufacturer") "Murata Electronics")
 				(field
 					(name "Footprint") "HKS:L_0603_1608Metric")
 				(field
@@ -2779,11 +2779,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "MPH160809S100MT")
+				(value "LQM18DN100M70L")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Sunlord")
+				(value "Murata Electronics")
 			)
 			(property
 				(name "Sheetname")
@@ -2814,11 +2814,11 @@
 		)
 		(comp
 			(ref "L5")
-			(value "2.7nH")
+			(value "2.2nH")
 			(footprint "HKS:L_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "LQG15HN2N7S02D")
+					(name "MPN") "LQG15HS2N2S02D")
 				(field
 					(name "Manufacturer") "Murata")
 				(field
@@ -2832,12 +2832,12 @@
 			)
 			(libsource
 				(lib "HKS")
-				(part "L_V")
+				(part "L")
 				(description "")
 			)
 			(property
 				(name "MPN")
-				(value "LQG15HN2N7S02D")
+				(value "LQG15HS2N2S02D")
 			)
 			(property
 				(name "Manufacturer")
@@ -2872,11 +2872,11 @@
 		)
 		(comp
 			(ref "L6")
-			(value "3.3nH")
+			(value "6.8nH")
 			(footprint "HKS:L_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "LQG15HS3N3S02D")
+					(name "MPN") "LQG15HS6N8J02D")
 				(field
 					(name "Manufacturer") "Murata")
 				(field
@@ -2895,7 +2895,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "LQG15HS3N3S02D")
+				(value "LQG15HS6N8J02D")
 			)
 			(property
 				(name "Manufacturer")
@@ -3581,11 +3581,11 @@
 		)
 		(comp
 			(ref "R5")
-			(value "4.7k")
+			(value "2.2k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "0402WGF4701TCE")
+					(name "MPN") "0402WGF2201TCE")
 				(field
 					(name "Manufacturer") "UNI-ROYAL")
 				(field
@@ -3604,7 +3604,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "0402WGF4701TCE")
+				(value "0402WGF2201TCE")
 			)
 			(property
 				(name "Manufacturer")
@@ -3639,11 +3639,11 @@
 		)
 		(comp
 			(ref "R6")
-			(value "4.7k")
+			(value "2.2k")
 			(footprint "HKS:R_0402_1005Metric")
 			(fields
 				(field
-					(name "MPN") "0402WGF4701TCE")
+					(name "MPN") "0402WGF2201TCE")
 				(field
 					(name "Manufacturer") "UNI-ROYAL")
 				(field
@@ -3662,7 +3662,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "0402WGF4701TCE")
+				(value "0402WGF2201TCE")
 			)
 			(property
 				(name "Manufacturer")
@@ -5416,7 +5416,7 @@
 				(field
 					(name "Reference") "BT")
 				(field
-					(name "Value") "450mAh LiPo")
+					(name "Value") "200mAh LiPo (DNP)")
 				(field
 					(name "Footprint")
 				)
@@ -5912,37 +5912,6 @@
 					(num "14")
 					(name "SDA/SDI")
 					(type "bidirectional")
-				)
-			)
-		)
-		(libpart
-			(lib "HKS")
-			(part "L_V")
-			(fields
-				(field
-					(name "Reference") "L")
-				(field
-					(name "Value") "L")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
 				)
 			)
 		)
@@ -7467,6 +7436,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C27")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "C28")
 				(pin "1")
 				(pintype "passive")
@@ -7605,11 +7579,6 @@
 				(pin "9")
 				(pinfunction "GND_9")
 				(pintype "bidirectional")
-			)
-			(node
-				(ref "L5")
-				(pin "2")
-				(pintype "passive")
 			)
 			(node
 				(ref "Q1")
@@ -7756,6 +7725,18 @@
 			)
 			(node
 				(ref "U2")
+				(pin "A4")
+				(pinfunction "LSOUT1_A4")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U2")
+				(pin "A5")
+				(pinfunction "LSOUT2_A5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U2")
 				(pin "A6")
 				(pinfunction "AVSS_A6")
 				(pintype "bidirectional")
@@ -7764,6 +7745,18 @@
 				(ref "U2")
 				(pin "A7")
 				(pinfunction "PVSS1_A7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U2")
+				(pin "B4")
+				(pinfunction "LSIN1_B4")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U2")
+				(pin "B5")
+				(pinfunction "LSIN2_B5")
 				(pintype "bidirectional")
 			)
 			(node
@@ -8420,13 +8413,13 @@
 			(name "/RF_ANT_OUT")
 			(class "Default")
 			(node
-				(ref "C27")
-				(pin "1")
+				(ref "C28")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
-				(ref "C28")
-				(pin "2")
+				(ref "L5")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -8447,7 +8440,7 @@
 			)
 			(node
 				(ref "L5")
-				(pin "1")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -9632,50 +9625,6 @@
 		)
 		(net
 			(code "100")
-			(name "unconnected-(U2-LSIN1-PadB4)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "B4")
-				(pinfunction "LSIN1_B4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "101")
-			(name "unconnected-(U2-LSIN2-PadB5)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "B5")
-				(pinfunction "LSIN2_B5")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "102")
-			(name "unconnected-(U2-LSOUT1-PadA4)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "A4")
-				(pinfunction "LSOUT1_A4")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "103")
-			(name "unconnected-(U2-LSOUT2-PadA5)")
-			(class "Default")
-			(node
-				(ref "U2")
-				(pin "A5")
-				(pinfunction "LSOUT2_A5")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "104")
 			(name "unconnected-(U3-OCS_Aux-Pad10)")
 			(class "Default")
 			(node
@@ -9686,7 +9635,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "101")
 			(name "unconnected-(U3-SDO_Aux-Pad11)")
 			(class "Default")
 			(node

@@ -1265,10 +1265,87 @@ static void test_pmic_vbus_ilim_ship_mode_and_buck2_led_gating(void) {
     ASSERT_TRUE(!hks_hal_mock_get_buck2_enabled());
     ASSERT_EQ_U32(hks_hal_mock_get_led_mask(), HKS_LED_OFF);
 
-    /* Ship Mode entry hook */
+    /* Battery-only (!VBUS) read must report FG_VALID and valid voltage/SoC even when charger
+     * BCHGCHARGESTATUS.BATTERYDETECTED is clear (nPM1300 PS s. 6.2.10); VBUS attach sets VBUS_PRESENT. */
+    hks_hal_pmic_info_t pmic_info;
+    memset(&pmic_info, 0, sizeof(pmic_info));
+    hks_hal_mock_set_vbus(false);
+    ASSERT_TRUE(hks_hal_pmic_read(&pmic_info) == 0);
+    ASSERT_TRUE((pmic_info.pmic_status & HKS_PMIC_VBUS_PRESENT) == 0u);
+    ASSERT_TRUE((pmic_info.pmic_status & HKS_PMIC_FG_VALID) != 0u);
+    ASSERT_TRUE(pmic_info.vbatt_mv >= 3000u && pmic_info.vbatt_mv <= 4250u);
+    ASSERT_TRUE(pmic_info.soc_pct_x10 > 0u && pmic_info.soc_pct_x10 <= 1000u);
+
+    /* Ship Mode entry refuses while USB VBUS is attached (nPM1300 datasheet p. 117) */
+    hks_hal_mock_set_vbus(true);
+    ASSERT_TRUE(hks_hal_pmic_read(&pmic_info) == 0);
+    ASSERT_TRUE((pmic_info.pmic_status & HKS_PMIC_VBUS_PRESENT) != 0u);
+    ASSERT_TRUE(hks_hal_pmic_enter_ship_mode() != 0);
+    ASSERT_TRUE(!hks_hal_mock_ship_mode_entered());
+    hks_hal_mock_set_vbus(false);
+
+    /* Ship Mode entry hook succeeds once VBUS is disconnected */
     ASSERT_TRUE(!hks_hal_mock_ship_mode_entered());
     ASSERT_TRUE(hks_hal_pmic_enter_ship_mode() == 0);
     ASSERT_TRUE(hks_hal_mock_ship_mode_entered());
+}
+
+static void test_u3_u5_sensor_axis_remapping_to_frame_s(void) {
+    /* 1. U3 (LSM6DSOXTR, rot=0 deg, Pin 1 top-left): +X_U3=-Y_S, +Y_U3=+X_S, +Z_U3=+Z_S */
+    int16_t sx = 0, sy = 0, sz = 0;
+    hks_remap_lsm6dsox_to_frame_s(1000, 0, 0, &sx, &sy, &sz);
+    ASSERT_TRUE(sx == 0 && sy == -1000 && sz == 0);
+    hks_remap_lsm6dsox_to_frame_s(0, 2048, 0, &sx, &sy, &sz);
+    ASSERT_TRUE(sx == 2048 && sy == 0 && sz == 0);
+    hks_remap_lsm6dsox_to_frame_s(0, 0, 3000, &sx, &sy, &sz);
+    ASSERT_TRUE(sx == 0 && sy == 0 && sz == 3000);
+    /* INT16_MIN negation saturates cleanly to INT16_MAX without UB */
+    hks_remap_lsm6dsox_to_frame_s(INT16_MIN, 0, 0, &sx, &sy, &sz);
+    ASSERT_TRUE(sx == 0 && sy == INT16_MAX && sz == 0);
+
+    /* Verify proper SO(3) determinant = +1 for R_{S<-U3} via right-hand cross product:
+     * (+X_U3 -> [0,-1,0]) x (+Y_U3 -> [1,0,0]) == [0,0,+1] == (+Z_U3 -> [0,0,+1]) */
+    int16_t ux[3], uy[3], uz[3];
+    hks_remap_lsm6dsox_to_frame_s(1, 0, 0, &ux[0], &ux[1], &ux[2]);
+    hks_remap_lsm6dsox_to_frame_s(0, 1, 0, &uy[0], &uy[1], &uy[2]);
+    hks_remap_lsm6dsox_to_frame_s(0, 0, 1, &uz[0], &uz[1], &uz[2]);
+    ASSERT_TRUE((ux[1] * uy[2] - ux[2] * uy[1]) == uz[0]);
+    ASSERT_TRUE((ux[2] * uy[0] - ux[0] * uy[2]) == uz[1]);
+    ASSERT_TRUE((ux[0] * uy[1] - ux[1] * uy[0]) == uz[2]);
+
+    /* End-to-end gravity check: player standing upright -> gravity reaction along +Y_U3 (+2048) */
+    hks_imu_sample_t upright_s;
+    memset(&upright_s, 0, sizeof(upright_s));
+    hks_remap_lsm6dsox_to_frame_s(0, 2048, 0, &upright_s.ax, &upright_s.ay, &upright_s.az);
+    hks_attitude_t att;
+    hks_attitude_init(&att, NULL);
+    hks_attitude_step_out_t out;
+    hks_attitude_step(&att, &upright_s, NULL, 5000ULL, 0.005f, &out);
+    ASSERT_NEAR(att.f_b[0], 0.0f, 1e-4);
+    ASSERT_NEAR(att.f_b[1], 0.0f, 1e-4);
+    ASSERT_NEAR(att.f_b[2], HKS_GRAVITY_MPS2_F, 1e-3);
+    ASSERT_NEAR(att.a_lin_w[2], 0.0f, 1e-3);
+
+    /* 2. U5 (MMC5603NJ, rot=0 deg, A1 top-left): +X_U5=+Y_S, +Y_U5=-X_S, +Z_U5=+Z_S */
+    int32_t mx = 0, my = 0, mz = 0;
+    hks_remap_mmc5603_to_frame_s(10000, 0, 0, &mx, &my, &mz);
+    ASSERT_TRUE(mx == 0 && my == 10000 && mz == 0);
+    hks_remap_mmc5603_to_frame_s(0, 20000, 0, &mx, &my, &mz);
+    ASSERT_TRUE(mx == -20000 && my == 0 && mz == 0);
+    hks_remap_mmc5603_to_frame_s(0, 0, 30000, &mx, &my, &mz);
+    ASSERT_TRUE(mx == 0 && my == 0 && mz == 30000);
+    /* Negating HKS_MAG_RAW_MIN (-524288) clamps cleanly to HKS_MAG_RAW_MAX (+524287) */
+    hks_remap_mmc5603_to_frame_s(0, HKS_MAG_RAW_MIN, 0, &mx, &my, &mz);
+    ASSERT_TRUE(mx == HKS_MAG_RAW_MAX && my == 0 && mz == 0);
+
+    /* Verify proper SO(3) determinant = +1 for R_{S<-U5} */
+    int32_t bx[3], by[3], bz[3];
+    hks_remap_mmc5603_to_frame_s(1, 0, 0, &bx[0], &bx[1], &bx[2]);
+    hks_remap_mmc5603_to_frame_s(0, 1, 0, &by[0], &by[1], &by[2]);
+    hks_remap_mmc5603_to_frame_s(0, 0, 1, &bz[0], &bz[1], &bz[2]);
+    ASSERT_TRUE((bx[1] * by[2] - bx[2] * by[1]) == bz[0]);
+    ASSERT_TRUE((bx[2] * by[0] - bx[0] * by[2]) == bz[1]);
+    ASSERT_TRUE((bx[0] * by[1] - bx[1] * by[0]) == bz[2]);
 }
 
 static void test_nand_init_failure_and_read_error_propagation(void) {
@@ -1350,6 +1427,7 @@ int main(void) {
     RUN_TEST(test_attitude_and_contract_edge_cases);
     RUN_TEST(test_mmc5603nj_20bit_mag_range_and_roundtrip);
     RUN_TEST(test_pmic_vbus_ilim_ship_mode_and_buck2_led_gating);
+    RUN_TEST(test_u3_u5_sensor_axis_remapping_to_frame_s);
     RUN_TEST(test_nand_init_failure_and_read_error_propagation);
     printf("ALL %d M3 TESTS PASSED\n", g_tests_run);
     return 0;

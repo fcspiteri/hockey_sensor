@@ -24,13 +24,17 @@ LIB_TARGET   := $(BUILD_DIR)/libhks_fw.a
 CLI_TARGET   := $(BUILD_DIR)/hks_fw_sim_cli
 TEST_TARGET  := $(BUILD_DIR)/test_firmware
 STUB_OBJ     := $(BUILD_DIR)/hal_nrf5340_stub.o
+APP_MAIN_OBJ := $(BUILD_DIR)/app_main.o
 
 .PHONY: all cli test nrf5340-stub clean
 
-all: $(LIB_TARGET) $(CLI_TARGET) $(TEST_TARGET) nrf5340-stub
+all: $(LIB_TARGET) $(CLI_TARGET) $(TEST_TARGET) $(APP_MAIN_OBJ) nrf5340-stub
 
 $(BUILD_DIR):
 	@mkdir -p $(BUILD_DIR)
+
+$(APP_MAIN_OBJ): app/src/main.c | $(BUILD_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILD_DIR)/%.o: src/%.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@

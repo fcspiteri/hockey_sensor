@@ -21,10 +21,10 @@ The recommended bring-up setup replaces the ~\$1,070 J-Link BASE + Tag-Connect +
 | **Hookup Wire & Strain Relief** | **`30 AWG` Kynar wire-wrap wire** + **`10 mm` Kapton polyimide tape** | ~\$8–\$12 | [Adafruit `#4730`](https://www.adafruit.com/product/4730) · [DigiKey Jonard 30 AWG](https://www.digikey.com/en/products/result?keywords=Jonard+30+AWG+Kynar) · [Amazon Kapton Tape](https://www.amazon.com/s?k=kapton+polyimide+tape+10mm) | Low-mass pigtail wires soldered to `J2` pads; Kapton tape prevents pad lift |
 | **Digital Multimeter (DMM)** | Auto-ranging DMM with `Ω` + `±10 mV` DCV accuracy (**ANENG AN8008** or **UNI-T UT136B+ / UT33D+**) | ~\$20–\$30 | [Amazon ANENG AN8008](https://www.amazon.com/s?k=ANENG+AN8008+multimeter) · [Amazon UNI-T UT136B+](https://www.amazon.com/s?k=UNI-T+UT136B+multimeter) | Phase 1 short checks (`Ω`), Phase 2 rail checks (`1.80 V` / `3.00 V`), Phase 6 battery & NTC checks |
 | **Fine Needle-Tip DMM Probes** | Sharp needle-point test leads (`4 mm` shrouded banana plugs) | ~\$6–\$12 | [DigiKey Needle Probes](https://www.digikey.com/en/products/result?keywords=needle+probe+test+leads) · [Amazon Needle Test Leads](https://www.amazon.com/s?k=sharp+needle+tip+multimeter+test+leads) | Required to probe `0402`/`0603` capacitors (`C19`, `C20`, `C21`, `C31`) safely without shorting adjacent pads |
-| **USB-C Inline Power Meter** | **Adafruit `#6271`** Mini OLED USB-C Power Analyzer *(or generic `KWS-MX23`)* | ~\$14.95 | [Adafruit `#6271`](https://www.adafruit.com/product/6271) · [DigiKey `1528-6271-ND`](https://www.digikey.com/en/products/result?keywords=1528-6271-ND) | Monitors live USB draw in Phase 2 (`10–25 mA` blank) and Phase 6 (`230–260 mA` charging) |
+| **USB-C Inline Power Meter** | **Adafruit `#6271`** Mini OLED USB-C Power Analyzer *(or generic `KWS-MX23`)* | ~\$14.95 | [Adafruit `#6271`](https://www.adafruit.com/product/6271) · [DigiKey `1528-6271-ND`](https://www.digikey.com/en/products/result?keywords=1528-6271-ND) | Monitors live USB draw in Phase 2 (`10–25 mA` blank) and Phase 6 (`105–125 mA` charging) |
 | **Sacrificial USB 2.0 Hub** | Basic 4-port USB 2.0 hub (unpowered or cheap powered hub) | ~\$6–\$8 | [Amazon Basic USB 2.0 Hub](https://www.amazon.com/s?k=basic+USB+2.0+4-port+hub) | Protects your host computer's USB-C port during first power-on smoke testing |
 | **Visual Inspection Optic** | **10×–20× Achromatic Triplet Jeweler's Loupe** *(or entry USB digital microscope ~\$30)* | ~\$15–\$30 | [Amazon 10× Triplet Loupe](https://www.amazon.com/s?k=10x+triplet+jewelers+loupe) · [Amazon USB Microscope](https://www.amazon.com/s?k=USB+digital+microscope+SMD+soldering) | Phase 1 inspection of `0402` joints, `J1` USB-C pins, `U1` aQFN-94, `A1`, `Y1`/`Y2`, and `LD1`/`LD2` polarity |
-| **LiPo Battery (Phase 6 only)** | **`502535` `3.7 V` `450 mAh`** single-cell LiPo with integrated protection PCM + **`10 kΩ` (`B ≈ 3380 K`) 3-wire NTC** (`+VBAT`, `NTC`, `GND`) | ~\$6–\$10 | [Amazon 502535 3-wire NTC LiPo](https://www.amazon.com/s?k=502535+3.7V+450mAh+3+wire+NTC+LiPo) | Phase 6 battery, JEITA charging, fuel-gauge, and Ship Mode verification *(for room-temp bench bring-up only, a 2-wire `3.7 V` cell + temporary `10 kΩ` resistor across `BT1.2–BT1.3` works, but a cell-mounted NTC is mandatory for rink/field use)* |
+| **LiPo Battery (Phase 6 only)** | **`402025` `3.7 V` `200 mAh`** single-cell LiPo with integrated protection PCM + **`10 kΩ` (`B ≈ 3380 K`) 3-wire NTC** (`+VBAT`, `NTC`, `GND`) | ~\$6–\$10 | [Amazon 402025 3-wire NTC LiPo](https://www.amazon.com/s?k=402025+3.7V+200mAh+3+wire+NTC+LiPo) | Phase 6 battery, JEITA charging (`100 mA` `0.5 C`), fuel-gauge, and Ship Mode verification *(for room-temp bench bring-up only, a 2-wire `3.7 V` cell + temporary `10 kΩ` resistor across `BT1.2–BT1.3` works, but a cell-mounted NTC is mandatory for rink/field use)* |
 
 > [!TIP]
 > **Single-Order Consolidation:** `nRF54L15-DK` (`1490-NRF54L15-DK-ND`), SWD ribbon (`1528-2009-ND`), SWD breakout (`1528-2743-ND`), USB-C meter (`1528-6271-ND`), `30 AWG` wire, and needle DMM probes can all be placed in a single DigiKey cart to minimize shipping cost.
@@ -45,6 +45,7 @@ The recommended bring-up setup replaces the ~\$1,070 J-Link BASE + Tag-Connect +
 > - **Warning on `nRF5340-DK`:** Unlike `nRF54L15-DK`, an unmodified `nRF5340-DK` runs its debug domain at **`3.0 V`** by default and requires solder-bridge modification (e.g., `SB19` / matching `VDD` to `1.8 V`) before connecting `P19` to a `1.8 V` board.
 > - **Warning on `J-Link EDU Mini`:** Only **V2 (USB-C)** supports `1.8 V`; **V1 (Micro-USB)** is fixed `3.3 V`.
 > - **Do NOT** attach the LiPo battery to `BT1` until **Phase 6** (after rails, flashing, and USB-only bring-up pass).
+> - **WLCSP Ambient Light Sensitivity (`U2` & `U5`):** Per Nordic `nPM1300` PS §5.2 (p. 19), unencapsulated WLCSP silicon sidewalls (`U2` `NPM1300-CAAA-R7` & `U5` `MMC5603NJ`) are photosensitive to intense bench/microscope illumination. Shield bare boards from direct LED lamps during rail/sleep-current tests before **opaque black capillary epoxy underfill** (`Loctite 3513` / `Namics U8410`) is applied.
 
 ---
 
@@ -180,7 +181,7 @@ nrfutil device program --firmware build/zephyr/merged_domains.hex \
 After resetting, unplug the SWD cable from `nRF54L15-DK` `P19` (you can desolder the `J2` pigtail once Phase 5 passes, or leave it strain-relieved until Phase 6 passes) and verify each subsystem:
 
 1. **LED Boot Status (`LD1` Green, `LD2` Red):**
-   - **Solid Amber** (`LD1` + `LD2` ON): **PASS** — `W25N01GWZEIG` NAND JEDEC ID (`0xEF 0xBA 0x21`) verified, flash log mounted, idle & ready.
+   - **Amber Heartbeat** (`20 ms` ON / `980 ms` OFF, `LD1` + `LD2` pulsing at `1 Hz` so `BUCK2` stays gated OFF 98% of the time): **PASS** — `W25N01GWZEIG` NAND JEDEC ID (`0xEF 0xBA 0x21`) verified, flash log mounted, idle & ready.
    - **1 Hz Red Blink** (`500 ms` ON / `500 ms` OFF): **FAULT** — NAND init or flash log mount failed (`SPIM3` wiring, `/WP`, `/HOLD`, or `U7` soldering).
 2. **USB CDC-ACM Enumeration:**
    - macOS: `ls /dev/cu.usbmodem*` shows a new CDC-ACM device (product string `"hockey_sensor"`).
@@ -193,9 +194,9 @@ After resetting, unplug the SWD cable from `nRF54L15-DK` `P19` (you can desolder
    - Confirm `fw_version = 0x01000000`, `hw_rev = 0x0100`, `pmic_status` has `VBUS_PRESENT (bit 0)` set, and `flash_free_kb > 120000`.
 4. **Button (`SW1`) & Recording Smoke Test:**
    - Press `SW1` (`(139.50, 109.20)`) briefly (`~100–500 ms`, `< 3 s`).
-   - LED switches from **Solid Amber** → **Solid Green** (recording active).
+   - LED switches from **Amber Heartbeat** → **Green Heartbeat** (recording active).
    - Perform the guided sensor motion checks in the bring-up app (flat stationary, orientation tilts, axis rotations, magnetometer 360° sweep).
-   - Press `SW1` briefly again → LED returns to **Solid Amber** (session closed & footer written).
+   - Press `SW1` briefly again → LED returns to **Amber Heartbeat** (session closed & footer written).
    - Use the bring-up app to **Download, Verify (`ACK_VERIFY` CRC32 + SHA-256), and Inspect** the recorded `.hks` session against expected Frame S sensor responses.
 
 ---
@@ -212,18 +213,17 @@ Only proceed once Phases 1–5 pass completely.
    - Verify with a DMM **before** attaching: `+VBAT` to `GND` is `+3.5` to `+4.2 V` (not reversed!), and `NTC` to `GND` is `~8–12 kΩ` at room temperature.
 3. **Connect LiPo to `BT1`:**
    - Note: A fresh `NPM1300` may remain in Ship Mode until woken by a brief `SW1` press or USB-C plug-in.
-   - Wake the board → LED turns **Solid Amber** running purely on battery.
+   - Wake the board → LED pulses **Amber Heartbeat** running purely on battery.
    - Connect over BLE (`hockey_sensor`) and verify `GET_DEVICE_STATUS`: `vbatt_mv` matches your DMM reading within `±30 mV`, `FG_VALID (bit 6)` is set, `NTC_FAULT (bit 3)` is clear, and `VBUS_PRESENT (bit 0)` is clear.
 4. **Verify USB Charging & `500 mA` VBUS ILIM:**
    - Plug in USB-C with a partially discharged battery (`< 4.05 V`).
-   - Firmware automatically raises `NPM1300` VBUS input limit to `500 mA` and enables `224 mA` CC / `4.20 V` CV JEITA charging.
-   - Confirm USB draw rises to `~230–260 mA` and `GET_DEVICE_STATUS` shows `VBUS_PRESENT (bit 0)` + `CHARGING (bit 1)` set (or `CHARGE_DONE (bit 2)` if battery is already at `4.20 V`).
+   - Firmware automatically raises `NPM1300` VBUS input limit to `500 mA` and enables **`100 mA` (`0.5 C`) CC / `4.20 V` CV** JEITA charging (for `402025` `200 mAh` cell).
+   - Confirm USB draw rises to `~105–125 mA` and `GET_DEVICE_STATUS` shows `VBUS_PRESENT (bit 0)` + `CHARGING (bit 1)` set (or `CHARGE_DONE (bit 2)` if battery is already at `4.20 V`).
 5. **Verify Ship Mode (`SW1` 3-Second Hold):**
-   - Unplug USB-C.
-   - Press and hold `SW1` for **≥ 3 seconds**.
-   - Observe **3 quick Red blinks** (`100 ms` ON / `100 ms` OFF), then LEDs turn OFF (`BUCK2` gated off) and `NPM1300` enters Ship Mode.
+   - Unplug USB-C (Ship Mode refuses cleanly if VBUS is attached).
+   - Press and hold `SW1` for **≥ 3 seconds**, observe **3 quick Red blinks** (`100 ms` ON / `100 ms` OFF), then **release `SW1`** — firmware waits for button release + `50 ms` debounce before strobing `SHPHLDCONFIG` and entering `NPM1300` Ship Mode (`BUCK2` gated off).
    - Probe `C20.1` (`/VDD_1V8`) and `C21.1` (`/VDD_3V0`): both drop to **`0.00 V`**.
-   - Press `SW1` briefly (or plug in USB-C) to confirm clean wake-up back to **Solid Amber**.
+   - Press `SW1` briefly (or plug in USB-C) to confirm clean wake-up back to **Amber Heartbeat**.
 
 ---
 
@@ -234,7 +234,7 @@ Only proceed once Phases 1–5 pass completely.
 | `VDD_1V8` is `0 V` with USB plugged in | `U2` solder bridge/open, or `U2` in Ship Mode/thermal shutdown | Check `VBUS_5V` (`C19.1`) and `VSYS` (`C29.1`); press `SW1` briefly; inspect `U2` WLCSP-35 solder balls & `R1=47 kΩ` |
 | `nrfutil` / `nrfjprog` cannot connect | `VTref` missing, `SWD0_SELECT` not grounded, wire too long, or `APPROTECT` locked | Verify `J2.1 = 1.80 V`, `J2.3` ties `P19.3` (`SWD0_SELECT`) to `GND`, SWD wires `<= 6 cm`, use `nRF54L15-DK` `P19` (or `1.8 V` J-Link), and recover `Network` before `Application` |
 | **1 Hz Red Blink** after flashing | `U7` (`W25N01GWZEIG`) init failed | Verify `U7` orientation/EP solder, `SPIM3` pins (`P0.13/14/17/18`), `/WP` (`P0.15`) & `/HOLD` (`P0.16`) at `1.8 V` |
-| USB doesn't enumerate | `J1` D+/D- bridge, `D1` ESD short, `R3`/`R4` `CC` fault, or `Y1` 32 MHz HFXO not oscillating | Inspect `J1`, `D1`, `R3`/`R4` (`5.1 kΩ` `CC1`/`CC2`), and `Y1` solder joints; confirm `CONFIG_SOC_HFXO_CAP_INTERNAL=y` |
+| USB doesn't enumerate | `J1` D+/D- bridge, `U10` (`TPD4E05U06DQAR`) ESD short, `R3`/`R4` `CC` fault, or `Y1` 32 MHz HFXO not oscillating | Inspect `J1`, `U10` (`D+`/`D-` ESD), `D1` (`VBUS` TVS), `R3`/`R4` (`5.1 kΩ` `CC1`/`CC2`), and `Y1` solder joints; confirm `CONFIG_SOC_HFXO_CAP_INTERNAL=y` |
 | BLE doesn't advertise | Network Core `hci_ipc` not flashed or `Y2`/`A1` RF issue | Ensure `merged_domains.hex` (both cores) was flashed and `Network` core was recovered |
 | `NTC_FAULT` set / won't charge | Missing or wrong-value NTC on `BT1.2` | Confirm `~10 kΩ` between `BT1.2` and `BT1.3` at `25 °C` |
-| Mag or Baro reads zero / `FRESH` bit clear | `TWIM0` (`P1.02`/`P1.03`) pull-up or `U5`/`U6` solder fault | Verify `1.8 V` on `I2C0_SDA`/`I2C0_SCL` (`R5`/`R6`, `4.7 kΩ`), check `U5` (`0x30`) WLCSP-4 and `U6` (`0x5D`) HLGA-10 fillets |
+| Mag or Baro reads zero / `FRESH` bit clear | `TWIM0` (`P1.02`/`P1.03`) pull-up or `U5`/`U6` solder fault | Verify `1.8 V` on `I2C0_SDA`/`I2C0_SCL` (`R5`/`R6`, `2.2 kΩ`), check `U5` (`0x30`) WLCSP-4 and `U6` (`0x5D`) HLGA-10 fillets |

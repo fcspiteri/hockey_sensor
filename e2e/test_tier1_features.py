@@ -56,16 +56,16 @@ class TestF1SystemSpecification(unittest.TestCase):
     def test_f1_t1_04_hardware_power_flash_packaging_locks(self) -> None:
         for token in (
             "52.0 × 36.0 × 11.6 mm",
-            "~24 g",
+            "18.97 g",
             "<= 28 g",
             "IP67",
-            "450 mAh",
-            "292.5 mAh",
-            "234.3 h",
-            "91.3 h",
-            "W25N01JW",
+            "200 mAh",
+            "130.0 mAh",
+            "95.23 h",
+            "38.74 h",
+            "W25N01GWZEIG",
             "998",
-            "6.76 h",
+            "6.63 h",
         ):
             self.assertIn(token, self.spec)
 
@@ -180,8 +180,8 @@ class TestF2InterfaceContract(unittest.TestCase):
 
     def test_f2_t1_05_download_protocol_commands_and_status_codes(self) -> None:
         dp = self.contract["download_protocol"]
-        self.assertEqual(len(dp["commands"]), 7)
-        self.assertEqual(len(set(dp["commands"].values())), 7)
+        self.assertEqual(len(dp["commands"]), 8)
+        self.assertEqual(len(set(dp["commands"].values())), 8)
         self.assertEqual(len(dp["status_codes"]), 10)
         self.assertEqual(len(set(dp["status_codes"].values())), 10)
         self.assertEqual(dp["max_chunk_bytes"], 4096)
@@ -260,7 +260,7 @@ class TestF4HardwareEEDesign(unittest.TestCase):
             "MMC5603NJ",
             "LPS22HHTR",
             "W25N01GWZEIG",
-            "502535",
+            "402025",
             "TPD4E05U06",
             "RFANT3216120A5T",
             "TYPE-C-31-M-12",
@@ -453,7 +453,7 @@ class TestF7FirmwareCoreAndHal(unittest.TestCase):
                 0,
                 msg=f"stdout={proc_all_test.stdout}\nstderr={proc_all_test.stderr}",
             )
-            self.assertIn("ALL 16 M3 TESTS PASSED", proc_all_test.stdout)
+            self.assertIn("ALL 17 M3 TESTS PASSED", proc_all_test.stdout)
             self.assertTrue((fw_copy / "build" / "hks_fw_sim_cli").is_file())
         # Workspace binary must remain intact for subsequent tests
         self.assertTrue((helpers.FIRMWARE_DIR / "build" / "hks_fw_sim_cli").is_file())
@@ -553,7 +553,7 @@ class TestF8FirmwareUnitTestsAndCli(unittest.TestCase):
         helpers.require_m3()
         proc = helpers.run_firmware_make_test_cached()
         self.assertEqual(proc.returncode, 0, msg=f"stdout={proc.stdout}\nstderr={proc.stderr}")
-        self.assertIn("ALL 16 M3 TESTS PASSED", proc.stdout)
+        self.assertIn("ALL 17 M3 TESTS PASSED", proc.stdout)
 
     def test_f8_t1_02_c_cli_hks_generation_and_framing(self) -> None:
         helpers.require_m3()

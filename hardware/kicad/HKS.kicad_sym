@@ -621,7 +621,7 @@
     (symbol "Battery_3Pin" (pin_names (offset 1.016))
       (exclude_from_sim no) (in_bom yes) (on_board yes)
       (property "Reference" "BT" (at 0.000 6.350 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "450mAh LiPo" (at 0.000 -6.350 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "200mAh LiPo (DNP)" (at 0.000 -6.350 0) (effects (font (size 1.27 1.27))))
       (property "Footprint" "" (at 0 0 0) (effects (font (size 1.0 1.0)) (hide yes)))
       (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.0 1.0)) (hide yes)))
       (symbol "Battery_3Pin_0_1"

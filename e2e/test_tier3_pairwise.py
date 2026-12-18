@@ -228,7 +228,7 @@ class TestTier3Pairwise(unittest.TestCase):
             self.assertLessEqual(sh["avg_speed_mps"], sh["peak_speed_mps"])
 
     def test_p11_packaging_thermal_and_cold_jeita_spec_consistency(self) -> None:
-        """P11: F1 x F3 x F5 x F6 — Cold 0C JEITA NTC, ohmic sag, 502535 cell, and ePTFE vent consistency."""
+        """P11: F1 x F3 x F5 x F6 — Cold 0C JEITA NTC, ohmic sag, 402025 cell, and ePTFE vent consistency."""
         m2 = helpers.require_m2()
         helpers.validate_contract_fast()
         budget = helpers.extract_power_budget_metrics(helpers.run_power_budget_json())

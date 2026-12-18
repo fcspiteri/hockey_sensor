@@ -1110,7 +1110,7 @@ def simulate_session(config: SimConfig | None = None) -> SimResult:
     t_3200 = np.arange(n_master, dtype=np.float64) * dt_master
     temp_imu_c = 18.0 + 6.5 * (1.0 - np.exp(-t_3200 / 90.0))
 
-    # Downsample to ICM-42688-P ODR (e.g. 200 Hz -> M_imu = 16)
+    # Downsample to primary IMU ODR (e.g. 200 Hz -> M_imu = 16)
     M_imu = fs_master // cfg.imu_odr_hz
     n_imu = n_master // M_imu
     dt_imu = 1.0 / cfg.imu_odr_hz
@@ -1179,9 +1179,9 @@ def simulate_session(config: SimConfig | None = None) -> SimResult:
     B_B_aux = np.einsum("nji,nj->ni", R_WB_aux, B_W_aux)
     eta_m = rng.normal(0.0, 0.25, size=(n_aux, 3)) if cfg.enable_imperfections else np.zeros((n_aux, 3))
     m_S_raw = (B_B_aux @ R_BS) @ S_m_inv.T + h_m[None, :] + eta_m
-    mx_q = np.clip(np.rint(m_S_raw[:, 0] / DEFAULT_MAG_SCALE), -131072, 131071).astype(np.int32)
-    my_q = np.clip(np.rint(m_S_raw[:, 1] / DEFAULT_MAG_SCALE), -131072, 131071).astype(np.int32)
-    mz_q = np.clip(np.rint(m_S_raw[:, 2] / DEFAULT_MAG_SCALE), -131072, 131071).astype(np.int32)
+    mx_q = np.clip(np.rint(m_S_raw[:, 0] / DEFAULT_MAG_SCALE), -524288, 524287).astype(np.int32)
+    my_q = np.clip(np.rint(m_S_raw[:, 1] / DEFAULT_MAG_SCALE), -524288, 524287).astype(np.int32)
+    mz_q = np.clip(np.rint(m_S_raw[:, 2] / DEFAULT_MAG_SCALE), -524288, 524287).astype(np.int32)
 
     # Baro (101325 - rho*g*z_floor + noise, 25 Hz fresh)
     rho_air = 1.2466
@@ -1194,12 +1194,12 @@ def simulate_session(config: SimConfig | None = None) -> SimResult:
         if i % baro_step != 0:
             baro_held[i] = baro_held[i - 1]
 
-    # Battery discharge (1 Hz PMIC)
+    # Battery discharge (1 Hz PMIC, 402025 200 mAh LiPo -> 130.0 mAh cold+aged usable)
     soc_init = 95.0
-    i_batt_ma = 1.249
-    cap_derated_mah = 292.5
+    i_batt_ma = 1.365
+    cap_derated_mah = 130.0
     soc_arr = np.clip(soc_init - 100.0 * (i_batt_ma * (t_aux / 3600.0)) / cap_derated_mah, 0.0, 100.0)
-    vbatt_arr = np.clip(np.rint(3300.0 + 880.0 * (soc_arr / 100.0) - i_batt_ma * 0.36), 2500, 4400).astype(np.uint16)
+    vbatt_arr = np.clip(np.rint(3300.0 + 880.0 * (soc_arr / 100.0) - i_batt_ma * 0.54), 2500, 4400).astype(np.uint16)
 
     # -----------------------------------------------------------------------
     # Build .hks Packets Strictly Sorted by timestamp_us

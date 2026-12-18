@@ -35,8 +35,8 @@ class TestF1Boundaries(unittest.TestCase):
         for token in (
             str(c["constants"]["gravity_mps2"]),
             "52.0 × 36.0 × 11.6 mm",
-            "24 g",
-            "450 mAh",
+            "18.97 g",
+            "200 mAh",
             "998",
             "60.96",
             "25.908",
@@ -55,17 +55,17 @@ class TestF1Boundaries(unittest.TestCase):
     def test_f1_t2_03_bus_isolation_invariant_documented(self) -> None:
         self.assertIn("MUST NOT share `SPIM4`", self.spec)
         self.assertIn("10 MHz", self.spec)
-        self.assertIn("16 MHz", self.spec)
-        self.assertIn("0x47", self.spec)
-        self.assertIn("0x46", self.spec)
+        self.assertIn("8 MHz", self.spec)
+        self.assertIn("0x5D", self.spec)
+        self.assertIn("0x5C", self.spec)
 
     def test_f1_t2_04_frame_rate_math_reconciliation(self) -> None:
-        rate_bps = 272 * 10 + 52 * 50 + (3104 * 60 / 3600.0) + (40 * 0.1)
-        self.assertAlmostEqual(rate_bps, 5375.733333, places=2)
+        rate_bps = 272 * (208.0 / 20.0) + 52 * 50 + (3104 * 60 / 3600.0) + (40 * 0.1)
+        self.assertAlmostEqual(rate_bps, 5484.533333, places=2)
         hours = helpers.FLASH_USABLE_RING_BYTES / rate_bps / 3600.0
-        self.assertAlmostEqual(hours, 6.76, delta=0.05)
-        self.assertIn("5,375.73 B/s", self.spec)
-        self.assertIn("6.76 hours", self.spec)
+        self.assertAlmostEqual(hours, 6.63, delta=0.05)
+        self.assertIn("5,484.53 B/s", self.spec)
+        self.assertIn("6.63 hours", self.spec)
 
     def test_f1_t2_05_adxl372_right_shift_12bit_range_parity(self) -> None:
         self.assertIn("[-156.9064, 156.9064]", json.dumps(self.contract["units_and_tolerances"]["acceleration"]["operating_range"]))
@@ -223,7 +223,9 @@ class TestF4Boundaries(unittest.TestCase):
         spim4 = buses["SPIM4"]
         spim1 = buses["SPIM1"]
         self.assertLessEqual(int(spim1.get("clock_hz", 8_000_000)), 10_000_000)
-        self.assertGreaterEqual(int(spim4.get("clock_hz", 16_000_000)), 12_000_000)
+        # LSM6DSOXTR max SPI SCLK is 10 MHz; nRF5340 SPIM4 drives it at 8 MHz (dedicated, isolated from SPIM1)
+        self.assertGreaterEqual(int(spim4.get("clock_hz", 8_000_000)), 8_000_000)
+        self.assertLessEqual(int(spim4.get("clock_hz", 8_000_000)), 10_000_000)
         p4 = {v["pin"] for v in spim4.get("pins", {}).values() if isinstance(v, dict) and "pin" in v}
         p1 = {v["pin"] for v in spim1.get("pins", {}).values() if isinstance(v, dict) and "pin" in v}
         self.assertEqual(p4 & p1, set(), msg=f"SPIM4 and SPIM1 share pins: {p4 & p1}")

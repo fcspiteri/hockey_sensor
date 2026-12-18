@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import hashlib
 import struct
+import threading
 from dataclasses import dataclass
 from enum import IntEnum
-from typing import Any, Iterable, Protocol
+from typing import Any, Callable, Iterable, Protocol
 
 from .flash_codec import (
     DEFAULT_FW_VERSION,
@@ -30,6 +32,11 @@ CRC_STRUCT = struct.Struct("<I")  # 4 B
 
 MAX_CHUNK_BYTES = 4096
 GET_HEADER_BYTES = 416  # 104 B (0x01) + 312 B (0x06)
+
+# Nordic UART Service (NUS) UUIDs matching firmware/app/src/main.c
+NUS_SERVICE_UUID = "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+NUS_RX_CHAR_UUID = "6e400002-b5a3-f393-e0a9-e50e24dcca9e"  # Host -> Device Write
+NUS_TX_CHAR_UUID = "6e400003-b5a3-f393-e0a9-e50e24dcca9e"  # Device -> Host Notify
 
 LIST_HDR_STRUCT = struct.Struct("<HH")  # 4 B: count, reserved
 LIST_ENTRY_STRUCT = struct.Struct("<QQIIII")  # 32 B
@@ -616,6 +623,209 @@ class SerialCdcTransport:
             if hasattr(self._ser, "reset_input_buffer"):
                 self._ser.reset_input_buffer()
             raise
+
+
+class BleNusGattBackend(Protocol):
+    """Minimal async GATT backend interface for BleNusTransport (bleak or offline mock)."""
+
+    @property
+    def mtu_size(self) -> int: ...
+
+    async def connect(self) -> None: ...
+
+    async def disconnect(self) -> None: ...
+
+    async def start_notify(self, char_uuid: str, callback: Callable[[Any, bytearray], None]) -> None: ...
+
+    async def stop_notify(self, char_uuid: str) -> None: ...
+
+    async def write_gatt_char(self, char_uuid: str, data: bytes, response: bool = False) -> None: ...
+
+
+class LoopbackBleNusBackend:
+    """Offline BLE 5.3 NUS GATT backend wrapping SimulatedDeviceTransport with realistic ATT MTU fragmentation."""
+
+    def __init__(self, device: SimulatedDeviceTransport, *, mtu_size: int = 247) -> None:
+        self._device = device
+        self._mtu_size = max(23, int(mtu_size))
+        self._connected = False
+        self._notify_cb: Callable[[Any, bytearray], None] | None = None
+        self._rx_buf = bytearray()
+        self.write_chunks_seen: list[int] = []
+        self.notify_chunks_seen: list[int] = []
+
+    @property
+    def mtu_size(self) -> int:
+        return self._mtu_size
+
+    async def connect(self) -> None:
+        self._connected = True
+        self._rx_buf.clear()
+
+    async def disconnect(self) -> None:
+        self._connected = False
+        self._notify_cb = None
+        self._rx_buf.clear()
+
+    async def start_notify(self, char_uuid: str, callback: Callable[[Any, bytearray], None]) -> None:
+        if char_uuid.lower() != NUS_TX_CHAR_UUID:
+            raise ValueError(f"Unexpected notify UUID: {char_uuid}")
+        self._notify_cb = callback
+
+    async def stop_notify(self, char_uuid: str) -> None:
+        self._notify_cb = None
+
+    async def write_gatt_char(self, char_uuid: str, data: bytes, response: bool = False) -> None:
+        if not self._connected:
+            raise TransportError("BLE GATT backend is not connected")
+        if char_uuid.lower() != NUS_RX_CHAR_UUID:
+            raise ValueError(f"Unexpected write UUID: {char_uuid}")
+        max_att_payload = max(20, self._mtu_size - 3)
+        if len(data) > max_att_payload:
+            raise TransportError(f"BLE write chunk {len(data)} B exceeds ATT payload {max_att_payload} B")
+        self.write_chunks_seen.append(len(data))
+        self._rx_buf.extend(data)
+
+        # Drain complete framed requests from RX buffer (mirroring firmware g_ble_rx_rb + hks_protocol_feed_bytes)
+        while len(self._rx_buf) >= REQ_HEADER_STRUCT.size + CRC_STRUCT.size:
+            sync, _cmd, _seq, plen = REQ_HEADER_STRUCT.unpack_from(self._rx_buf, 0)
+            if sync != REQ_SYNC:
+                del self._rx_buf[0]
+                continue
+            total = REQ_HEADER_STRUCT.size + plen + CRC_STRUCT.size
+            if len(self._rx_buf) < total:
+                break
+            req_frame = bytes(self._rx_buf[:total])
+            del self._rx_buf[:total]
+            rsp_frame = self._device.exchange(req_frame)
+            if self._notify_cb is not None:
+                for off in range(0, len(rsp_frame), max_att_payload):
+                    chunk = bytearray(rsp_frame[off : off + max_att_payload])
+                    self.notify_chunks_seen.append(len(chunk))
+                    self._notify_cb(NUS_TX_CHAR_UUID, chunk)
+
+
+class BleNusTransport:
+    """BLE 5.3 2M PHY Nordic UART Service (NUS) framed download transport.
+
+    Uses lazy-imported `bleak` for live hardware connections, or an injected
+    `BleNusGattBackend` (e.g., `LoopbackBleNusBackend`) for offline testing.
+    Fragments outgoing command frames to `mtu_size - 3` (244 B on 247 B ATT MTU,
+    20 B fallback) and reassembles incoming `0x55AA` response notifications.
+    """
+
+    def __init__(
+        self,
+        address: str = "",
+        *,
+        timeout_s: float = 5.0,
+        backend: BleNusGattBackend | None = None,
+        mtu_override: int | None = None,
+    ) -> None:
+        self.address = address
+        self.timeout_s = float(timeout_s)
+        self._mtu_override = mtu_override
+        self._owns_loop = True
+        self._loop = asyncio.new_event_loop()
+        self._rx_buf = bytearray()
+        self._rx_event = threading.Event()
+        self._rx_lock = threading.Lock()
+        self._closed = False
+
+        if backend is not None:
+            self._backend: Any = backend
+        else:
+            if not address:
+                self._loop.close()
+                raise ValueError("BLE device address or name is required when no backend is supplied")
+            try:
+                from bleak import BleakClient  # type: ignore[import-not-found]
+            except ImportError as exc:
+                self._loop.close()
+                raise RuntimeError(
+                    "bleak is required for live BleNusTransport (install bleak, or pass backend=LoopbackBleNusBackend)"
+                ) from exc
+            self._backend = BleakClient(address, timeout=self.timeout_s)
+
+        try:
+            self._loop.run_until_complete(self._async_open())
+        except Exception:
+            self._loop.close()
+            raise
+
+    async def _async_open(self) -> None:
+        await self._backend.connect()
+        await self._backend.start_notify(NUS_TX_CHAR_UUID, self._on_notify)
+
+    def _on_notify(self, _sender: Any, data: bytearray) -> None:
+        with self._rx_lock:
+            self._rx_buf.extend(data)
+            self._rx_event.set()
+
+    @property
+    def att_payload_bytes(self) -> int:
+        if self._mtu_override is not None:
+            return max(20, int(self._mtu_override) - 3)
+        mtu = getattr(self._backend, "mtu_size", 23)
+        return max(20, int(mtu) - 3)
+
+    def close(self) -> None:
+        if self._closed:
+            return
+        self._closed = True
+        try:
+            self._loop.run_until_complete(self._async_close())
+        finally:
+            if self._owns_loop and not self._loop.is_closed():
+                self._loop.close()
+
+    async def _async_close(self) -> None:
+        try:
+            await self._backend.stop_notify(NUS_TX_CHAR_UUID)
+        except Exception:
+            pass
+        try:
+            await self._backend.disconnect()
+        except Exception:
+            pass
+
+    async def _async_exchange(self, request_frame: bytes) -> bytes:
+        with self._rx_lock:
+            self._rx_buf.clear()
+            self._rx_event.clear()
+
+        max_chunk = self.att_payload_bytes
+        for off in range(0, len(request_frame), max_chunk):
+            chunk = request_frame[off : off + max_chunk]
+            await self._backend.write_gatt_char(NUS_RX_CHAR_UUID, chunk, response=False)
+
+        deadline = self._loop.time() + self.timeout_s
+        while True:
+            with self._rx_lock:
+                # Re-align on 0x55AA response sync if stray bytes precede frame
+                while len(self._rx_buf) >= 2:
+                    (sync,) = struct.unpack_from("<H", self._rx_buf, 0)
+                    if sync == RSP_SYNC:
+                        break
+                    del self._rx_buf[0]
+                if len(self._rx_buf) >= RSP_HEADER_STRUCT.size:
+                    _sync, _cmd, _st, _seq, _rsv, payload_len = RSP_HEADER_STRUCT.unpack_from(self._rx_buf, 0)
+                    expected_total = RSP_HEADER_STRUCT.size + payload_len + CRC_STRUCT.size
+                    if len(self._rx_buf) >= expected_total:
+                        frame = bytes(self._rx_buf[:expected_total])
+                        del self._rx_buf[:expected_total]
+                        return frame
+                self._rx_event.clear()
+
+            remaining = deadline - self._loop.time()
+            if remaining <= 0.0:
+                raise TimeoutError(f"BLE NUS response timeout after {self.timeout_s:.2f} s")
+            await asyncio.sleep(min(0.005, remaining))
+
+    def exchange(self, request_frame: bytes) -> bytes:
+        if self._closed:
+            raise TransportError("BleNusTransport is closed")
+        return self._loop.run_until_complete(self._async_exchange(request_frame))
 
 
 # ---------------------------------------------------------------------------

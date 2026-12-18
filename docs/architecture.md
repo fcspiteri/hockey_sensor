@@ -11,17 +11,17 @@ This document provides the complete, implementation-ready architectural specific
 
 ```text
 +---------------------------------------------------------------------------------------------------+
-| CHEST-WORN POD (52 x 36 x 11.6 mm, ~24 g, IP67 PC+ABS + 70A TPU, 1.8 V Unified Rail)              |
+| CHEST-WORN POD (52 x 36 x 11.6 mm, 18.97 g, IP67 PC+ABS + 70A TPU, 1.8 V Unified Rail)              |
 |                                                                                                   |
-|  [502535 450mAh LiPo + 10k NTC] ---> [nPM1300 PMIC/FG] --- TWIM1 (400kHz, 0x6B) ---+              |
-|                                            | 1.8V Buck1                            |              |
-|  [ICM-42688-P +-16g/2000dps @200Hz] --- SPIM4 (16MHz) -----------------------+     |              |
-|  [ADXL372 +-200g @3200Hz burst/400Hz] - SPIM1 (8MHz, isolated <=10MHz) -----+|     |              |
-|  [MMC5983MA +-800uT @50Hz (0x30)] ---+                                      ||     |              |
-|  [BMP581 Baro @25Hz (0x47, ePTFE)] --+-- TWIM0 (400kHz) --------------------++-----+-> [nRF5340]  |
-|  [W25N01JW 128MiB SLC NAND] <----------- QSPI (48-96MHz) -----------------------------|  QKAA    |
-|  [USB-C IP67 + TPD4E05U06 ESD] <-------- USBD FS 12Mbps CDC-ACM -----------------------| Dual-M33 |
-|  [2450AT18B100 2.4GHz Ant] <------------ BLE 5.3 2M PHY (Net Core) -------------------+          |
+|  [402025 200mAh LiPo + 10k NTC] ---> [NPM1300-CAAA-R7] --- TWIM2 (400kHz, 0x6B) ---+              |
+|                                            | 1.8V Buck1 / 3.0V Buck2 (gated LEDs)  |              |
+|  [LSM6DSOXTR +-16g/2000dps @208Hz] --- SPIM4 (8MHz) -------------------------+     |              |
+|  [ADXL372 (DNP Rev 1.0) +-200g] ------ SPIM1 (8MHz, isolated <=10MHz) ------+|     |              |
+|  [MMC5603NJ +-3000uT @50Hz (0x30)] --+                                      ||     |              |
+|  [LPS22HHTR Baro @25Hz (0x5D, ePTFE)]+- TWIM0 (400kHz, 2.2k PU) ------------++-----+-> [nRF5340]  |
+|  [W25N01GWZEIG 128MiB SLC NAND] <------- SPIM3 (8MHz on QSPI pins) -------------------|  QKAA    |
+|  [TYPE-C-31-M-12 + TPD4E05U06 ESD] <--- USBD FS 12Mbps CDC-ACM -----------------------| Dual-M33 |
+|  [RFANT3216120A5T 2.4GHz Ant] <-------- BLE 5.3 2M PHY (Net Core, Config 2 LP) -------+          |
 +---------------------------------------------------------------------------------------------------+
                                             |
                       Post-Session USB CDC-ACM (Primary) / BLE 2M (Secondary)
@@ -93,12 +93,12 @@ All `.hks` flash frames and USB CDC-ACM binary envelopes are **little-endian**, 
 | `16` | `8` | `uint64_t` | `session_id` | Unique 64-bit session ID |
 | `24` | `8` | `uint64_t` | `start_utc_ms` | Unix epoch ms (`0` if unsynced) |
 | `32` | `8` | `uint64_t` | `device_id` | Nordic FICR 64-bit hardware ID |
-| `40` | `2` | `uint16_t` | `imu_odr_hz` | Nominal `200` |
-| `42` | `2` | `uint16_t` | `high_g_odr_hz` | Nominal `3200` burst or `400` cont (`0` if off) |
+| `40` | `2` | `uint16_t` | `imu_odr_hz` | Nominal `208` |
+| `42` | `2` | `uint16_t` | `high_g_odr_hz` | Nominal `3200` burst or `400` cont (`0` if DNP/off) |
 | `44` | `2` | `uint16_t` | `mag_odr_hz` | Nominal `50` |
 | `46` | `2` | `uint16_t` | `baro_odr_hz` | Nominal `25` |
 | `48` | `4` | `float` | `accel_scale_mps2_per_lsb` | `9.80665 / 2048.0 = 0.0047884033203125` |
-| `52` | `4` | `float` | `gyro_scale_rads_per_lsb` | `(pi / 180.0) / 16.4 = 0.001064225153655079` |
+| `52` | `4` | `float` | `gyro_scale_rads_per_lsb` | `0.070 * pi / 180.0 = 0.0012217304763960306` (`LSM6DSOXTR` 70 mdps/LSB) |
 | `56` | `4` | `float` | `high_g_scale_mps2_per_lsb` | `0.1 * 9.80665 = 0.980665` |
 | `60` | `4` | `float` | `mag_scale_ut_per_lsb` | `100.0 / 16384.0 = 0.006103515625` |
 | `64` | `1` | `uint8_t` | `rink_preset` | `0=NHL_200X85FT, 1=IIHF_60X30M, 2=CUSTOM` |
@@ -116,7 +116,7 @@ All `.hks` flash frames and USB CDC-ACM binary envelopes are **little-endian**, 
 - **ADXL372 Bit-Packing Rule**: Hardware registers/FIFO are 12-bit left-justified (`bits[15:4]`). Firmware MUST arithmetic-right-shift by 4 on SPI read (`(int16_t)raw_u16 >> 4`), emitting right-aligned sign-extended `int16_t` in `[-2048, +2047]` at **`0.980665 (m/s^2)/LSB`**. Host codecs MUST NOT shift by 4.
 
 #### `0x04` `aux_env_packet` (`28 B` payload → `52 B` frame at `50 Hz`, `<iiiIhHhHHH`)
-- `mx_raw, my_raw, mz_raw: int32_t` (firmware-centered `raw_u18 - 131072` in `[-131072, +131071]`, `0.006103515625 uT/LSB`), `pressure_pa_x64: uint32_t` (`0.015625 Pa/LSB`), `baro_temp_c_x100: int16_t`, `vbatt_mv: uint16_t`, `batt_temp_c_x100: int16_t`, `soc_pct_x10: uint16_t` (`0.1 %/LSB`), `pmic_status: uint16_t` (primary `nPM1300` status flags in bits `[7:0]`), `validity_flags: uint16_t` (`b0`: mag_fresh, `b1`: baro_fresh, `b2`: pmic_fresh, `b3`: mag_set_reset).
+- `mx_raw, my_raw, mz_raw: int32_t` (firmware-centered `raw_u20 - 524288` in `[-524288, +524287]`, `0.006103515625 uT/LSB`, remapped to Frame `S`), `pressure_pa_x64: uint32_t` (`0.015625 Pa/LSB`), `baro_temp_c_x100: int16_t`, `vbatt_mv: uint16_t`, `batt_temp_c_x100: int16_t`, `soc_pct_x10: uint16_t` (`0.1 %/LSB`), `pmic_status: uint16_t` (primary `nPM1300` status flags in bits `[7:0]`), `validity_flags: uint16_t` (`b0`: mag_fresh, `b1`: baro_fresh, `b2`: pmic_fresh, `b3`: mag_set_reset).
 
 #### `0x05` `event_marker_packet` (`16 B` payload → `40 B` frame, `<HHfQ`)
 - `event_code: uint16_t` (`1=SESSION_START, 2=BUTTON_MARK, 3=IMPACT_SPIKE, 4=SHIFT_HINT_ON, 5=SHIFT_HINT_OFF, 6=LOW_BATT, 7=BOARD_COLLISION, 8=SESSION_END`), `severity: uint16_t` (`0=INFO..3=CRITICAL`), `value_f32: float`, `detail_u64: uint64_t`.
@@ -143,6 +143,7 @@ All `.hks` flash frames and USB CDC-ACM binary envelopes are **little-endian**, 
 | `0x05` | `DELETE_SESSION` | `session_id(u64), force_flag(u8)` (`9 B`) | `freed_bytes(u32)`; fails `0x05 ERR_NOT_VERIFIED` if `force_flag==0` & unverified |
 | `0x06` | `GET_DEVICE_STATUS` | empty (`0 B`) | `fw_version(u32), hw_rev(u16), vbatt_mv(u16), soc_pct_x10(u16), recording_state(u8), pmic_status(u8, bits [7:0]), flash_free_kb(u32), utc_ms(u64)` (`24 B`) |
 | `0x07` | `SET_UTC_TIME` | `utc_ms(u64)` (`8 B`) | `utc_ms(u64)` (`8 B`, echoed accepted UTC epoch ms) |
+| `0x08` | `SET_FACTORY_CAL` | `cal_block(288 B)` (`288 B`) | `cal_crc32(u32)` (`4 B`, echoed accepted factory calibration CRC32) |
 
 **Status Codes**: `0x00 OK`, `0x01 ERR_BAD_CRC`, `0x02 ERR_UNKNOWN_CMD`, `0x03 ERR_SESSION_NOT_FOUND`, `0x04 ERR_OFFSET_OUT_OF_RANGE`, `0x05 ERR_NOT_VERIFIED`, `0x06 ERR_FLASH_IO`, `0x07 ERR_BUSY_RECORDING`, `0x08 ERR_VERIFY_MISMATCH`, `0x09 ERR_INVALID_PARAM`.
 
@@ -150,13 +151,13 @@ All `.hks` flash frames and USB CDC-ACM binary envelopes are **little-endian**, 
 
 ## 5. Flash Ring Buffer & Cold Power Budget Summary
 
-- **`W25N01JW` (`998` usable `128 KiB` blocks = `130,809,856 B`)**:
-  - `272 B @ 10 Hz` (`0x02`) + `52 B @ 50 Hz` (`0x04`) = `5,320 B/s` base + `ADXL372` burst (`3,104 B @ 60/hr = 51.73 B/s`) + `0x05` events (`4.00 B/s`) = **`5,375.73 B/s`** (`≈ 5,376 B/s` = **`19.35 MB/hr`**) → **`6.76 h`** nominal retention.
-  - Continuous `400 Hz` `ADXL372` (`N=40 @ 10 Hz` = `2,720 B/s` → `8,044 B/s` = `4.52 h`; `N=50 @ 8 Hz` = `7,980 B/s` = `4.55 h`, `~8,000 B/s` = `4.54 h`).
-- **`502535` 450 mAh LiPo (`0 °C` -20% + aging -15% = `292.5 mAh` usable)**:
-  - Nominal logging: `2.310 mA @ 1.8 V` (`1.249 mA` batt) → **`234.3 h`**.
-  - Worst-case logging: `5.930 mA @ 1.8 V` (`3.205 mA` batt, `C/140`, `1.15 mV` cold sag @ `360 mΩ`) → **`91.3 h`**.
-  - BLE 2M offload (`38.71 MB` 2h session @ `125 KB/s` = `309.6 s`): `0.651 mAh` (`0.22%` of derated capacity); USB FS (`650 KB/s` = `59.5 s`): `0 mAh` net battery drain.
+- **`W25N01GWZEIG` (`998` usable `128 KiB` blocks = `130,809,856 B`)**:
+  - `272 B @ 10.4 Hz` (`0x02`) + `52 B @ 50 Hz` (`0x04`) = `5,428.80 B/s` base + optional `ADXL372` burst budget (`3,104 B @ 60/hr = 51.73 B/s`) + `0x05` events (`4.00 B/s`) = **`5,484.53 B/s`** (`19.74 MB/hr`) → **`6.63 h`** nominal retention (`6.69 h` Rev 1.0 single-IMU).
+  - Continuous `400 Hz` `ADXL372` (`N=40 @ 10 Hz` = `8,152.80 B/s` → `4.46 h`; `N=50 @ 8 Hz` = `8,088.80 B/s` → `4.49 h`).
+- **`402025` 200 mAh LiPo (`0 °C` -20% + aging -15% = `130.0 mAh` usable)**:
+  - Nominal logging: `2.483 mA @ 1.8 V` + `0.020 mA @ 3.0 V` (`2%` LED heartbeat) + `0.005 mA @ 3.7 V` (`1.365 mA` batt) → **`95.23 h`**.
+  - Worst-case logging: `6.107 mA @ 1.8 V` + `0.050 mA @ 3.0 V` + `0.010 mA @ 3.7 V` (`3.356 mA` batt, `C/60`, `1.81 mV` cold sag @ `540 mΩ`) → **`38.74 h`**.
+  - BLE 2M offload (`39.49 MB` 2h session @ `125 KB/s` = `315.9 s`): `0.665 mAh` (`0.51%` of derated capacity); USB FS (`650 KB/s` = `60.8 s`): `0 mAh` net battery drain, charging at `100 mA` (`0.5 C`).
 
 ---
 
@@ -164,12 +165,12 @@ All `.hks` flash frames and USB CDC-ACM binary envelopes are **little-endian**, 
 
 - **Nominal State**: $\mathbf{x} = [\mathbf{p}^W,\ \mathbf{v}^W,\ q_{WB},\ \mathbf{b}_a^S,\ \mathbf{b}_g^S]^T \in \mathbb{R}^{16}$.
 - **Error State (15-DOF)**: $\delta\mathbf{x} = [\delta\mathbf{p}^W,\ \delta\mathbf{v}^W,\ \delta\boldsymbol{\theta}^W,\ \delta\mathbf{b}_a^S,\ \delta\mathbf{b}_g^S]^T \in \mathbb{R}^{15}$.
-- **Dual-IMU Handoff**: Any sample with $\|\mathbf{a}_{\text{ICM}}\|_\infty > 14.5\text{ g}$ switches seamlessly to `ADXL372` (`±200 g`) transformed by $R_{BS,hg}$ so impact $\Delta\mathbf{v}$ is never clipped.
+- **High-g Saturation Handoff**: Primary `LSM6DSOXTR` (`±16 g`) covers the `0–15 g` tracking envelope; on optional dual-IMU builds, any sample with $\|\mathbf{a}_{\text{IMU}}\|_\infty > 14.5\text{ g}$ switches seamlessly to `ADXL372` (`±200 g`, DNP on Rev 1.0) transformed by $R_{BS,hg}$ so impact $\Delta\mathbf{v}$ is never clipped.
 - **Measurement Updates**:
   1. **ZUPT / ZARU** (stationary $\ge 0.4\text{ s}$): $\mathbf{v}^W = \mathbf{0}$ ($\sigma_v = 0.05\text{ m/s}$) + gyro bias update.
   2. **Non-Holonomic Constraints (NHC)**: $v_z^W = 0$ ($\sigma_{v_z} = 0.15\text{ m/s}$); soft lateral $v_y^B = 0$ ($\sigma_{v_y} = 0.5\text{–}1.2\text{ m/s}$, relaxed during sharp turns / stops).
   3. **Stride-Cadence Speed Coupling**: During `STRIDING` ($f_{\text{stride}} \in [0.8, 2.5]\text{ Hz}$), $v_{\text{bio}} = \alpha f_{\text{stride}} + \beta\sqrt{E_{\text{stride}}} + \gamma$ ($\sigma = 0.7\text{–}1.0\text{ m/s}$).
-  4. **Adaptive Mag Gating**: Accept `MMC5983MA` yaw only if $\|\mathbf{B}\| \in [0.88, 1.12]\|\mathbf{B}_0\|$ and $|\Delta\phi_{\text{dip}}| < 8^\circ$.
+  4. **Adaptive Mag Gating**: Accept `MMC5603NJ` yaw only if $\|\mathbf{B}\| \in [0.88, 1.12]\|\mathbf{B}_0\|$ and $|\Delta\phi_{\text{dip}}| < 8^\circ$.
   5. **Rink Containment & Bench-Gate Reset**: Clamp outside rounded rectangle + zero outward normal $v_n$; apply soft bench-gate coordinate prior $(x_{\text{bench}}, y_{\text{bench}})$ ($\sigma_{xy} = 2.5\text{ m}$) on `BENCH ↔ ON_ICE` transitions.
   6. **Backward RTS Pass**: Smooths state & covariance across each shift interval $[t_{\text{shift\_start}}, t_{\text{shift\_end}}]$ between bench-gate anchors, reducing mid-shift position error to **`2.5–6.0 m` CEP50** per 45 s shift (with `> 10–25 m` drift caveat if skated continuously `> 2 min` without resets).
 
@@ -180,6 +181,6 @@ All `.hks` flash frames and USB CDC-ACM binary envelopes are **little-endian**, 
 | Milestone | Verification Gate | Target Output |
 |---|---|---|
 | **M1 (Current)** | `python3 docs/validate_contract.py` & `python3 -m unittest discover -s docs -p "validate_*.py" -v` | 16/16 schema, struct size, `SO(3)`, `q_WB`, rink containment & bus checks PASS |
-| **M2 (Hardware)** | `python3 -m unittest discover -s hardware/tests -v` | Cold `0 °C` battery `>= 2 h`, `W25N01JW` flash `>= 2 h`, `52×36×11.6 mm`, bus isolation PASS |
+| **M2 (Hardware)** | `python3 -m unittest discover -s hardware/tests -v` | Cold `0 °C` battery `>= 2 h`, `W25N01GWZEIG` flash `>= 2 h`, `52×36×11.6 mm`, bus isolation PASS |
 | **M3 (Firmware)** | `make -C firmware test` (`clang -std=c11 -Wall -Wextra -Werror`) | C11 `_Static_assert` sizes match `INTERFACE_CONTRACT.json` + `.hks` generator CLI PASS |
 | **M4 (Host/Sim)** | `python3 -m unittest discover -s sim/tests -v` | C↔Python `.hks` interop, downloader state machine, 6-layer ES-EKF+RTS & contract-valid `analytics_report` PASS |

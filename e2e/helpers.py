@@ -1832,7 +1832,7 @@ def _check_m1_cold_battery_flash(contract: dict[str, Any], spec_text: str) -> li
     return [
         RubricCheck(
             "min_battery_life_ge_2h_and_cold_derate",
-            hw["min_battery_life_hours"] >= 2.0 and "292.5 mAh" in spec_text and "91.3 h" in spec_text,
+            hw["min_battery_life_hours"] >= 2.0 and "130.0 mAh" in spec_text and "38.74 h" in spec_text,
             f"min_battery_life_hours={hw['min_battery_life_hours']}",
         ),
         RubricCheck(
@@ -1856,7 +1856,7 @@ def _check_m1_download_integrity(contract: dict[str, Any]) -> list[RubricCheck]:
     return [
         RubricCheck(
             "download_commands_and_crc32_ieee",
-            len(dp["commands"]) == 7
+            len(dp["commands"]) == 8
             and dp["status_codes"].get("ERR_NOT_VERIFIED") == "0x05"
             and bff["crc_polynomial"] == "0xEDB88320"
             and crc32_ieee(b"123456789") == 0xCBF43926,

@@ -49,13 +49,13 @@ const PMIC_BITS = [
 const MILESTONES = [
   { id: "vis_solder", label: "Phase 1: Loupe / microscope check passed on U1–U7, J1, Y1, Y2, A1 (RFANT3216120A5T), and LD1/LD2 polarity (K=Left, A=Right)." },
   { id: "swd_unlock", label: "Phase 4: Recovered CP_NETWORK then CP_APPLICATION at 1.8 V and flashed merged_domains.hex." },
-  { id: "led_amber", label: "Phase 5: Boot LED is Solid Amber (confirms W25N01GWZEIG NAND JEDEC 0xEF 0xBA 0x21 passed)." },
+  { id: "led_amber", label: "Phase 5: Boot LED pulses Amber heartbeat (confirms W25N01GWZEIG NAND JEDEC 0xEF 0xBA 0x21 passed)." },
   { id: "usb_enum", label: "Phase 5: USB CDC-ACM enumerated cleanly as 'hockey_sensor' on host." },
   { id: "ble_adv", label: "Phase 5: BLE 'hockey_sensor' advertising NUS and responding to GET_DEVICE_STATUS / SET_UTC_TIME." },
-  { id: "sw1_toggle", label: "Phase 5: Short-pressing SW1 toggles Solid Amber (Idle) ↔ Solid Green (Recording)." },
-  { id: "batt_pol", label: "Phase 6: Verified LiPo polarity (+3.5–4.2 V) & NTC (~10 kΩ) before connecting BT1." },
-  { id: "batt_chg", label: "Phase 6: Verified 500 mA VBUS ILIM & ~224 mA charging (CHARGING + FG_VALID set, NTC_FAULT clear)." },
-  { id: "ship_mode", label: "Phase 6: Held SW1 ≥ 3 s → 3 quick Red blinks → VDD_1V8 & VDD_3V0 dropped to 0.00 V; woke cleanly." },
+  { id: "sw1_toggle", label: "Phase 5: Short-pressing SW1 toggles Amber heartbeat (Idle) ↔ Green heartbeat (Recording)." },
+  { id: "batt_pol", label: "Phase 6: Verified 402025 LiPo polarity (+3.5–4.2 V) & NTC (~10 kΩ) before connecting BT1." },
+  { id: "batt_chg", label: "Phase 6: Verified 500 mA VBUS ILIM & ~100 mA (0.5 C) charging (CHARGING + FG_VALID set, NTC_FAULT clear)." },
+  { id: "ship_mode", label: "Phase 6: Held SW1 ≥ 3 s → 3 quick Red blinks → released SW1 → VDD_1V8 & VDD_3V0 dropped to 0.00 V; woke cleanly." },
 ];
 
 // IEEE 802.3 CRC32 table

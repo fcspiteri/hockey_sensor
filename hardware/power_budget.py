@@ -412,7 +412,7 @@ def compute_budgets(
     # Cold 0 degC ohmic voltage sag & UVLO margin
     r_0c_ohm = r_int_0c_mohm / 1000.0
     sag_wc_continuous_mv = i_batt_wc_ma * r_0c_ohm
-    # Transient peak burst: worst-case logging + W25N01JW 25 mA QSPI program/erase + 6.5 mA BLE TX peak
+    # Transient peak burst: worst-case logging + W25N01GWZEIG 25 mA SPI NAND program/erase + 6.5 mA BLE TX peak
     rail_transient_ma = dict(rail_max_ma)
     rail_transient_ma[round(v_sys, 4)] = rail_transient_ma.get(round(v_sys, 4), 0.0) + 25.0 + 6.5
     i_batt_transient_peak_ma = _battery_current_from_rails(rail_transient_ma, v_batt, buck_eta)

@@ -11,7 +11,7 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from . import DEFAULT_CONTRACT_PATH, load_contract
-from .downloader import DownloadClient, SerialCdcTransport, SimulatedDeviceTransport
+from .downloader import BleNusTransport, DownloadClient, SerialCdcTransport, SimulatedDeviceTransport
 from .flash_codec import decode_hks_session
 from .fusion_pipeline import run_fusion
 from .physics_sim import SimConfig, simulate_session
@@ -66,6 +66,10 @@ def _cmd_download(args: argparse.Namespace) -> int:
         else:
             raw_src = simulate_session(SimConfig(seed=args.seed)).hks_bytes
         transport: Any = SimulatedDeviceTransport([raw_src])
+    elif args.transport == "ble":
+        if not args.ble_address:
+            raise ValueError("--ble-address is required when --transport ble")
+        transport = BleNusTransport(args.ble_address)
     else:
         if not args.port:
             raise ValueError("--port is required when --transport serial")
@@ -211,10 +215,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_sim.add_argument("--out-hks", required=True)
     p_sim.add_argument("--out-truth")
 
-    p_dl = sub.add_parser("download", help="Download session over USB CDC-ACM or simulated transport")
-    p_dl.add_argument("--transport", choices=["sim", "serial"], default="sim")
+    p_dl = sub.add_parser("download", help="Download session over USB CDC-ACM, BLE NUS, or simulated transport")
+    p_dl.add_argument("--transport", choices=["sim", "serial", "ble"], default="sim")
     p_dl.add_argument("--hks-source")
     p_dl.add_argument("--port")
+    p_dl.add_argument("--ble-address")
     p_dl.add_argument("--baud", type=int, default=115200)
     p_dl.add_argument("--seed", type=int, default=42)
     p_dl.add_argument("--session-id", type=int)

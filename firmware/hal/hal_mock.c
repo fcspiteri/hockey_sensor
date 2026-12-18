@@ -296,6 +296,11 @@ size_t hks_hal_mock_usb_tx_available(void) {
 
 void hks_hal_mock_set_vbus(bool connected) {
     g_mock.vbus_connected = connected;
+    if (connected) {
+        g_mock.pmic.pmic_status |= (uint8_t)HKS_PMIC_VBUS_PRESENT;
+    } else {
+        g_mock.pmic.pmic_status &= (uint8_t)(~HKS_PMIC_VBUS_PRESENT);
+    }
 }
 
 void hks_hal_mock_set_button(bool pressed) {
@@ -445,6 +450,10 @@ int hks_hal_pmic_set_vbus_ilim_ma(uint16_t ma) {
 }
 
 int hks_hal_pmic_enter_ship_mode(void) {
+    /* nPM1300 Ship Mode requires VBUS absent (U2_nPM1300-QEAA.pdf p. 117) */
+    if (g_mock.vbus_connected || ((g_mock.pmic.pmic_status & (uint8_t)HKS_PMIC_VBUS_PRESENT) != 0u)) {
+        return -1;
+    }
     g_mock.ship_mode_entered = true;
     return 0;
 }

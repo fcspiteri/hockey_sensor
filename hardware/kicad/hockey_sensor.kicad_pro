@@ -581,7 +581,44 @@
       "version": 5
     },
     "net_colors": {},
-    "netclass_assignments": {},
+    "netclass_assignments": {
+      "/RF_ANT_FEED": [
+        "RF_50R_GCPW"
+      ],
+      "/RF_ANT_OUT": [
+        "RF_50R_GCPW"
+      ],
+      "/RF_MATCH_MID": [
+        "RF_50R_GCPW"
+      ],
+      "/SW1_BUCK1": [
+        "Power_1V8_3V0_VBAT"
+      ],
+      "/SW2_BUCK2": [
+        "Power_1V8_3V0_VBAT"
+      ],
+      "/USB_D_N": [
+        "USB_90R_Diff"
+      ],
+      "/USB_D_P": [
+        "USB_90R_Diff"
+      ],
+      "/VBAT": [
+        "Power_1V8_3V0_VBAT"
+      ],
+      "/VBUS_5V": [
+        "Power_1V8_3V0_VBAT"
+      ],
+      "/VDD_1V8": [
+        "Power_1V8_3V0_VBAT"
+      ],
+      "/VDD_3V0": [
+        "Power_1V8_3V0_VBAT"
+      ],
+      "/VSYS": [
+        "Power_1V8_3V0_VBAT"
+      ]
+    },
     "netclass_patterns": []
   },
   "pcbnew": {

@@ -182,7 +182,7 @@ void hks_attitude_step(hks_attitude_t *att,
         hks_attitude_push_high_g(att, hg_sample_opt);
     }
 
-    /* 1. Calibrate primary ICM-42688-P accel & gyro in Sensor frame S */
+    /* 1. Calibrate primary LSM6DSOXTR accel & gyro in Sensor frame S */
     const float a_raw_s[3] = {
         (float)icm_sample->ax * HKS_ACCEL_SCALE_MPS2_PER_LSB,
         (float)icm_sample->ay * HKS_ACCEL_SCALE_MPS2_PER_LSB,

@@ -140,13 +140,13 @@ GUIDED_TESTS: tuple[dict[str, Any], ...] = (
     {
         "id": "orient_y_up",
         "order": 3,
-        "title": "Side Edge Up (+Y_S → Facing Ceiling)",
+        "title": "Side Edge Up (+Y_S ← Facing Ceiling)",
         "duration_hint": "3–4 seconds",
         "axes_tested": "Accel +Y_S polarity & scale",
         "instruction": (
-            "Hold or prop the board on its left edge so the +Y_S arrow (+Y_S →) points "
-            "straight UP toward the ceiling. Press SW1 (Green), hold steady for 3–4 seconds, "
-            "then press SW1 again (Amber)."
+            "Hold or prop the board vertically on its right edge (SW1 side down) so the +Y_S "
+            "arrow (+Y_S ←, left edge) points straight UP toward the ceiling. Press SW1 (Green), "
+            "hold steady for 3–4 seconds, then press SW1 again (Amber)."
         ),
         "expected": "Accel Y ≈ +9.81 m/s² (> +7.8 m/s²); |Accel X| and |Accel Z| < 2.8 m/s².",
     },

@@ -1008,6 +1008,10 @@ def run_fusion(
             z_tgt = 0.30 if is_bench else 0.0
             axis_scalar_update(2, 1.0, float(z_tgt - p_cur[2]), cfg.sigma_nhc_z ** 2)
 
+        # Scale continuous-time soft-constraint variances linearly with EKF rate (reference tuning = 10 Hz)
+        # so discrete-time Fisher information per second stays invariant when ekf_hz > 10 Hz (R_d = S_c / dt).
+        rate_scale = max(1.0, float(ekf_hz) / 10.0)
+
         if abl.use_nhc_vy and not is_stationary and not is_bench:
             is_sharp_turn = abs(w_z_ekf[k]) >= math.radians(90.0) or (k - last_impact_k) <= int(0.5 * ekf_hz)
             sig_vy = cfg.sigma_nhc_vy_turn if is_sharp_turn else cfg.sigma_nhc_vy_base
@@ -1016,7 +1020,7 @@ def run_fusion(
             h_vec.fill(0.0)
             h_vec[3:6] = R_k.T[1]
             h_vec[6:9] = H_vB[1]
-            joseph_scalar_update(h_vec, float(-v_B_est[1]), sig_vy * sig_vy)
+            joseph_scalar_update(h_vec, float(-v_B_est[1]), (sig_vy * sig_vy) * rate_scale)
 
         if abl.use_stride_speed and (not is_bench) and (not is_stationary) and pre_macro[k] == 2 and stride_ok_ekf[k]:
             # Disable during sharp stops/impacts
@@ -1026,7 +1030,7 @@ def run_fusion(
                 h_vec.fill(0.0)
                 h_vec[3:6] = R_k.T[0]
                 h_vec[6:9] = H_vB[0]
-                joseph_scalar_update(h_vec, float(v_bio_ekf[k] - v_B_est[0]), cfg.sigma_stride_v ** 2)
+                joseph_scalar_update(h_vec, float(v_bio_ekf[k] - v_B_est[0]), (cfg.sigma_stride_v ** 2) * rate_scale)
 
         # --- Layer 5: Bench-Gate Coordinate Soft Reset ---
         if abl.use_bench_gate_reset:
