@@ -233,7 +233,7 @@ class TestBOMAndMechanicalPackaging(unittest.TestCase):
             "CL10A106MA8NRNC",
             "CL05A105KA5NQNC",
             "0402B222K500NT",
-            "DMG1024UV-7",
+            "NTZD3154NT1G",
             "LTST-C191KGKT",
             "LTST-C191KRKT",
         ):

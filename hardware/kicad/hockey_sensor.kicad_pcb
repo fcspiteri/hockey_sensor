@@ -4294,7 +4294,7 @@
 		(layer "F.Cu")
 		(uuid "5b3f2f36-bce5-518c-b574-2494c93f96cc")
 		(at 136.2 112.2)
-		(descr "DMG1024UV-7 - Active dual logic-level N-MOSFET (SOT-563, VGS(th)<=1.0V) switching LD1/LD2 low-side from 1.8V gates")
+		(descr "NTZD3154NT1G - Active dual logic-level N-MOSFET (SOT-563, VGS(th)<=1.0V) switching LD1/LD2 low-side from 1.8V gates")
 		(property "Reference" "Q1"
 			(at 0 1.66 0)
 			(layer "F.SilkS")
@@ -4306,7 +4306,7 @@
 				)
 			)
 		)
-		(property "Value" "DMG1024UV-7"
+		(property "Value" "NTZD3154NT1G"
 			(at 0 1.4 0)
 			(layer "F.Fab")
 			(uuid "697b1fa8-2f59-4024-81c5-400556dee43a")
@@ -4339,7 +4339,7 @@
 				)
 			)
 		)
-		(property "MPN" "DMG1024UV-7"
+		(property "MPN" "NTZD3154NT1G"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4351,7 +4351,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "onsemi"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

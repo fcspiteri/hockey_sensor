@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/frankspiteri/Documents/hockey_sensor/hardware/kicad/hockey_sensor.kicad_sch")
-		(date "2026-12-20T16:02:18")
+		(date "2026-12-21T07:41:28")
 		(tool "Eeschema 10.0.8")
 		(textvar
 			(name "BOARD_DIMS") "38.0 x 28.0 x 0.80 mm (4-Layer FR4 ENIG)")
@@ -3274,13 +3274,13 @@
 		)
 		(comp
 			(ref "Q1")
-			(value "DMG1024UV-7")
+			(value "NTZD3154NT1G")
 			(footprint "HKS:SOT-563")
 			(fields
 				(field
-					(name "MPN") "DMG1024UV-7")
+					(name "MPN") "NTZD3154NT1G")
 				(field
-					(name "Manufacturer") "Diodes Incorporated")
+					(name "Manufacturer") "onsemi")
 				(field
 					(name "Footprint") "HKS:SOT-563")
 				(field
@@ -3297,11 +3297,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "DMG1024UV-7")
+				(value "NTZD3154NT1G")
 			)
 			(property
 				(name "Manufacturer")
-				(value "Diodes Incorporated")
+				(value "onsemi")
 			)
 			(property
 				(name "Sheetname")
@@ -6178,7 +6178,7 @@
 				(field
 					(name "Reference") "Q")
 				(field
-					(name "Value") "DMG1024UV-7")
+					(name "Value") "NTZD3154NT1G")
 				(field
 					(name "Footprint")
 				)

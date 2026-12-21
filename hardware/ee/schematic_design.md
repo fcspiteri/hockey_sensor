@@ -21,7 +21,7 @@
 
 ## 2. Dual-Buck Power Tree & Charging Architecture (`NPM1300-CAAA-R7`, WLCSP-35)
 
-`INTERFACE_CONTRACT.json` defines `system_voltage_v = 1.8 V` for the SoC, digital buses, primary IMU, magnetometer, barometer, and QSPI NAND flash. Operating `nRF5340-QKAA` in `1.8 V` Normal Voltage Mode enforces an absolute maximum GPIO input voltage of `VDD + 0.3 V = 2.1 V`. While every active sensor and memory IC now runs natively at `1.8 V` (`BUCK1`), the green/red status LEDs `LD1`/`LD2` ($V_F = 2.0\text{–}2.4\text{ V}$) still require a `3.0 V` anode supply (`BUCK2`), switched on the low side by `Q1` (`DMG1024UV-7`).
+`INTERFACE_CONTRACT.json` defines `system_voltage_v = 1.8 V` for the SoC, digital buses, primary IMU, magnetometer, barometer, and QSPI NAND flash. Operating `nRF5340-QKAA` in `1.8 V` Normal Voltage Mode enforces an absolute maximum GPIO input voltage of `VDD + 0.3 V = 2.1 V`. While every active sensor and memory IC now runs natively at `1.8 V` (`BUCK1`), the green/red status LEDs `LD1`/`LD2` ($V_F = 2.0\text{–}2.4\text{ V}$) still require a `3.0 V` anode supply (`BUCK2`), switched on the low side by `Q1` (`NTZD3154NT1G`).
 
 The design utilizes **both integrated buck converters** of `U2` (**`NPM1300-CAAA-R7`**, `WLCSP-35`, `3.08 × 2.38 mm` body, **5 rows `A–E` × 7 cols `1–7`** anisotropic pitch `0.419 mm (X) × 0.440 mm (Y)`, LCSC `C25346894`, POFV via-in-pad on active inner balls only):
 
@@ -36,7 +36,7 @@ The design utilizes **both integrated buck converters** of `U2` (**`NPM1300-CAAA
                                            |       |--> LSM6DSOXTR (VDD=VDDIO=1.8V, WHO_AM_I=0x6C)
                                            |       |--> MMC5603NJ (VDD=1.8V direct I2C0 0x30, local C15=4.7uF 0603 >=2.2uF)
                                            |       |--> LPS22HHTR (VDD=VDDIO=1.8V, SDO/CS=1V8 -> 0x5D, WHO_AM_I=0xB3, Pin 7 INT_DRDY -> P1.04)
-                                           |       +--> Q1 (DMG1024UV-7) 1.8 V Gates (P1.07/P1.08)
+                                           |       +--> Q1 (NTZD3154NT1G) 1.8 V Gates (P1.07/P1.08)
                                            |
                                            +---> [BUCK2: 3.0 V] (SW2 D7 -> L2 2.2 uH -> VOUT2 C6, R2 R_VSET2=150 kOhm on E1, C21=10uF, C16=100nF)
                                                    +--> Status LEDs (LD1 Green, LD2 Red/Amber via 1 kOhm R18/R19 + Q1 low-side N-MOSFET)
@@ -56,8 +56,8 @@ The design utilizes **both integrated buck converters** of `U2` (**`NPM1300-CAAA
   - Programmed at hardware reset via `R2` (`R_VSET2 = 150 kΩ` ±1%, 0402, `0402WGF1503TCE`, LCSC `C25755`) from `VSET2` (`E1`) to `GND`.
   - Inductor `L2 = 2.2 µH` (identical to `L1`), output cap `C21` (`10 µF` `25 V` X5R 0603, `Samsung CL10A106MA8NRNC`, LCSC `C96446`) + local `C16` (`100 nF` `0402`, `C1525`).
   - Supplies the anodes of status LEDs `LD1` (`LTST-C191KGKT`, green, $V_F \approx 2.0\text{ V}$ typ / $2.4\text{ V}$ max) and `LD2` (`LTST-C191KRKT`, red/amber) via `1 kΩ` current-limiting resistors (`R18`/`R19`). Because `MMC5603NJ` now runs natively on `BUCK1` (`1.8 V`), `BUCK2` carries zero continuous sensor load and can be software-disabled via PMIC I2C whenever LEDs are off or during deep standby (`Mode 5a/5b`).
-- **Status LED Low-Side Driver (`Q1` `DMG1024UV-7`) & Polarity Standardization**:
-  - Because `LTST-C191KGKT` has $V_F = 2.0\text{ V}$ typ ($2.4\text{ V}$ max), it cannot illuminate reliably on a `1.8 V` rail at `0 °C`. Therefore `LD1`/`LD2` anodes connect to **`BUCK2 = 3.0 V`** through `1 kΩ` resistors (`R18`/`R19`), and their cathodes are switched on the low side by **`Q1`** (`Diodes Incorporated DMG1024UV-7`, active dual logic-level N-MOSFET, $V_{GS(\text{th})} \le 1.0\text{ V}$, `SOT-563`). `nRF5340` `1.8 V` GPIOs `P1.07` (`LED_STATUS_G`) and `P1.08` (`LED_STATUS_R`) drive the `Q1A`/`Q1B` gates (with `100 kΩ` gate pulldowns `R12`/`R13`), keeping `nRF5340` GPIOs strictly `<= 1.8 V` (`<< 2.1 V` AbsMax).
+- **Status LED Low-Side Driver (`Q1` `NTZD3154NT1G`) & Polarity Standardization**:
+  - Because `LTST-C191KGKT` has $V_F = 2.0\text{ V}$ typ ($2.4\text{ V}$ max), it cannot illuminate reliably on a `1.8 V` rail at `0 °C`. Therefore `LD1`/`LD2` anodes connect to **`BUCK2 = 3.0 V`** through `1 kΩ` resistors (`R18`/`R19`), and their cathodes are switched on the low side by **`Q1`** (`onsemi NTZD3154NT1G`, LCSC `C145189`, active dual logic-level N-MOSFET, $V_{GS(\text{th})} \le 1.0\text{ V}$, $R_{DS(\text{on})} \le 0.90\ \Omega$ @ $1.8\text{ V}$, ESD-protected gates, `SOT-563`; drop-in alternates `SSM6N56FE,LM` `C146449` / `SI1024X-T1-GE3` `C86784` / `DMG1024UV-7` `C2759893`). `nRF5340` `1.8 V` GPIOs `P1.07` (`LED_STATUS_G`) and `P1.08` (`LED_STATUS_R`) drive the `Q1A`/`Q1B` gates (with `100 kΩ` gate pulldowns `R12`/`R13`), keeping `nRF5340` GPIOs strictly `<= 1.8 V` (`<< 2.1 V` AbsMax).
   - `LD1` and `LD2` follow KiCad/IPC-7351 standard diode polarity (**Pin 1 = Cathode `K`**, **Pin 2 = Anode `A`**) placed at **`0°` rotation** on the PCB (Cathode on Left facing `Q1` with `F.SilkS` cathode bar on Left; Anode on Right facing `R18`/`R19`) for clean, uncrossed `F.Cu` routing.
 - **JEITA Cold-Safe LiPo Charging, Dedicated `VSYS`/`PVDD` Decoupling & Fuel Gauge**:
   - `BT1`: `402025` `3.7 V` `200 mAh` LiPo pouch cell (`4.0 × 20 × 25 mm`, `4.20 g`) with integrated protection PCM (`2.80 V` HW UVLO, over-current, short-circuit) and integrated `10 kΩ` (`B = 3380 K`) NTC thermistor wired directly to `NPM1300-CAAA-R7 NTC` (`Ball D3`; `RT1` `NCU15XH103F60RC` on PCB is `DNI`, unpopulated backup footprint). `BT1` wire-solder pads have `F.Paste` removed (`NoPaste` DNP) for hand-soldering post-SMT.

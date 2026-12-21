@@ -350,7 +350,7 @@
     (symbol "Q_Dual_NMOS_DMG1024UV" (pin_names (offset 0.000) (hide yes))
       (exclude_from_sim no) (in_bom yes) (on_board yes)
       (property "Reference" "Q" (at 4.000 2.540 0) (effects (font (size 1.27 1.27))))
-      (property "Value" "DMG1024UV-7" (at 4.000 0.000 0) (effects (font (size 1.27 1.27))))
+      (property "Value" "NTZD3154NT1G" (at 4.000 0.000 0) (effects (font (size 1.27 1.27))))
       (property "Footprint" "" (at 0 0 0) (effects (font (size 1.0 1.0)) (hide yes)))
       (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.0 1.0)) (hide yes)))
       (symbol "Q_Dual_NMOS_DMG1024UV_1_1"

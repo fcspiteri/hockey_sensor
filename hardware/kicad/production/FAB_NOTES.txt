@@ -50,7 +50,7 @@ HOCKEY SENSOR REV 1.0 (HKS REV1.0) — TURNKEY 4-LAYER PCBA FABRICATION & ASSEMB
         - Magnetometer Isolation: U5 (MMC5603NJ C404328) + C15 (4.7 uF C90057) at (131.8000, -84.5000) / (132.5000, -81.9500), 7.0 mm clear of 402025 LiPo cell edge and 2.64 mm from C15
         - Tightened Decoupling & 25V Bulk Caps: C9 (126.2000, -95.6000) 2.43 mm from U7.8; C31 (123.5000, -110.8000) 2.38 mm from U2.C3; C6 (134.2000, -94.4500) 4.52 mm from U1.AJ31 (clear of J2 NPTH); C20/C21/C29/C35/C36 upgraded to 25V CL10A106MA8NRNC (C96446); U10 genuine TI C138714; L3/L4 Murata LQM18DN100M70L (C713281)
 - Centroid / CPL Files: hockey_sensor_cpl_pick_and_place.csv / hockey_sensor_cpl_populated_only.csv (JLCPCB upload; units: mm, Top layer, 70 populated parts — 1-to-1 verified against populated BOM) — **PRE-CORRECTED** for JLCPCB/EasyEDA 0 deg component conventions (`JLC_Rot = (KiCad_PCB_Rot + delta_rot) % 360`, CCW+):
-    * Q1  (C2759893, DMG1024UV-7):      delta_rot = +270 deg  (PCB 0 deg -> CPL 270.0 deg)
+    * Q1  (C145189, NTZD3154NT1G):      delta_rot = +270 deg  (PCB 0 deg -> CPL 270.0 deg)
     * U10 (C138714, TPD4E05U06DQAR):    delta_rot = +270 deg  (PCB 0 deg -> CPL 270.0 deg)
     * J1  (C165948, TYPE-C-31-M-12):    delta_rot = +0 deg, Mid Y origin offset = +1.4240 mm (CPL Mid X=130.0000, Mid Y=-115.4260)
     * Key ICs (verified delta_rot = +0 deg vs live EasyEDA 0 deg footprints):

@@ -32,7 +32,7 @@ Downloaded official PDF datasheets for `hardware/kicad/production/hockey_sensor_
 | `SW1` | `SKRPABE010` | Alps Alpine | `C115360` | SMD 4.2x3.2 | [`SW1_SKRPABE010.pdf`](./SW1_SKRPABE010.pdf) | 393,368 | Downloaded (LCSC CDN `C115360`) |
 | `D1` | `ESD5Z5.0T1G` | onsemi | `C82044` | SOD-523 | [`D1_ESD5Z5.0T1G.pdf`](./D1_ESD5Z5.0T1G.pdf) | 264,102 | Downloaded (`onsemi.com` `esd5z2.5t1-d.pdf`) |
 | `D2` | `BAT54WS-7-F` | Diodes Incorporated | `C124205` | SOD-323 | [`D2_BAT54WS.pdf`](./D2_BAT54WS.pdf) | 357,960 | Downloaded official Diodes Inc `DS30098 Rev. 14 - 2` BAT54WS Schottky datasheet (LCSC CDN `C124205`; replaces prior erroneous `DS30097` 1N4148WS PDF) |
-| `Q1` | `DMG1024UV-7` | Diodes Incorporated | `C2759893` | SOT-563 | [`Q1_DMG1024UV-7.pdf`](./Q1_DMG1024UV-7.pdf) | 163,588 | Downloaded (LCSC CDN `C2759893`) |
+| `Q1` | `NTZD3154NT1G` | onsemi | `C145189` | SOT-563 | [`Q1_NTZD3154NT1G.pdf`](./Q1_NTZD3154NT1G.pdf) | 72,584 | Downloaded & verified (onsemi Rev. 3 `NTZD3154N/D`, JLCPCB `C145189`, 20 V 540 mA dual N-ch, $V_{GS(\text{th})} \le 1.0\text{ V}$, $R_{DS(\text{on})} \le 0.90\ \Omega$ @ 1.8 V; replaces archived [`Q1_DMG1024UV-7.pdf`](./Q1_DMG1024UV-7.pdf); alts `SSM6N56FE,LM` `C146449`, `SI1024X-T1-GE3` `C86784`) |
 | `LD1` | `LTST-C191KGKT` | Lite-On | `C125098` | 0603 | [`LD1_LTST-C191KGKT.pdf`](./LD1_LTST-C191KGKT.pdf) | 512,208 | Downloaded (LCSC CDN `C125098`) |
 | `LD2` | `LTST-C191KRKT` | Lite-On | `C125099` | 0603 | [`LD2_LTST-C191KRKT.pdf`](./LD2_LTST-C191KRKT.pdf) | 442,921 | Downloaded (LCSC CDN `C125099`) |
 | `L1, L2` | `MWTC201608S2R2MT` | Sunlord | `C2840987` | 0806 (2016) | `—` | `—` | Not downloaded automatically (no LCSC PDF for `C2840987`) |

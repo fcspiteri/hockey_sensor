@@ -55,7 +55,7 @@
         "MMC5603NJ",
         "LPS22HHTR",
         "W25N01GWZEIG",
-        "Q1_DMG1024UV-7_GATES"
+        "Q1_NTZD3154NT1G_GATES"
       ]
     },
     "BUCK2_3V0": {
@@ -328,7 +328,7 @@
       "max_freq_hz": 10,
       "near_radio": true,
       "drive": "S0S1",
-      "function": "Drives Q1A (DMG1024UV-7) low-side N-MOSFET gate switching LD1 green LED on BUCK2 3.0 V via 1 kOhm (<= 10 kHz, 1.8 V GPIO safe)"
+      "function": "Drives Q1A (NTZD3154NT1G) low-side N-MOSFET gate switching LD1 green LED on BUCK2 3.0 V via 1 kOhm (<= 10 kHz, 1.8 V GPIO safe)"
     },
     "LED_STATUS_R": {
       "pin": "P1.08",
@@ -338,7 +338,7 @@
       "max_freq_hz": 10,
       "near_radio": true,
       "drive": "S0S1",
-      "function": "Drives Q1B (DMG1024UV-7) low-side N-MOSFET gate switching LD2 red/amber LED on BUCK2 3.0 V via 1 kOhm (<= 10 kHz, 1.8 V GPIO safe)"
+      "function": "Drives Q1B (NTZD3154NT1G) low-side N-MOSFET gate switching LD2 red/amber LED on BUCK2 3.0 V via 1 kOhm (<= 10 kHz, 1.8 V GPIO safe)"
     }
   },
   "pmic_dedicated_signals": {
