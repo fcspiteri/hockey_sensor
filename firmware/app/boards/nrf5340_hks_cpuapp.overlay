@@ -23,7 +23,7 @@
 };
 
 /* Internal DC/DC converters (L3 10 uH on VREGMAIN, L4 10 uH on VREGRADIO).
- * Normal Voltage Mode: VDD = VDDH = DCCH = 1.8 V (VREGH bypassed; no external DCCH inductor). */
+ * Normal Voltage Mode: VDD = VDDH = 1.8 V; DCCH (J1) unconnected (N.C.) per Nordic PS v1.2 Fig. 14 & Fig. 258. */
 &vregmain {
     regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
 };

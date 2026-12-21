@@ -31,7 +31,7 @@ The design utilizes **both integrated buck converters** of `U2` (**`NPM1300-CAAA
   [402025 200 mAh LiPo] <----------------->+ (VBAT D1/D2 w/ C30 4.7uF 25V; VSYS C1/C2 w/ C29 10uF + PVDD C7 w/ C35/C36 2x10uF; JEITA 0..45 C via BT1 10k NTC -> D3; RT1 DNI)
   (R_int=180mOhm@25C, 540mOhm@0C)          |
                                            +---> [BUCK1: 1.8 V] (SW1 B7 -> L1 2.2 uH -> VOUT1 B6 / VDDIO E4, R1 R_VSET1=47 kOhm on E2, C20=10uF)
-                                           |       |--> nRF5340-QKAA (VDD=VDDH=DCCH=1.8V Normal Mode)
+                                           |       |--> nRF5340-QKAA (VDD=VDDH=1.8V Normal Mode; DCCH J1 N.C.)
                                            |       |--> W25N01GWZEIG (VCC=1.8V, on-die 1-bit/528B ECC)
                                            |       |--> LSM6DSOXTR (VDD=VDDIO=1.8V, WHO_AM_I=0x6C)
                                            |       |--> MMC5603NJ (VDD=1.8V direct I2C0 0x30, local C15=4.7uF 0603 >=2.2uF)
@@ -50,11 +50,11 @@ The design utilizes **both integrated buck converters** of `U2` (**`NPM1300-CAAA
   - Unused NC balls (no vias, no traces): `A1–A3` (`LED0–LED2`), `B3` (`CC2`), `C4–C5` (`GPIO3/2`), `D5` (`CC1`), `E6` (`GPIO1`).
 - **`BUCK1` (`1.8 V` System Rail)**:
   - Programmed at hardware reset via `R1` (`R_VSET1 = 47 kΩ` ±1%, 0402, `0402WGF4702TCE`, LCSC `C25792`) from `VSET1` (`E2`) to `GND`.
-  - Inductor `L1 = 2.2 µH` (shielded 2016, `MWTC201608S2R2MT`, LCSC `C2840987`), output cap `C20` (`10 µF` `10 V` X5R 0603, `Samsung CL10A106KP8NNNC`, LCSC `C19702`).
+  - Inductor `L1 = 2.2 µH` (shielded 2016, `MWTC201608S2R2MT`, LCSC `C2840987`), output cap `C20` (`10 µF` `25 V` X5R 0603, `Samsung CL10A106MA8NRNC`, LCSC `C96446`).
   - Efficiency `η ≈ 90%` across `1–20 mA` active logging range (`Mode = Auto` hysteretic/PWM).
 - **`BUCK2` (`3.0 V` Status LED Auxiliary Rail)**:
   - Programmed at hardware reset via `R2` (`R_VSET2 = 150 kΩ` ±1%, 0402, `0402WGF1503TCE`, LCSC `C25755`) from `VSET2` (`E1`) to `GND`.
-  - Inductor `L2 = 2.2 µH` (identical to `L1`), output cap `C21` (`10 µF` `10 V` X5R 0603, `Samsung CL10A106KP8NNNC`, LCSC `C19702`) + local `C16` (`100 nF` `0402`, `C1525`).
+  - Inductor `L2 = 2.2 µH` (identical to `L1`), output cap `C21` (`10 µF` `25 V` X5R 0603, `Samsung CL10A106MA8NRNC`, LCSC `C96446`) + local `C16` (`100 nF` `0402`, `C1525`).
   - Supplies the anodes of status LEDs `LD1` (`LTST-C191KGKT`, green, $V_F \approx 2.0\text{ V}$ typ / $2.4\text{ V}$ max) and `LD2` (`LTST-C191KRKT`, red/amber) via `1 kΩ` current-limiting resistors (`R18`/`R19`). Because `MMC5603NJ` now runs natively on `BUCK1` (`1.8 V`), `BUCK2` carries zero continuous sensor load and can be software-disabled via PMIC I2C whenever LEDs are off or during deep standby (`Mode 5a/5b`).
 - **Status LED Low-Side Driver (`Q1` `DMG1024UV-7`) & Polarity Standardization**:
   - Because `LTST-C191KGKT` has $V_F = 2.0\text{ V}$ typ ($2.4\text{ V}$ max), it cannot illuminate reliably on a `1.8 V` rail at `0 °C`. Therefore `LD1`/`LD2` anodes connect to **`BUCK2 = 3.0 V`** through `1 kΩ` resistors (`R18`/`R19`), and their cathodes are switched on the low side by **`Q1`** (`Diodes Incorporated DMG1024UV-7`, active dual logic-level N-MOSFET, $V_{GS(\text{th})} \le 1.0\text{ V}$, `SOT-563`). `nRF5340` `1.8 V` GPIOs `P1.07` (`LED_STATUS_G`) and `P1.08` (`LED_STATUS_R`) drive the `Q1A`/`Q1B` gates (with `100 kΩ` gate pulldowns `R12`/`R13`), keeping `nRF5340` GPIOs strictly `<= 1.8 V` (`<< 2.1 V` AbsMax).
@@ -62,8 +62,8 @@ The design utilizes **both integrated buck converters** of `U2` (**`NPM1300-CAAA
 - **JEITA Cold-Safe LiPo Charging, Dedicated `VSYS`/`PVDD` Decoupling & Fuel Gauge**:
   - `BT1`: `402025` `3.7 V` `200 mAh` LiPo pouch cell (`4.0 × 20 × 25 mm`, `4.20 g`) with integrated protection PCM (`2.80 V` HW UVLO, over-current, short-circuit) and integrated `10 kΩ` (`B = 3380 K`) NTC thermistor wired directly to `NPM1300-CAAA-R7 NTC` (`Ball D3`; `RT1` `NCU15XH103F60RC` on PCB is `DNI`, unpopulated backup footprint). `BT1` wire-solder pads have `F.Paste` removed (`NoPaste` DNP) for hand-soldering post-SMT.
   - Mandatory PMIC bulk capacitors (per `nPM1300` Product Specification Fig. 54, p. 157):
-    - **`VSYS`/`PVDD` (3× `10 µF` `10 V` X5R 0603, `Samsung CL10A106KP8NNNC`, LCSC `C19702`)**: `C29` local to `VSYS` (`C1/C2`), plus dedicated **`C35`** (`10uF_10V_PVDD1`) and **`C36`** (`10uF_10V_PVDD2`) local to `PVDD` (`C7`) and `PVSS1/2` (`A7/E7`).
-    - **`VBAT` / `VBUSIN` / `VBUSOUT` / Bucks**: `C30` (`4.7 µF` `25 V` 0603 on `VBAT` `D1/D2`), `C31` (`1.0 µF` `25 V` 0402 placed `4.7 mm` from `VBUSOUT` `C3`), `C19` (`4.7 µF` `25 V` 0603 on `VBUS` `B1/B2`), and `C20`/`C21` (`10 µF` `10 V` 0603 on `BUCK1`/`BUCK2`).
+    - **`VSYS`/`PVDD` (3× `10 µF` `25 V` X5R 0603, `Samsung CL10A106MA8NRNC`, LCSC `C96446`)**: `C29` local to `VSYS` (`C1/C2`), plus dedicated **`C35`** (`10uF_25V_PVDD1`) and **`C36`** (`10uF_25V_PVDD2`) local to `PVDD` (`C7`) and `PVSS1/2` (`A7/E7`).
+    - **`VBAT` / `VBUSIN` / `VBUSOUT` / Bucks**: `C30` (`4.7 µF` `25 V` 0603 on `VBAT` `D1/D2`), `C31` (`1.0 µF` `25 V` 0402 placed `2.4 mm` from `VBUSOUT` `C3`), `C19` (`4.7 µF` `25 V` 0603 on `VBUS` `B1/B2`), and `C20`/`C21` (`10 µF` `25 V` 0603 on `BUCK1`/`BUCK2`).
   - Charge current configured via I2C to **`100 mA` (`0.5 C`)** (`BCHGISETMSB = 0x19`, `LSB = 0x00`). JEITA profile inhibits charging `< 0 °C` (critical after cold rink sessions until pod warms to locker-room temperature) and derates/terminates cleanly across `0–45 °C`.
   - System low-battery UVLO threshold set to **`3,000 mV` (`3.0 V`)** in PMIC/firmware (`> 538 mV` above `0 °C` 10% SOC loaded terminal voltage).
   - Fuel gauge reads `VBAT`, `IBAT` (via internal sense), and `NTC` temperature over I2C (`0x6B`) at `1 Hz` (`±3%` SOC accuracy, `±10 mV` voltage).
@@ -75,13 +75,13 @@ The design utilizes **both integrated buck converters** of `U2` (**`NPM1300-CAAA
 ## 3. `nRF5340-QKAA` Core, Decoupling & Clocks
 
 ### 3.1 `1.8 V` Normal Voltage Mode & Decoupling (Nordic Config. 2)
-- **Supply Mode**: `VDD`, `VDDH`, and **`DCCH` (`U1.J1`)** are tied together to **`BUCK1` (`1.8 V`)**, placing `nRF5340-QKAA` in Normal Voltage Mode (`VREGH` bypassed, per `nRF5340` Product Specification Configuration 2, Fig. 258, pp. 803–804).
+- **Supply Mode**: `VDD` and `VDDH` (`U1.E1`) are tied together to **`BUCK1` (`1.8 V`)**, placing `nRF5340-QKAA` in Normal Voltage Mode (`VREGH` bypassed), while **`DCCH` (`U1.J1`) is left unconnected (N.C.)** per `nRF5340` Product Specification v1.2 Figure 14 (p. 51) and Configuration 2, Figure 258 (pp. 803–804).
 - **USB `VBUS` Connection**: Even in `1.8 V` Normal Voltage Mode, `nRF5340 VBUS` (`U1.A5`) connects to regulated `/VBUSOUT` from `NPM1300-CAAA-R7` (`Ball C3`) with a dedicated local **`4.7 µF` `25 V` X5R `0603` decoupling capacitor (`C34`, `Murata GRM188R61E475KE11D`, LCSC `C90057`)** directly at `U1.A5`. This powers the internal `USBREG` LDO (`3.3 V` USB transceiver signaling) with a **`4.7 µF` `25 V` `0603` ceramic capacitor (`C22`) on `DECUSB` (`U1.B6`)**. (Because `/VBUSOUT` is regulated by `nPM1300` rather than raw USB hot-plug, no series `2.2 Ω` resistor is required.)
-- **DC/DC Inductors**: On `nRF5340-QKAA`, **`DCCD` (Ball `B10`, decoupled at `DECD` `A15`)** is `VREGMAIN` and **`DCC` (Ball `A21`, decoupled at `DECR` `A27`)** is `VREGRADIO`. These independent DC/DC buck stages each require a **`10 µH`** `0603` power inductor (`L3 = 10 µH` on `VREGMAIN`/`DCCD` [Ball `B10`], and `L4 = 10 µH` on `VREGRADIO`/`DCC` [Ball `A21`]; PCBA `Sunlord MPH160809S100MT`, LCSC `C6807729`, alternate `Murata LQM18DN100M70L`) per Nordic's `nRF5340` Product Specification reference circuitry.
+- **DC/DC Inductors**: On `nRF5340-QKAA`, **`DCCD` (Ball `B10`, decoupled at `DECD` `A15`)** is `VREGMAIN` and **`DCC` (Ball `A21`, decoupled at `DECR` `A27` + `DECRF` `G31`)** is `VREGRADIO`. These independent DC/DC buck stages each require a **`10 µH`** `0603` power inductor (`L3 = 10 µH` on `VREGMAIN`/`DCCD` [Ball `B10`], and `L4 = 10 µH` on `VREGRADIO`/`DCC` [Ball `A21`]; primary `Murata LQM18DN100M70L`, LCSC `C713281`, alternate `Sunlord MPH160809S100MT`, LCSC `C6807729`) per Nordic's `nRF5340` Product Specification reference circuitry.
 - **Nordic Config. 2 Decoupling Network**:
-  - **`DECRF` (`U1.G31`)**: `C2 = 2.2 nF` `50 V` X7R `0402` (`FH 0402B222K500NT`, LCSC `C1531`) placed tight at `G31`.
+  - **`DECR` (`U1.A27`) + `DECRF` (`U1.G31`) Radio Supply Node (`/DECR`)**: Tied together directly per Nordic PS v1.2 Figure 258 (p. 803), fed by `L4` (`10 µH`) and decoupled by `C25 = 1.0 µF` `25 V` X5R `0402` (`Samsung CL05A105KA5NQNC`, LCSC `C52923`) at `U1.A27`/`L4.2` plus **`C2 = 2.2 nF` `50 V` X7R `0402`** (`FH 0402B222K500NT`, LCSC `C1531`) placed tight at `U1.G31` (`0.95 mm` `F.Cu` trace, bridged to `L4.2`/`C25.1` on `B.Cu` cleanly beneath the `HFXO` crystal traces).
   - **`DECN` (`U1.A23`)**: `C1 = 100 nF` `10 V` X5R `0402` (`Samsung CL05B104KO5NNNC`, LCSC `C1525`).
-  - **`DECD` (`U1.A15`), `DECR` (`U1.A27`), `DECA` (`U1.A13`)**: `C24`, `C25`, `C26 = 1.0 µF` `25 V` X5R `0402` (`Samsung CL05A105KA5NQNC`, LCSC `C52923`).
+  - **`DECD` (`U1.A15`) & `DECA` (`U1.A13`)**: `C24`, `C26 = 1.0 µF` `25 V` X5R `0402` (`Samsung CL05A105KA5NQNC`, LCSC `C52923`).
   - **Local Buck-Input `VDD_1V8` Decoupling**: `C32 = 1.0 µF` `25 V` `0402` local to `U1.A19` (`VDD`) and `C33 = 1.0 µF` `25 V` `0402` local to `U1.B8` (`VDD`).
   - **Redistributed `VDD_1V8` & Rail Decoupling**: 13× `100 nF` `0402` MLCCs (`C1`, `C3`–`C13`, `C16`; `C14` removed with `U4`, `C15` upgraded to `4.7 µF 0603` for `U5` `MMC5603NJ`, `C18` removed with `U8`/`U9`) distributed locally around `U1`'s North, South, East, and West `VDD` banks and adjacent components (`U3`, `U6`, `U7`, and `BUCK2` `3.0 V` LED rail `C16`), paired with `C23` (`4.7 µF` `0603`) `VDD` bulk capacitance.
 

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/frankspiteri/Documents/hockey_sensor/hardware/kicad/hockey_sensor.kicad_sch")
-		(date "2026-12-18T11:11:55")
+		(date "2026-12-20T16:02:18")
 		(tool "Eeschema 10.0.8")
 		(textvar
 			(name "BOARD_DIMS") "38.0 x 28.0 x 0.80 mm (4-Layer FR4 ENIG)")
@@ -7067,7 +7067,7 @@
 				)
 				(pin
 					(num "E1")
-					(name "VDD")
+					(name "VDDH")
 					(type "bidirectional")
 				)
 				(pin
@@ -7117,7 +7117,7 @@
 				)
 				(pin
 					(num "L1")
-					(name "VDDH")
+					(name "VDD")
 					(type "bidirectional")
 				)
 				(pin
@@ -7297,6 +7297,11 @@
 			(name "/DECR")
 			(class "Default")
 			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "C25")
 				(pin "1")
 				(pintype "passive")
@@ -7312,16 +7317,6 @@
 				(pinfunction "DECR_A27")
 				(pintype "bidirectional")
 			)
-		)
-		(net
-			(code "7")
-			(name "/DECRF")
-			(class "Default")
-			(node
-				(ref "C2")
-				(pin "1")
-				(pintype "passive")
-			)
 			(node
 				(ref "U1")
 				(pin "G31")
@@ -7330,7 +7325,7 @@
 			)
 		)
 		(net
-			(code "8")
+			(code "7")
 			(name "/DECUSB")
 			(class "Default")
 			(node
@@ -7346,7 +7341,7 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "8")
 			(name "/GND")
 			(class "Default")
 			(node
@@ -7827,7 +7822,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "9")
 			(name "/HFXO_XC1")
 			(class "Default")
 			(node
@@ -7844,7 +7839,7 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "10")
 			(name "/HFXO_XC2")
 			(class "Default")
 			(node
@@ -7861,7 +7856,7 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "11")
 			(name "/I2C0_SCL_1V8_P1.03")
 			(class "Default")
 			(node
@@ -7889,7 +7884,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "12")
 			(name "/I2C0_SDA_1V8_P1.02")
 			(class "Default")
 			(node
@@ -7917,7 +7912,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "13")
 			(name "/I2C2_PMIC_SCL_P0.24")
 			(class "Default")
 			(node
@@ -7939,7 +7934,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "14")
 			(name "/I2C2_PMIC_SDA_P0.23")
 			(class "Default")
 			(node
@@ -7961,7 +7956,7 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "15")
 			(name "/IMU_INT1_P0.04")
 			(class "Default")
 			(node
@@ -7978,7 +7973,7 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "16")
 			(name "/IMU_INT2_P0.05")
 			(class "Default")
 			(node
@@ -7995,7 +7990,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "17")
 			(name "/LED_G_ANODE")
 			(class "Default")
 			(node
@@ -8011,7 +8006,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "18")
 			(name "/LED_G_CATHODE")
 			(class "Default")
 			(node
@@ -8028,7 +8023,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "19")
 			(name "/LED_G_GATE_P1.07")
 			(class "Default")
 			(node
@@ -8050,7 +8045,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "20")
 			(name "/LED_R_ANODE")
 			(class "Default")
 			(node
@@ -8066,7 +8061,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "21")
 			(name "/LED_R_CATHODE")
 			(class "Default")
 			(node
@@ -8083,7 +8078,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "22")
 			(name "/LED_R_GATE_P1.08")
 			(class "Default")
 			(node
@@ -8105,7 +8100,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "23")
 			(name "/LFXO_XL1_P0.00")
 			(class "Default")
 			(node
@@ -8121,7 +8116,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "24")
 			(name "/LFXO_XL2_P0.01")
 			(class "Default")
 			(node
@@ -8137,7 +8132,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "25")
 			(name "/NRESET")
 			(class "Default")
 			(node
@@ -8154,7 +8149,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "26")
 			(name "/NRF_DCC")
 			(class "Default")
 			(node
@@ -8170,7 +8165,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "27")
 			(name "/NRF_DCCD")
 			(class "Default")
 			(node
@@ -8186,7 +8181,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "28")
 			(name "/PMIC_INT_P1.05")
 			(class "Default")
 			(node
@@ -8203,7 +8198,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "29")
 			(name "/PMIC_NTC")
 			(class "Default")
 			(node
@@ -8225,7 +8220,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "30")
 			(name "/PMIC_SHPHLD")
 			(class "Default")
 			(node
@@ -8254,7 +8249,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "31")
 			(name "/PMIC_VSET1")
 			(class "Default")
 			(node
@@ -8270,7 +8265,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "32")
 			(name "/PMIC_VSET2")
 			(class "Default")
 			(node
@@ -8286,7 +8281,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "33")
 			(name "/QSPI_CS_N_P0.18")
 			(class "Default")
 			(node
@@ -8308,7 +8303,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "34")
 			(name "/QSPI_IO0_MOSI_P0.13")
 			(class "Default")
 			(node
@@ -8325,7 +8320,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "35")
 			(name "/QSPI_IO1_MISO_P0.14")
 			(class "Default")
 			(node
@@ -8342,7 +8337,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "36")
 			(name "/QSPI_IO2_WP_P0.15")
 			(class "Default")
 			(node
@@ -8359,7 +8354,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "37")
 			(name "/QSPI_IO3_HOLD_P0.16")
 			(class "Default")
 			(node
@@ -8376,7 +8371,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "38")
 			(name "/QSPI_SCK_P0.17")
 			(class "Default")
 			(node
@@ -8393,7 +8388,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "39")
 			(name "/RF_ANT_FEED")
 			(class "Default")
 			(node
@@ -8409,7 +8404,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "40")
 			(name "/RF_ANT_OUT")
 			(class "Default")
 			(node
@@ -8430,7 +8425,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "41")
 			(name "/RF_MATCH_MID")
 			(class "Default")
 			(node
@@ -8450,7 +8445,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "42")
 			(name "/SPI4_CS_IMU_N_P0.11")
 			(class "Default")
 			(node
@@ -8472,7 +8467,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "43")
 			(name "/SPI4_MISO_P0.10")
 			(class "Default")
 			(node
@@ -8489,7 +8484,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "44")
 			(name "/SPI4_MOSI_P0.09")
 			(class "Default")
 			(node
@@ -8506,7 +8501,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "45")
 			(name "/SPI4_SCK_P0.08")
 			(class "Default")
 			(node
@@ -8523,7 +8518,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "46")
 			(name "/SW1_BUCK1")
 			(class "Default")
 			(node
@@ -8539,7 +8534,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "47")
 			(name "/SW2_BUCK2")
 			(class "Default")
 			(node
@@ -8555,7 +8550,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "48")
 			(name "/SWDCLK")
 			(class "Default")
 			(node
@@ -8572,7 +8567,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "49")
 			(name "/SWDIO")
 			(class "Default")
 			(node
@@ -8589,7 +8584,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "50")
 			(name "/USB_CC1")
 			(class "Default")
 			(node
@@ -8617,7 +8612,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "51")
 			(name "/USB_CC2")
 			(class "Default")
 			(node
@@ -8645,7 +8640,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "52")
 			(name "/USB_D_N")
 			(class "Default")
 			(node
@@ -8680,7 +8675,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "53")
 			(name "/USB_D_P")
 			(class "Default")
 			(node
@@ -8715,7 +8710,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "54")
 			(name "/VBAT")
 			(class "Default")
 			(node
@@ -8743,7 +8738,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "55")
 			(name "/VBUSOUT")
 			(class "Default")
 			(node
@@ -8770,7 +8765,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "56")
 			(name "/VBUS_5V")
 			(class "Default")
 			(node
@@ -8810,7 +8805,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "57")
 			(name "/VDD_1V8")
 			(class "Default")
 			(node
@@ -9014,7 +9009,7 @@
 			(node
 				(ref "U1")
 				(pin "E1")
-				(pinfunction "VDD_E1")
+				(pinfunction "VDDH_E1")
 				(pintype "bidirectional")
 			)
 			(node
@@ -9025,14 +9020,8 @@
 			)
 			(node
 				(ref "U1")
-				(pin "J1")
-				(pinfunction "DCCH_J1")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U1")
 				(pin "L1")
-				(pinfunction "VDDH_L1")
+				(pinfunction "VDD_L1")
 				(pintype "bidirectional")
 			)
 			(node
@@ -9121,7 +9110,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "58")
 			(name "/VDD_3V0")
 			(class "Default")
 			(node
@@ -9157,7 +9146,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "59")
 			(name "/VSYS")
 			(class "Default")
 			(node
@@ -9195,7 +9184,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "60")
 			(name "unconnected-(A1-NC-Pad2)")
 			(class "Default")
 			(node
@@ -9206,7 +9195,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "61")
 			(name "unconnected-(J1-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -9217,7 +9206,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "62")
 			(name "unconnected-(J1-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -9228,7 +9217,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "63")
 			(name "unconnected-(J2-NC-Pad6)")
 			(class "Default")
 			(node
@@ -9239,7 +9228,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "64")
 			(name "unconnected-(J2-NC-Pad7)")
 			(class "Default")
 			(node
@@ -9250,13 +9239,24 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "65")
 			(name "unconnected-(J2-NC-Pad8)")
 			(class "Default")
 			(node
 				(ref "J2")
 				(pin "8")
 				(pinfunction "NC_8")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "66")
+			(name "unconnected-(U1B-DCCH-PadJ1)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "J1")
+				(pinfunction "DCCH_J1")
 				(pintype "bidirectional+no_connect")
 			)
 		)
